@@ -432,7 +432,7 @@ public enum Flint {
 ${semanticLines.join('\n')}
   }
 
-  #if canImport(UIKit)
+  #if canImport(UIKit) && !os(watchOS)
   /// Semantic colors as dynamic UIColors, for UIKit APIs (UINavigationBarAppearance, attributed strings).
   /// Each resolves to its light or dark value at draw time. In SwiftUI, use Flint.Colors.
   public enum UIColors {
@@ -570,7 +570,7 @@ extension Color {
   }
 }
 
-#if canImport(UIKit)
+#if canImport(UIKit) && !os(watchOS)
 private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> UIColor {
   func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
   let l = rgb(light), d = rgb(dark)
@@ -595,7 +595,10 @@ private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt
 private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> Color {
   func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
   let l = rgb(light), d = rgb(dark)
-  #if canImport(UIKit)
+  #if os(watchOS)
+  // watchOS has no light mode and no dynamic UIColor: always the dark value.
+  return Color(flintHex: dark, opacity: darkOpacity)
+  #elseif canImport(UIKit)
   return Color(uiColor: UIColor { traits in
     traits.userInterfaceStyle == .dark
       ? UIColor(red: d.0, green: d.1, blue: d.2, alpha: darkOpacity)

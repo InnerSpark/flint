@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintChoicePicker.swift. Edit the source, not this file.
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 
 /// Pick one of a few options. A segmented control normally; a list of rows with a checkmark at
@@ -73,3 +75,4 @@ public struct FlintChoicePicker<Value: Hashable>: View {
     }
   }
 }
+#endif

@@ -1,3 +1,5 @@
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 #if os(iOS)
 import UIKit
@@ -122,4 +124,5 @@ public extension FlintTextStyle {
     }
   }
 }
+#endif
 #endif

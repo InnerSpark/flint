@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintStatTile.swift. Edit the source, not this file.
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 
 /// One reading: an icon, a title, a big value and an optional detail. The visual and spoken values
@@ -58,3 +60,4 @@ public struct FlintStatTile: View {
     .accessibilityValue(spokenValue)
   }
 }
+#endif

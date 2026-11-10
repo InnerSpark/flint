@@ -1,3 +1,5 @@
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 
 /// Shown when there's nothing here yet: what happened, what to do, and one way forward.
@@ -51,3 +53,4 @@ public extension FlintEmptyState where Action == EmptyView {
     self.init(title, systemImage: systemImage, message: message, steps: steps) { EmptyView() }
   }
 }
+#endif

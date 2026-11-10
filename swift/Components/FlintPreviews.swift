@@ -1,3 +1,5 @@
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 #if DEBUG
 import SwiftUI
 
@@ -62,4 +64,5 @@ struct FlintComponentPreviews: PreviewProvider {
     }
   }
 }
+#endif
 #endif

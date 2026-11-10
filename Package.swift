@@ -9,13 +9,14 @@ import PackageDescription
 
 let package = Package(
   name: "Flint",
-  platforms: [.iOS(.v16), .macOS(.v13)],
+  platforms: [.iOS(.v16), .macOS(.v13), .watchOS(.v10)],
   products: [
     .library(name: "Flint", targets: ["Flint"]),
     .library(name: "FlintAccessSpark", targets: ["FlintAccessSpark"]),
     .library(name: "FlintInnerSparkMedia", targets: ["FlintInnerSparkMedia"]),
     .library(name: "FlintStudio", targets: ["FlintStudio"]),
     .library(name: "FlintTubHop", targets: ["FlintTubHop"]),
+    .library(name: "FlintHamhop", targets: ["FlintHamhop"]),
   ],
   targets: [
     .target(name: "Flint", path: "dist/swift"),
@@ -23,5 +24,6 @@ let package = Package(
     .target(name: "FlintInnerSparkMedia", path: "dist/swift-brands/innersparkmedia"),
     .target(name: "FlintStudio", path: "dist/swift-brands/studio"),
     .target(name: "FlintTubHop", path: "dist/swift-brands/tubhop"),
+    .target(name: "FlintHamhop", path: "dist/swift-brands/hamhop"),
   ]
 )

@@ -1,3 +1,5 @@
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 
 public extension View {
@@ -59,3 +61,4 @@ public struct FlintSheetHeader: View {
     .padding(.top, Flint.Space.s16)
   }
 }
+#endif

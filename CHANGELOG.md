@@ -5,6 +5,8 @@ Flint tokens follow semver, independent of the consuming apps.
 ## Unreleased
 
 - **New brand: TubHop.** `brands/tubhop.json`, the `FlintTubHop` Swift product and `@innerspark/flint/brands/tubhop`. Deep End navy (`color.deep`), Water teal (`color.teal`), Heat orange (`color.heat`) and a warm Foam page (`color.foam`), from the TubHop logo. Navy primary button with a white label, Heat focus ring (heat.600 in light, heat.400 in dark), teal links. Dark mode on Deep End surfaces with a teal.300 primary. Brand colors under Flint's bars move to the nearest passing step, recorded in the file's `$source` (Water and Heat stay logo-only). Passes the contrast (7:1 text, 3:1 UI) and color-vision checks in light and dark; charts keep Flint's palette.
+- **New brand: Hamhop.** `brands/hamhop.json`, the `FlintHamhop` Swift product and `@innerspark/flint/brands/hamhop`, for Hamhop: AllStar Radio (the iOS app, its Apple Watch app and hamhop.app). Flint's blue primary, Hamhop navy (`blue.900`) for headings and bands, and orange for the focus ring and the "live" accent. Matches the Hamhop Figma file.
+- **watchOS 10 for the Swift package.** `Package.swift` adds `.watchOS(.v10)`. On watchOS the generated colors use their dark values (the Watch is always dark), and the components that need UIKit are left out. Tokens and the basic components work on the Watch.
 
 ## v1.17.0 (2026-10-28)
 

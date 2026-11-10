@@ -8,6 +8,10 @@ The single source of truth for color, type, spacing, radius, size, motion, and e
 
 `tokens.json` is the source. The build emits CSS custom properties, typed JS exports, a resolved `tokens.json`, W3C DTCG, and SwiftUI tokens into `dist/`.
 
+### Apple Watch
+
+The Swift package builds for watchOS 10+. The Watch has no light mode, so every color is its dark value. On the Watch you get the tokens plus `FlintButtonStyle`, `flintCard()`, `FlintTag`, `FlintTone`, `FlintNotice` and `FlintSectionTitle`; the other components use iPhone-only APIs and are left out.
+
 ## Token layers
 
 1. **Primitives:** the raw ladders in `color.*` (`color.blue.700`), plus `space`, `radius`, `fontSize`, and the other scales. Never use a primitive color directly in UI.
@@ -20,7 +24,7 @@ The build resolves every reference. CSS, JS, MUI, and Swift consumers always get
 
 Two more layers sit on top of `tokens.json` and merge in before references resolve (ASDS-86):
 
-- **Brand:** `brands/<brand>.json` can override any token. Brands: `flint` (the base, empty), `accessspark` (same as Flint today), `innersparkmedia` (orange accent and focus ring, 8px cards, lighter shadows), `studio` (softer body text) and `tubhop` (Deep End navy, Water teal and Heat orange on a warm page, with Deep End dark mode). Values came from each live site; anything under Flint's 7:1 text or 3:1 UI bar uses the nearest passing step, and the file's `$source` records the original and why.
+- **Brand:** `brands/<brand>.json` can override any token. Brands: `flint` (the base, empty), `accessspark` (same as Flint today), `innersparkmedia` (orange accent and focus ring, 8px cards, lighter shadows), `studio` (softer body text), `tubhop` (Deep End navy, Water teal and Heat orange on a warm page, with Deep End dark mode) and `hamhop` (Flint's blue primary on Hamhop navy, orange focus ring and accent, from the Hamhop app and its Figma file). Values came from each live site; anything under Flint's 7:1 text or 3:1 UI bar uses the nearest passing step, and the file's `$source` records the original and why.
 - **Platform:** `platforms/ios.json` overrides sizes, targets and type for the Swift package: `targetMin` and `control.md` are 44, plus `navTitleLarge`, `navTitle` and `tabLabel` type styles. Platforms can't touch color.
 
 Every brand gets the contrast and color-vision checks in light and dark. A brand path that isn't in `tokens.json`, or a platform that sets a color, fails the build.
@@ -32,6 +36,7 @@ Every brand gets the contrast and color-vision checks in light and dark. A brand
 | innersparkmedia | `@innerspark/flint/brands/innersparkmedia/tokens.css` | `@innerspark/flint/brands/innersparkmedia` | `FlintInnerSparkMedia` |
 | studio | `@innerspark/flint/brands/studio/tokens.css` | `@innerspark/flint/brands/studio` | `FlintStudio` |
 | tubhop | `@innerspark/flint/brands/tubhop/tokens.css` | `@innerspark/flint/brands/tubhop` | `FlintTubHop` |
+| hamhop | `@innerspark/flint/brands/hamhop/tokens.css` | `@innerspark/flint/brands/hamhop` | `FlintHamhop` |
 
 Each brand folder also has `tokens.media.css`, `tokens.json` and `shadcn.css`. `components.css` is shared. `@innerspark/flint/brands.css` puts every brand under `[data-brand="<brand>"]` for side-by-side previews, and `tokens.css` has a `[data-platform="ios"]` block for iOS-size previews; apps don't need either. Not per brand yet: the MUI theme (only AccessSpark uses it, and it matches Flint).
 

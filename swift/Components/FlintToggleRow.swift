@@ -1,3 +1,5 @@
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 
 /// A large on/off row in a card: title, detail, and, when disabled, the reason shown and read aloud.
@@ -40,3 +42,4 @@ public struct FlintToggleRow: View {
     .flintCard()
   }
 }
+#endif

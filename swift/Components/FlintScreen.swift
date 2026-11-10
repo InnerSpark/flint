@@ -1,3 +1,5 @@
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 
 /// A scrolling page: the page background, standard insets, a navigation title. Use inside a
@@ -27,3 +29,4 @@ public struct FlintScreen<Content: View>: View {
     #endif
   }
 }
+#endif

@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintList.swift. Edit the source, not this file.
+// watchOS: not part of Flint on the Watch (iPhone-only APIs). Tokens, buttons, cards, tags and notices are.
+#if !os(watchOS)
 import SwiftUI
 
 public extension View {
@@ -111,3 +113,4 @@ public struct FlintListHeader: View {
       .accessibilityAddTraits(.isHeader)
   }
 }
+#endif
