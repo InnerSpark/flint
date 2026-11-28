@@ -8,7 +8,8 @@
       "Blush #FFE3EC (magenta.100)": "Background tint only. Selected rows use magenta.50 with magenta.800 text.",
       "Ink #16112E (plum.900)": "18.2:1 on white. Headings and the inverse surface."
     },
-    "added": "Dark mode: Flint ink surfaces, magenta.300 primary with an ink.900 label, magenta.400 focus ring, magenta.200 links."
+    "added": "Dark mode: Flint ink surfaces, magenta.300 primary with an ink.900 label, magenta.400 focus ring, magenta.200 links.",
+    "increaseContrast": "Increase Contrast: selected rows magenta.800 with white (light) and magenta.100 with ink.900 (dark). magenta.700 and magenta.300 were weaker than the default selected label, which Increase Contrast may not do."
   },
   "color": {
     "magenta": {
@@ -36,6 +37,8 @@
       },
       "border": { "focus": "{color.magenta.400}" },
       "selected": { "surface": "{color.magenta.950}", "text": "{color.magenta.100}" }
-    }
+    },
+    "lightContrast": { "selected": { "surface": "{color.magenta.800}", "text": "{color.white}" } },
+    "darkContrast": { "selected": { "surface": "{color.magenta.100}", "text": "{color.ink.900}" } }
   }
 }

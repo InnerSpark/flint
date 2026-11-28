@@ -8,9 +8,11 @@
       "muted text #64748B (gray.500)": "4.76:1, under 7:1. Keeps Flint's muted, gray.700, so muted and body text are the same color in this brand. Use size, weight or position for hierarchy.",
       "link #2767CC (blue.500)": "5.39:1, under 7:1. Keeps Flint's link, blue.700 #1550A0 (7.82:1)."
     },
-    "added": "No dark mode on the live site. Dark uses Flint's dark values."
+    "added": "No dark mode on the live site. Dark uses Flint's dark values.",
+    "increaseContrast": "Increase Contrast: body text goes to Flint's gray.800, so Increase Contrast's darker muted text (gray.750) never ends up darker than body text."
   },
   "semantic": {
-    "light": { "text": { "default": "{color.gray.700}" } }
+    "light": { "text": { "default": "{color.gray.700}" } },
+    "lightContrast": { "text": { "default": "{color.gray.800}" } }
   }
 }

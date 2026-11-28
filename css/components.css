@@ -2,6 +2,15 @@
    React. Load after tokens.css. Source of @innerspark/flint/components.css; the build copies it to
    dist/ and scripts/check-components.mjs fails on a color literal, an unknown variable, or a px value
    outside borders and glyph geometry. */
+/* Card. A plain card's edge is decorative: the content carries the meaning. A card that is
+   itself a link or button gets a control edge, 3:1 in light and dark and 4.5:1 with Increase
+   Contrast, so people can see it's one thing to press. With Increase Contrast every card edge clears 3:1. */
+.flint-card { display: block; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--card-radius); padding: var(--inset-lg); color: var(--color-text-default); }
+a.flint-card, button.flint-card, .flint-card--interactive { border-color: var(--card-border-interactive); text-decoration: none; cursor: pointer; }
+button.flint-card { width: 100%; font: inherit; text-align: start; }
+a.flint-card:hover, button.flint-card:hover, .flint-card--interactive:hover { border-color: var(--card-border-interactive-hover); }
+a.flint-card:focus-visible, button.flint-card:focus-visible, .flint-card--interactive:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+@media (forced-colors: active) { a.flint-card, button.flint-card, .flint-card--interactive { border-color: LinkText; } }
 .flint-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
   min-height: var(--button-height); padding: 0 var(--space-16);

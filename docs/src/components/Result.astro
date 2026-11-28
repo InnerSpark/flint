@@ -2,7 +2,9 @@
 import Icon from './Icon.astro';
 // Pass / fail / advisory as an icon plus a word, never color alone.
 const { pair } = Astro.props;
-const advisory = pair && (pair.kind === 'decorative' || pair.kind === 'exempt');
+// required comes from the contrast check: decorative edges and selected surfaces are advisory in
+// light and dark, and required with Increase Contrast.
+const advisory = pair && (pair.required === undefined ? (pair.kind === 'decorative' || pair.kind === 'exempt') : !pair.required);
 const state = !pair ? 'adv' : pair.pass ? 'pass' : advisory ? 'adv' : 'fail';
 const word = { pass: 'Pass', fail: 'Fail', adv: 'Advisory' }[state];
 const icon = { pass: 'check', fail: 'error', adv: 'warning' }[state];

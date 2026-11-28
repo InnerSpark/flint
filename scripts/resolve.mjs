@@ -9,7 +9,11 @@
  * Unknown, circular, or group-pointing references throw, so a bad reference fails the build.
  */
 const REF = /^\{([^{}]+)\}$/;
-export const MODES = ['light', 'dark'];
+// light and dark, then their Increase Contrast versions. loadSource() fills the
+// contrast modes in from light and dark, so every mode has every token.
+export const MODES = ['light', 'dark', 'lightContrast', 'darkContrast'];
+/** The light or dark mode a mode is built on: lightContrast -> light. */
+export const baseMode = (mode) => (mode.startsWith('dark') ? 'dark' : 'light');
 
 export const refOf = (v) => (typeof v === 'string' ? (v.match(REF) || [])[1] : undefined);
 

@@ -2,6 +2,17 @@
   "standard": "WCAG 2.2",
   "textBar": 7,
   "nonTextBar": 3,
+  "increaseContrast": {
+    "modes": [
+      "lightContrast",
+      "darkContrast"
+    ],
+    "controlAndFocusBar": 4.5,
+    "requiredKinds": [
+      "decorative",
+      "selected"
+    ]
+  },
   "pairs": [
     {
       "mode": "light",
@@ -11,7 +22,8 @@
       "ratio": 15.6,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -21,7 +33,8 @@
       "ratio": 16.3,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -31,7 +44,8 @@
       "ratio": 12.8,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -41,7 +55,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -51,7 +66,8 @@
       "ratio": 10.73,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -61,7 +77,8 @@
       "ratio": 8.93,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -71,7 +88,8 @@
       "ratio": 9.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -81,7 +99,8 @@
       "ratio": 7.49,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -91,7 +110,8 @@
       "ratio": 10.19,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -101,7 +121,8 @@
       "ratio": 10.64,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -111,7 +132,8 @@
       "ratio": 9.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -121,7 +143,8 @@
       "ratio": 8.93,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -131,7 +154,8 @@
       "ratio": 8.7,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -141,7 +165,8 @@
       "ratio": 8.75,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -151,7 +176,8 @@
       "ratio": 9.16,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -161,7 +187,8 @@
       "ratio": 10.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -171,7 +198,8 @@
       "ratio": 7.13,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -181,7 +209,8 @@
       "ratio": 7.09,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -191,7 +220,8 @@
       "ratio": 8.31,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -201,7 +231,8 @@
       "ratio": 7.82,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -211,7 +242,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -221,7 +253,8 @@
       "ratio": 8.31,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -231,7 +264,8 @@
       "ratio": 7.57,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -241,7 +275,8 @@
       "ratio": 7.1,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -251,7 +286,8 @@
       "ratio": 9.46,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -261,7 +297,8 @@
       "ratio": 9.06,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -271,7 +308,8 @@
       "ratio": 10.05,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -281,7 +319,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -291,7 +330,8 @@
       "ratio": 7.58,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -301,7 +341,8 @@
       "ratio": 7.26,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -311,7 +352,8 @@
       "ratio": 4.56,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -321,7 +363,8 @@
       "ratio": 4.83,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -331,7 +374,8 @@
       "ratio": 4.62,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -341,7 +385,8 @@
       "ratio": 4.34,
       "threshold": 4.5,
       "kind": "exempt",
-      "pass": false
+      "pass": false,
+      "required": false
     },
     {
       "mode": "light",
@@ -351,7 +396,8 @@
       "ratio": 5.7,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -361,7 +407,8 @@
       "ratio": 5.46,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -371,7 +418,8 @@
       "ratio": 12.8,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -381,7 +429,19 @@
       "ratio": 1.23,
       "threshold": 3,
       "kind": "decorative",
-      "pass": false
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "border.default on page",
+      "fg": "border.default",
+      "bg": "surface.page",
+      "ratio": 1.18,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
     },
     {
       "mode": "light",
@@ -391,7 +451,151 @@
       "ratio": 1.48,
       "threshold": 3,
       "kind": "decorative",
-      "pass": false
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "border.strong on page",
+      "fg": "border.strong",
+      "bg": "surface.page",
+      "ratio": 1.42,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.success.border on default",
+      "fg": "feedback.success.border",
+      "bg": "surface.default",
+      "ratio": 1.21,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.success.border on page",
+      "fg": "feedback.success.border",
+      "bg": "surface.page",
+      "ratio": 1.16,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.warning.border on default",
+      "fg": "feedback.warning.border",
+      "bg": "surface.default",
+      "ratio": 1.25,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.warning.border on page",
+      "fg": "feedback.warning.border",
+      "bg": "surface.page",
+      "ratio": 1.19,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.error.border on default",
+      "fg": "feedback.error.border",
+      "bg": "surface.default",
+      "ratio": 1.45,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.error.border on page",
+      "fg": "feedback.error.border",
+      "bg": "surface.page",
+      "ratio": 1.39,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.info.border on default",
+      "fg": "feedback.info.border",
+      "bg": "surface.default",
+      "ratio": 1.22,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "feedback.info.border on page",
+      "fg": "feedback.info.border",
+      "bg": "surface.page",
+      "ratio": 1.17,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "selected.surface on default",
+      "fg": "selected.surface",
+      "bg": "surface.default",
+      "ratio": 1.06,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "selected.surface on page",
+      "fg": "selected.surface",
+      "bg": "surface.page",
+      "ratio": 1.01,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "selected.mark on default",
+      "fg": "selected.mark",
+      "bg": "surface.default",
+      "ratio": 10.64,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "light",
+      "label": "selected.mark on page",
+      "fg": "selected.mark",
+      "bg": "surface.page",
+      "ratio": 10.19,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -401,7 +605,8 @@
       "ratio": 11.24,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -411,7 +616,8 @@
       "ratio": 10.76,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -421,7 +627,8 @@
       "ratio": 3.19,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -431,7 +638,8 @@
       "ratio": 3.05,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -441,7 +649,8 @@
       "ratio": 7.1,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -451,7 +660,8 @@
       "ratio": 6.8,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -461,7 +671,8 @@
       "ratio": 4.1,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -471,7 +682,8 @@
       "ratio": 3.92,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -481,7 +693,8 @@
       "ratio": 6.47,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -491,7 +704,8 @@
       "ratio": 6.19,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -501,7 +715,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -511,7 +726,63 @@
       "ratio": 10.98,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "light",
+      "label": "card edge on page",
+      "fg": "component.card.border",
+      "bg": "surface.page",
+      "ratio": 1.18,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "light",
+      "label": "interactive card edge on page",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.page",
+      "ratio": 4.56,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "light",
+      "label": "interactive card edge on card",
+      "fg": "component.card.borderInteractive",
+      "bg": "component.card.bg",
+      "ratio": 4.76,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "light",
+      "label": "interactive card hover edge on page",
+      "fg": "component.card.borderInteractiveHover",
+      "bg": "surface.page",
+      "ratio": 7.26,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "light",
+      "label": "interactive card edge on subtle",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.subtle",
+      "ratio": 3.82,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -521,7 +792,8 @@
       "ratio": 10.73,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -531,7 +803,8 @@
       "ratio": 16.3,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -541,7 +814,8 @@
       "ratio": 15.6,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -551,7 +825,8 @@
       "ratio": 9.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -561,7 +836,8 @@
       "ratio": 8.93,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -571,7 +847,8 @@
       "ratio": 10.02,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -581,7 +858,8 @@
       "ratio": 9.59,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -591,7 +869,8 @@
       "ratio": 10.19,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -601,7 +880,8 @@
       "ratio": 10.64,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -611,7 +891,8 @@
       "ratio": 8.55,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -621,7 +902,8 @@
       "ratio": 18.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -631,7 +913,8 @@
       "ratio": 16.14,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -641,7 +924,8 @@
       "ratio": 16.3,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -651,7 +935,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -661,7 +946,8 @@
       "ratio": 10.73,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -671,7 +957,8 @@
       "ratio": 4.56,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -681,7 +968,8 @@
       "ratio": 8.31,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -691,7 +979,8 @@
       "ratio": 10.02,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -701,7 +990,8 @@
       "ratio": 10.19,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -711,7 +1001,8 @@
       "ratio": 8.55,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -721,7 +1012,8 @@
       "ratio": 4.34,
       "threshold": 4.5,
       "kind": "exempt",
-      "pass": false
+      "pass": false,
+      "required": false
     },
     {
       "mode": "light",
@@ -731,7 +1023,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -741,7 +1034,8 @@
       "ratio": 9.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -751,7 +1045,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -761,7 +1056,8 @@
       "ratio": 7.58,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -771,7 +1067,8 @@
       "ratio": 5.7,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -781,7 +1078,8 @@
       "ratio": 4.83,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -791,7 +1089,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -801,7 +1100,8 @@
       "ratio": 4.83,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -811,7 +1111,8 @@
       "ratio": 4.83,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -821,7 +1122,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -831,7 +1133,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -841,7 +1144,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -851,7 +1155,8 @@
       "ratio": 7.58,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -861,7 +1166,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -871,7 +1177,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -881,7 +1188,8 @@
       "ratio": 4.34,
       "threshold": 3,
       "kind": "exempt",
-      "pass": true
+      "pass": true,
+      "required": false
     },
     {
       "mode": "light",
@@ -891,7 +1199,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -901,7 +1210,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -911,7 +1221,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -921,7 +1232,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -931,7 +1243,8 @@
       "ratio": 4.34,
       "threshold": 3,
       "kind": "exempt",
-      "pass": true
+      "pass": true,
+      "required": false
     },
     {
       "mode": "light",
@@ -941,7 +1254,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -951,7 +1265,8 @@
       "ratio": 9.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -961,7 +1276,8 @@
       "ratio": 9.33,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -971,7 +1287,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -981,7 +1298,8 @@
       "ratio": 7.58,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -991,7 +1309,8 @@
       "ratio": 5.7,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1001,7 +1320,8 @@
       "ratio": 4.83,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1011,7 +1331,8 @@
       "ratio": 10.73,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1021,7 +1342,8 @@
       "ratio": 4.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1031,7 +1353,8 @@
       "ratio": 10.73,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1041,7 +1364,8 @@
       "ratio": 8.7,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1051,7 +1375,8 @@
       "ratio": 7.13,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1061,7 +1386,8 @@
       "ratio": 8.7,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1071,7 +1397,8 @@
       "ratio": 8.75,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1081,7 +1408,8 @@
       "ratio": 7.09,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1091,7 +1419,8 @@
       "ratio": 8.75,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1101,7 +1430,8 @@
       "ratio": 9.16,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1111,7 +1441,8 @@
       "ratio": 8.31,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1121,7 +1452,8 @@
       "ratio": 9.16,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1131,7 +1463,8 @@
       "ratio": 10.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1141,7 +1474,8 @@
       "ratio": 7.82,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1151,7 +1485,8 @@
       "ratio": 10.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1161,7 +1496,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1171,7 +1507,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1181,7 +1518,8 @@
       "ratio": 9.33,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1191,7 +1529,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1201,7 +1540,8 @@
       "ratio": 16.3,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1211,7 +1551,8 @@
       "ratio": 9.33,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1221,7 +1562,8 @@
       "ratio": 13.09,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1231,7 +1573,8 @@
       "ratio": 10.64,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1241,7 +1584,8 @@
       "ratio": 13.36,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1251,7 +1595,8 @@
       "ratio": 13.36,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1261,7 +1606,8 @@
       "ratio": 10.73,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1271,7 +1617,8 @@
       "ratio": 10.02,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1281,7 +1628,8 @@
       "ratio": 8.05,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1291,7 +1639,8 @@
       "ratio": 16.3,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1301,7 +1650,8 @@
       "ratio": 16.3,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1311,7 +1661,8 @@
       "ratio": 10.98,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1321,7 +1672,8 @@
       "ratio": 16.3,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1331,7 +1683,8 @@
       "ratio": 5.46,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "light",
@@ -1341,7 +1694,8 @@
       "ratio": 5.7,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1351,7 +1705,8 @@
       "ratio": 17.55,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1361,7 +1716,8 @@
       "ratio": 15.6,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1371,7 +1727,8 @@
       "ratio": 16.39,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1381,7 +1738,8 @@
       "ratio": 14.58,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1391,7 +1749,8 @@
       "ratio": 11.96,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1401,7 +1760,8 @@
       "ratio": 14.39,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1411,7 +1771,8 @@
       "ratio": 12.79,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1421,7 +1782,8 @@
       "ratio": 10.49,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1431,7 +1793,8 @@
       "ratio": 14.14,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1441,7 +1804,8 @@
       "ratio": 12.57,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1451,7 +1815,8 @@
       "ratio": 12.79,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1461,7 +1826,8 @@
       "ratio": 14.39,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1471,7 +1837,8 @@
       "ratio": 7.52,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1481,7 +1848,8 @@
       "ratio": 12.03,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1491,7 +1859,8 @@
       "ratio": 8.2,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1501,7 +1870,8 @@
       "ratio": 8.04,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1511,7 +1881,8 @@
       "ratio": 10.86,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1521,7 +1892,8 @@
       "ratio": 11.34,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1531,7 +1903,8 @@
       "ratio": 9.97,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1541,7 +1914,8 @@
       "ratio": 10.49,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1551,7 +1925,8 @@
       "ratio": 10.61,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1561,7 +1936,8 @@
       "ratio": 9.97,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1571,7 +1947,8 @@
       "ratio": 7.89,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1581,7 +1958,8 @@
       "ratio": 10.25,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1591,7 +1969,8 @@
       "ratio": 9.77,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1601,7 +1980,8 @@
       "ratio": 10.99,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1611,7 +1991,8 @@
       "ratio": 10.31,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1621,7 +2002,8 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1631,7 +2013,8 @@
       "ratio": 8.84,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1641,7 +2024,8 @@
       "ratio": 9.94,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1651,7 +2035,8 @@
       "ratio": 4.78,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1661,7 +2046,8 @@
       "ratio": 5.89,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1671,7 +2057,8 @@
       "ratio": 6.62,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1681,7 +2068,8 @@
       "ratio": 4.61,
       "threshold": 4.5,
       "kind": "exempt",
-      "pass": true
+      "pass": true,
+      "required": false
     },
     {
       "mode": "dark",
@@ -1691,7 +2079,8 @@
       "ratio": 5.76,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1701,7 +2090,8 @@
       "ratio": 6.48,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1711,7 +2101,8 @@
       "ratio": 11.94,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1721,7 +2112,19 @@
       "ratio": 1.75,
       "threshold": 3,
       "kind": "decorative",
-      "pass": false
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "border.default on page",
+      "fg": "border.default",
+      "bg": "surface.page",
+      "ratio": 1.96,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
     },
     {
       "mode": "dark",
@@ -1731,7 +2134,151 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "decorative",
-      "pass": true
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "border.strong on page",
+      "fg": "border.strong",
+      "bg": "surface.page",
+      "ratio": 4.78,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.success.border on default",
+      "fg": "feedback.success.border",
+      "bg": "surface.default",
+      "ratio": 2.29,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.success.border on page",
+      "fg": "feedback.success.border",
+      "bg": "surface.page",
+      "ratio": 2.57,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.warning.border on default",
+      "fg": "feedback.warning.border",
+      "bg": "surface.default",
+      "ratio": 2.3,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.warning.border on page",
+      "fg": "feedback.warning.border",
+      "bg": "surface.page",
+      "ratio": 2.58,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.error.border on default",
+      "fg": "feedback.error.border",
+      "bg": "surface.default",
+      "ratio": 1.96,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.error.border on page",
+      "fg": "feedback.error.border",
+      "bg": "surface.page",
+      "ratio": 2.21,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.info.border on default",
+      "fg": "feedback.info.border",
+      "bg": "surface.default",
+      "ratio": 1.45,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "feedback.info.border on page",
+      "fg": "feedback.info.border",
+      "bg": "surface.page",
+      "ratio": 1.63,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "selected.surface on default",
+      "fg": "selected.surface",
+      "bg": "surface.default",
+      "ratio": 1.22,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "selected.surface on page",
+      "fg": "selected.surface",
+      "bg": "surface.page",
+      "ratio": 1.37,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "selected.mark on default",
+      "fg": "selected.mark",
+      "bg": "surface.default",
+      "ratio": 12.57,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "dark",
+      "label": "selected.mark on page",
+      "fg": "selected.mark",
+      "bg": "surface.page",
+      "ratio": 14.14,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1741,7 +2288,8 @@
       "ratio": 3.03,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1751,7 +2299,8 @@
       "ratio": 3.4,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1761,7 +2310,8 @@
       "ratio": 9.76,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1771,7 +2321,8 @@
       "ratio": 10.98,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1781,7 +2332,8 @@
       "ratio": 5.99,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1791,7 +2343,8 @@
       "ratio": 6.73,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1801,7 +2354,8 @@
       "ratio": 12.28,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1811,7 +2365,8 @@
       "ratio": 13.81,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1821,7 +2376,8 @@
       "ratio": 5.89,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1831,7 +2387,8 @@
       "ratio": 6.62,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1841,7 +2398,8 @@
       "ratio": 10.61,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1851,7 +2409,63 @@
       "ratio": 9.91,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "dark",
+      "label": "card edge on page",
+      "fg": "component.card.border",
+      "bg": "surface.page",
+      "ratio": 1.96,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "dark",
+      "label": "interactive card edge on page",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.page",
+      "ratio": 4.78,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "dark",
+      "label": "interactive card edge on card",
+      "fg": "component.card.borderInteractive",
+      "bg": "component.card.bg",
+      "ratio": 4.25,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "dark",
+      "label": "interactive card hover edge on page",
+      "fg": "component.card.borderInteractiveHover",
+      "bg": "surface.page",
+      "ratio": 9.94,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "dark",
+      "label": "interactive card edge on subtle",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.subtle",
+      "ratio": 3.49,
+      "threshold": 3,
+      "kind": "control",
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1861,7 +2475,8 @@
       "ratio": 11.96,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1871,7 +2486,8 @@
       "ratio": 15.6,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1881,7 +2497,8 @@
       "ratio": 17.55,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1891,7 +2508,8 @@
       "ratio": 12.79,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1901,7 +2519,8 @@
       "ratio": 14.39,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1911,7 +2530,8 @@
       "ratio": 13.34,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1921,7 +2541,8 @@
       "ratio": 15,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1931,7 +2552,8 @@
       "ratio": 14.14,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1941,7 +2563,8 @@
       "ratio": 12.57,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1951,7 +2574,8 @@
       "ratio": 10.31,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1961,7 +2585,8 @@
       "ratio": 14.3,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1971,7 +2596,8 @@
       "ratio": 15.49,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1981,7 +2607,8 @@
       "ratio": 12.57,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -1991,7 +2618,8 @@
       "ratio": 10.61,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2001,7 +2629,8 @@
       "ratio": 8.7,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2011,7 +2640,8 @@
       "ratio": 4.78,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2021,7 +2651,8 @@
       "ratio": 9.97,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2031,7 +2662,8 @@
       "ratio": 13.08,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2041,7 +2673,8 @@
       "ratio": 14.14,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2051,7 +2684,8 @@
       "ratio": 10.31,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2061,7 +2695,8 @@
       "ratio": 4.61,
       "threshold": 4.5,
       "kind": "exempt",
-      "pass": true
+      "pass": true,
+      "required": false
     },
     {
       "mode": "dark",
@@ -2071,7 +2706,8 @@
       "ratio": 14.58,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2081,7 +2717,8 @@
       "ratio": 12.79,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2091,7 +2728,8 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2101,7 +2739,8 @@
       "ratio": 8.84,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2111,7 +2750,8 @@
       "ratio": 5.76,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2121,7 +2761,8 @@
       "ratio": 5.89,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2131,7 +2772,8 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2141,7 +2783,8 @@
       "ratio": 5.89,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2151,7 +2794,8 @@
       "ratio": 5.89,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2161,7 +2805,8 @@
       "ratio": 10.61,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2171,7 +2816,8 @@
       "ratio": 10.61,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2181,7 +2827,8 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2191,7 +2838,8 @@
       "ratio": 8.84,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2201,7 +2849,8 @@
       "ratio": 10.61,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2211,7 +2860,8 @@
       "ratio": 10.61,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2221,7 +2871,8 @@
       "ratio": 4.61,
       "threshold": 3,
       "kind": "exempt",
-      "pass": true
+      "pass": true,
+      "required": false
     },
     {
       "mode": "dark",
@@ -2231,7 +2882,8 @@
       "ratio": 3.83,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2241,7 +2893,8 @@
       "ratio": 10.61,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2251,7 +2904,8 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2261,7 +2915,8 @@
       "ratio": 10.61,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2271,7 +2926,8 @@
       "ratio": 4.61,
       "threshold": 3,
       "kind": "exempt",
-      "pass": true
+      "pass": true,
+      "required": false
     },
     {
       "mode": "dark",
@@ -2281,7 +2937,8 @@
       "ratio": 14.58,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2291,7 +2948,8 @@
       "ratio": 12.79,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2301,7 +2959,8 @@
       "ratio": 12.79,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2311,7 +2970,8 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2321,7 +2981,8 @@
       "ratio": 8.84,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2331,7 +2992,8 @@
       "ratio": 5.76,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2341,7 +3003,8 @@
       "ratio": 5.89,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2351,7 +3014,8 @@
       "ratio": 11.96,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2361,7 +3025,8 @@
       "ratio": 4.25,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2371,7 +3036,8 @@
       "ratio": 11.96,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2381,7 +3047,8 @@
       "ratio": 7.52,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2391,7 +3058,8 @@
       "ratio": 9.35,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2401,7 +3069,8 @@
       "ratio": 7.52,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2411,7 +3080,8 @@
       "ratio": 12.03,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2421,7 +3091,8 @@
       "ratio": 9.76,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2431,7 +3102,8 @@
       "ratio": 12.03,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2441,7 +3113,8 @@
       "ratio": 8.2,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2451,7 +3124,8 @@
       "ratio": 8.59,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2461,7 +3135,8 @@
       "ratio": 8.2,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2471,7 +3146,8 @@
       "ratio": 8.04,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2481,7 +3157,8 @@
       "ratio": 9.04,
       "threshold": 3,
       "kind": "control",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2491,7 +3168,8 @@
       "ratio": 8.04,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2501,7 +3179,8 @@
       "ratio": 10.61,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2511,7 +3190,8 @@
       "ratio": 14.58,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2521,7 +3201,8 @@
       "ratio": 12.79,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2531,7 +3212,8 @@
       "ratio": 14.58,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2541,7 +3223,8 @@
       "ratio": 15.6,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2551,7 +3234,8 @@
       "ratio": 12.79,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2561,7 +3245,8 @@
       "ratio": 12.8,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2571,7 +3256,8 @@
       "ratio": 12.57,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2581,7 +3267,8 @@
       "ratio": 10.61,
       "threshold": 3,
       "kind": "ui",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2591,7 +3278,8 @@
       "ratio": 14.58,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2601,7 +3289,8 @@
       "ratio": 11.96,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2611,7 +3300,8 @@
       "ratio": 13.34,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2621,7 +3311,8 @@
       "ratio": 10.94,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2631,7 +3322,8 @@
       "ratio": 15.6,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2641,7 +3333,8 @@
       "ratio": 15.6,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2651,7 +3344,8 @@
       "ratio": 9.91,
       "threshold": 7,
       "kind": "text",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2661,7 +3355,8 @@
       "ratio": 15.6,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2671,7 +3366,8 @@
       "ratio": 6.48,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
     },
     {
       "mode": "dark",
@@ -2681,7 +3377,3374 @@
       "ratio": 5.76,
       "threshold": 3,
       "kind": "focus",
-      "pass": true
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "heading on page",
+      "fg": "text.heading",
+      "bg": "surface.page",
+      "ratio": 15.6,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "heading on default",
+      "fg": "text.heading",
+      "bg": "surface.default",
+      "ratio": 16.3,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "default on page",
+      "fg": "text.default",
+      "bg": "surface.page",
+      "ratio": 12.8,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "default on default",
+      "fg": "text.default",
+      "bg": "surface.default",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "default on subtle",
+      "fg": "text.default",
+      "bg": "surface.subtle",
+      "ratio": 10.73,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "muted on page",
+      "fg": "text.muted",
+      "bg": "surface.page",
+      "ratio": 9.96,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "muted on default",
+      "fg": "text.muted",
+      "bg": "surface.default",
+      "ratio": 10.4,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "muted on subtle",
+      "fg": "text.muted",
+      "bg": "surface.subtle",
+      "ratio": 8.35,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "link on page",
+      "fg": "text.link",
+      "bg": "surface.page",
+      "ratio": 10.19,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "link on default",
+      "fg": "text.link",
+      "bg": "surface.default",
+      "ratio": 10.64,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "placeholder on default",
+      "fg": "text.placeholder",
+      "bg": "surface.default",
+      "ratio": 9.33,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "placeholder on page",
+      "fg": "text.placeholder",
+      "bg": "surface.page",
+      "ratio": 8.93,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "success.text on surface",
+      "fg": "feedback.success.text",
+      "bg": "feedback.success.surface",
+      "ratio": 8.7,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "warning.text on surface",
+      "fg": "feedback.warning.text",
+      "bg": "feedback.warning.surface",
+      "ratio": 8.75,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "error.text on surface",
+      "fg": "feedback.error.text",
+      "bg": "feedback.error.surface",
+      "ratio": 9.16,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "info.text on surface",
+      "fg": "feedback.info.text",
+      "bg": "feedback.info.surface",
+      "ratio": 10.33,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "success.onSolid on solid",
+      "fg": "feedback.success.onSolid",
+      "bg": "feedback.success.solid",
+      "ratio": 7.13,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "warning.onSolid on solid",
+      "fg": "feedback.warning.onSolid",
+      "bg": "feedback.warning.solid",
+      "ratio": 7.09,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "error.onSolid on solid",
+      "fg": "feedback.error.onSolid",
+      "bg": "feedback.error.solid",
+      "ratio": 8.31,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "info.onSolid on solid",
+      "fg": "feedback.info.onSolid",
+      "bg": "feedback.info.solid",
+      "ratio": 7.82,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "onPrimary on primary",
+      "fg": "action.onPrimary",
+      "bg": "action.primary",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "onDanger on danger",
+      "fg": "action.onDanger",
+      "bg": "action.danger",
+      "ratio": 8.31,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "aaaText on aaaSurface",
+      "fg": "accent.aaaText",
+      "bg": "accent.aaaSurface",
+      "ratio": 7.57,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "onAaa on aaaSolid",
+      "fg": "accent.onAaa",
+      "bg": "accent.aaaSolid",
+      "ratio": 7.1,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "cyan accent on default",
+      "fg": "accent.cyan",
+      "bg": "surface.default",
+      "ratio": 9.46,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "cyan accent on page",
+      "fg": "accent.cyan",
+      "bg": "surface.page",
+      "ratio": 9.06,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "selected.text on surface",
+      "fg": "selected.text",
+      "bg": "selected.surface",
+      "ratio": 10.64,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "control border on default",
+      "fg": "border.control",
+      "bg": "surface.default",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "control hover border on default",
+      "fg": "border.controlHover",
+      "bg": "surface.default",
+      "ratio": 10.35,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "control hover border on page",
+      "fg": "border.controlHover",
+      "bg": "surface.page",
+      "ratio": 9.91,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "control border on page",
+      "fg": "border.control",
+      "bg": "surface.page",
+      "ratio": 7.26,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "error border on default",
+      "fg": "border.error",
+      "bg": "surface.default",
+      "ratio": 6.47,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "error border on page",
+      "fg": "border.error",
+      "bg": "surface.page",
+      "ratio": 6.19,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "disabled text on disabledBg",
+      "fg": "action.disabled",
+      "bg": "action.disabledBg",
+      "ratio": 4.34,
+      "threshold": 4.5,
+      "kind": "exempt",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "lightContrast",
+      "label": "focus border on default",
+      "fg": "border.focus",
+      "bg": "surface.default",
+      "ratio": 5.7,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "focusRing on page",
+      "fg": "action.focusRing",
+      "bg": "surface.page",
+      "ratio": 5.46,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "primary on page (accent)",
+      "fg": "action.primary",
+      "bg": "surface.page",
+      "ratio": 12.8,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "border.default on default",
+      "fg": "border.default",
+      "bg": "surface.default",
+      "ratio": 4.76,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "border.default on page",
+      "fg": "border.default",
+      "bg": "surface.page",
+      "ratio": 4.56,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "border.strong on default",
+      "fg": "border.strong",
+      "bg": "surface.default",
+      "ratio": 7.58,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "border.strong on page",
+      "fg": "border.strong",
+      "bg": "surface.page",
+      "ratio": 7.26,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.success.border on default",
+      "fg": "feedback.success.border",
+      "bg": "surface.default",
+      "ratio": 5.02,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.success.border on page",
+      "fg": "feedback.success.border",
+      "bg": "surface.page",
+      "ratio": 4.8,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.warning.border on default",
+      "fg": "feedback.warning.border",
+      "bg": "surface.default",
+      "ratio": 5.02,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.warning.border on page",
+      "fg": "feedback.warning.border",
+      "bg": "surface.page",
+      "ratio": 4.81,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.error.border on default",
+      "fg": "feedback.error.border",
+      "bg": "surface.default",
+      "ratio": 6.47,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.error.border on page",
+      "fg": "feedback.error.border",
+      "bg": "surface.page",
+      "ratio": 6.19,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.info.border on default",
+      "fg": "feedback.info.border",
+      "bg": "surface.default",
+      "ratio": 7.82,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "feedback.info.border on page",
+      "fg": "feedback.info.border",
+      "bg": "surface.page",
+      "ratio": 7.48,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "selected.surface on default",
+      "fg": "selected.surface",
+      "bg": "surface.default",
+      "ratio": 10.64,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "selected.surface on page",
+      "fg": "selected.surface",
+      "bg": "surface.page",
+      "ratio": 10.19,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "selected.mark on default",
+      "fg": "selected.mark",
+      "bg": "surface.default",
+      "ratio": 10.64,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "selected.mark on page",
+      "fg": "selected.mark",
+      "bg": "surface.page",
+      "ratio": 10.19,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.1 on default",
+      "fg": "chart.1",
+      "bg": "surface.default",
+      "ratio": 11.24,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.1 on page",
+      "fg": "chart.1",
+      "bg": "surface.page",
+      "ratio": 10.76,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.2 on default",
+      "fg": "chart.2",
+      "bg": "surface.default",
+      "ratio": 3.19,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.2 on page",
+      "fg": "chart.2",
+      "bg": "surface.page",
+      "ratio": 3.05,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.3 on default",
+      "fg": "chart.3",
+      "bg": "surface.default",
+      "ratio": 7.1,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.3 on page",
+      "fg": "chart.3",
+      "bg": "surface.page",
+      "ratio": 6.8,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.4 on default",
+      "fg": "chart.4",
+      "bg": "surface.default",
+      "ratio": 4.1,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.4 on page",
+      "fg": "chart.4",
+      "bg": "surface.page",
+      "ratio": 3.92,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.5 on default",
+      "fg": "chart.5",
+      "bg": "surface.default",
+      "ratio": 6.47,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chart.5 on page",
+      "fg": "chart.5",
+      "bg": "surface.page",
+      "ratio": 6.19,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button primary label",
+      "fg": "component.button.primary.fg",
+      "bg": "component.button.primary.bg",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "muted text on inverse",
+      "fg": "text.inverseMuted",
+      "bg": "surface.inverse",
+      "ratio": 10.98,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "card edge on page",
+      "fg": "component.card.border",
+      "bg": "surface.page",
+      "ratio": 4.56,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "interactive card edge on page",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.page",
+      "ratio": 7.26,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "interactive card edge on card",
+      "fg": "component.card.borderInteractive",
+      "bg": "component.card.bg",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "interactive card hover edge on page",
+      "fg": "component.card.borderInteractiveHover",
+      "bg": "surface.page",
+      "ratio": 9.91,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "interactive card edge on subtle",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.subtle",
+      "ratio": 6.09,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "input text read-only",
+      "fg": "component.input.fg",
+      "bg": "component.input.bgReadOnly",
+      "ratio": 10.73,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "field label on default",
+      "fg": "component.field.labelFg",
+      "bg": "surface.default",
+      "ratio": 16.3,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "field label on page",
+      "fg": "component.field.labelFg",
+      "bg": "surface.page",
+      "ratio": 15.6,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "field helper on default",
+      "fg": "component.field.helperFg",
+      "bg": "surface.default",
+      "ratio": 10.4,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "field helper on page",
+      "fg": "component.field.helperFg",
+      "bg": "surface.page",
+      "ratio": 9.96,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "field error on default",
+      "fg": "component.field.errorFg",
+      "bg": "surface.default",
+      "ratio": 10.02,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "field error on page",
+      "fg": "component.field.errorFg",
+      "bg": "surface.page",
+      "ratio": 9.59,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "link label on page",
+      "fg": "component.link.fg",
+      "bg": "surface.page",
+      "ratio": 10.19,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "link label on default",
+      "fg": "component.link.fg",
+      "bg": "surface.default",
+      "ratio": 10.64,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "link label on subtle",
+      "fg": "component.link.fg",
+      "bg": "surface.subtle",
+      "ratio": 8.55,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button primary label pressed",
+      "fg": "component.button.primary.fg",
+      "bg": "component.button.primary.bgPressed",
+      "ratio": 18.33,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button danger label pressed",
+      "fg": "component.button.danger.fg",
+      "bg": "component.button.danger.bgPressed",
+      "ratio": 16.14,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button primary hover label",
+      "fg": "component.button.primary.fg",
+      "bg": "component.button.primary.bgHover",
+      "ratio": 16.3,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button secondary label",
+      "fg": "component.button.secondary.fg",
+      "bg": "component.button.secondary.bg",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button secondary hover label",
+      "fg": "component.button.secondary.fg",
+      "bg": "component.button.secondary.bgHover",
+      "ratio": 10.73,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button secondary edge",
+      "fg": "component.button.secondary.border",
+      "bg": "surface.page",
+      "ratio": 7.26,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button danger label",
+      "fg": "component.button.danger.fg",
+      "bg": "component.button.danger.bg",
+      "ratio": 8.31,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button danger hover label",
+      "fg": "component.button.danger.fg",
+      "bg": "component.button.danger.bgHover",
+      "ratio": 10.02,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button text label",
+      "fg": "component.button.text.fg",
+      "bg": "surface.page",
+      "ratio": 10.19,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button text hover label",
+      "fg": "component.button.text.fg",
+      "bg": "component.button.text.bgHover",
+      "ratio": 8.55,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "button disabled label",
+      "fg": "component.button.disabled.fg",
+      "bg": "component.button.disabled.bg",
+      "ratio": 4.34,
+      "threshold": 4.5,
+      "kind": "exempt",
+      "pass": false,
+      "required": false
+    },
+    {
+      "mode": "lightContrast",
+      "label": "input text",
+      "fg": "component.input.fg",
+      "bg": "component.input.bg",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "input placeholder",
+      "fg": "component.input.placeholder",
+      "bg": "component.input.bg",
+      "ratio": 9.33,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "input edge",
+      "fg": "component.input.border",
+      "bg": "component.input.bg",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "input hover edge",
+      "fg": "component.input.borderHover",
+      "bg": "component.input.bg",
+      "ratio": 10.35,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "input focus edge",
+      "fg": "component.input.borderFocus",
+      "bg": "component.input.bg",
+      "ratio": 5.7,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "input error edge",
+      "fg": "component.input.borderError",
+      "bg": "component.input.bg",
+      "ratio": 6.47,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "checkbox edge",
+      "fg": "component.checkbox.border",
+      "bg": "surface.default",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "checkbox error edge",
+      "fg": "component.checkbox.borderError",
+      "bg": "surface.default",
+      "ratio": 6.47,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "radio error edge",
+      "fg": "component.radio.borderError",
+      "bg": "surface.default",
+      "ratio": 6.47,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "checkbox checked fill",
+      "fg": "component.checkbox.checkedBg",
+      "bg": "surface.default",
+      "ratio": 13.36,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "checkbox check mark",
+      "fg": "component.checkbox.checkedFg",
+      "bg": "component.checkbox.checkedBg",
+      "ratio": 13.36,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "radio edge",
+      "fg": "component.radio.border",
+      "bg": "surface.default",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "radio hover edge",
+      "fg": "component.radio.borderHover",
+      "bg": "surface.default",
+      "ratio": 10.35,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "radio checked fill",
+      "fg": "component.radio.checkedBg",
+      "bg": "surface.default",
+      "ratio": 13.36,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "radio mark",
+      "fg": "component.radio.checkedFg",
+      "bg": "component.radio.checkedBg",
+      "ratio": 13.36,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "radio disabled edge",
+      "fg": "component.radio.disabled",
+      "bg": "component.radio.disabledBg",
+      "ratio": 4.34,
+      "threshold": 3,
+      "kind": "exempt",
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "lightContrast",
+      "label": "switch thumb on track",
+      "fg": "component.switch.thumb",
+      "bg": "component.switch.track",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "switch thumb on checked track",
+      "fg": "component.switch.thumbChecked",
+      "bg": "component.switch.trackChecked",
+      "ratio": 13.36,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "switch track on surface",
+      "fg": "component.switch.track",
+      "bg": "surface.default",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "switch checked track on surface",
+      "fg": "component.switch.trackChecked",
+      "bg": "surface.default",
+      "ratio": 13.36,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "switch disabled thumb on track",
+      "fg": "component.switch.thumbDisabled",
+      "bg": "component.switch.trackDisabled",
+      "ratio": 4.34,
+      "threshold": 3,
+      "kind": "exempt",
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "lightContrast",
+      "label": "select text",
+      "fg": "component.select.fg",
+      "bg": "component.select.bg",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "select placeholder",
+      "fg": "component.select.placeholder",
+      "bg": "component.select.bg",
+      "ratio": 9.33,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "select icon",
+      "fg": "component.select.icon",
+      "bg": "component.select.bg",
+      "ratio": 10.4,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "select edge",
+      "fg": "component.select.border",
+      "bg": "component.select.bg",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "select hover edge",
+      "fg": "component.select.borderHover",
+      "bg": "component.select.bg",
+      "ratio": 10.35,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "select focus edge",
+      "fg": "component.select.borderFocus",
+      "bg": "component.select.bg",
+      "ratio": 5.7,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "select error edge",
+      "fg": "component.select.borderError",
+      "bg": "component.select.bg",
+      "ratio": 6.47,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip neutral label",
+      "fg": "component.chip.neutral.fg",
+      "bg": "component.chip.neutral.bg",
+      "ratio": 10.73,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip neutral edge",
+      "fg": "component.chip.neutral.border",
+      "bg": "surface.default",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "badge neutral label",
+      "fg": "component.badge.neutral.fg",
+      "bg": "component.badge.neutral.bg",
+      "ratio": 10.73,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip success label",
+      "fg": "component.chip.success.fg",
+      "bg": "component.chip.success.bg",
+      "ratio": 8.7,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip success edge",
+      "fg": "component.chip.success.border",
+      "bg": "surface.default",
+      "ratio": 7.13,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "badge success label",
+      "fg": "component.badge.success.fg",
+      "bg": "component.badge.success.bg",
+      "ratio": 8.7,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip warning label",
+      "fg": "component.chip.warning.fg",
+      "bg": "component.chip.warning.bg",
+      "ratio": 8.75,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip warning edge",
+      "fg": "component.chip.warning.border",
+      "bg": "surface.default",
+      "ratio": 7.09,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "badge warning label",
+      "fg": "component.badge.warning.fg",
+      "bg": "component.badge.warning.bg",
+      "ratio": 8.75,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip error label",
+      "fg": "component.chip.error.fg",
+      "bg": "component.chip.error.bg",
+      "ratio": 9.16,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip error edge",
+      "fg": "component.chip.error.border",
+      "bg": "surface.default",
+      "ratio": 8.31,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "badge error label",
+      "fg": "component.badge.error.fg",
+      "bg": "component.badge.error.bg",
+      "ratio": 9.16,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip info label",
+      "fg": "component.chip.info.fg",
+      "bg": "component.chip.info.bg",
+      "ratio": 10.33,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "chip info edge",
+      "fg": "component.chip.info.border",
+      "bg": "surface.default",
+      "ratio": 7.82,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "badge info label",
+      "fg": "component.badge.info.fg",
+      "bg": "component.badge.info.bg",
+      "ratio": 10.33,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "skip link label",
+      "fg": "component.skipLink.fg",
+      "bg": "component.skipLink.bg",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "icon on default",
+      "fg": "component.icon.fg",
+      "bg": "surface.default",
+      "ratio": 13.36,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "icon muted on default",
+      "fg": "component.icon.fgMuted",
+      "bg": "surface.default",
+      "ratio": 10.4,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "dialog text",
+      "fg": "component.dialog.fg",
+      "bg": "component.dialog.bg",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "dialog title",
+      "fg": "component.dialog.titleFg",
+      "bg": "component.dialog.bg",
+      "ratio": 16.3,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "tabs label",
+      "fg": "component.tabs.fg",
+      "bg": "surface.default",
+      "ratio": 10.4,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "tabs label on hover",
+      "fg": "component.tabs.fgHover",
+      "bg": "component.tabs.bgHover",
+      "ratio": 13.09,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "tabs selected label",
+      "fg": "component.tabs.fgSelected",
+      "bg": "surface.default",
+      "ratio": 10.64,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "tabs indicator",
+      "fg": "component.tabs.indicator",
+      "bg": "surface.default",
+      "ratio": 13.36,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "menu item",
+      "fg": "component.menu.fg",
+      "bg": "component.menu.bg",
+      "ratio": 13.36,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "menu item on hover",
+      "fg": "component.menu.fg",
+      "bg": "component.menu.itemBgHover",
+      "ratio": 10.73,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "menu danger item",
+      "fg": "component.menu.itemFgDanger",
+      "bg": "component.menu.bg",
+      "ratio": 10.02,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "menu danger item on hover",
+      "fg": "component.menu.itemFgDanger",
+      "bg": "component.menu.itemBgHover",
+      "ratio": 8.05,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "tooltip text",
+      "fg": "component.tooltip.fg",
+      "bg": "component.tooltip.bg",
+      "ratio": 16.3,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "toast text",
+      "fg": "component.toast.fg",
+      "bg": "component.toast.bg",
+      "ratio": 16.3,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "toast muted text",
+      "fg": "component.toast.fgMuted",
+      "bg": "component.toast.bg",
+      "ratio": 10.98,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "focus ring on toast",
+      "fg": "component.toast.focusRing",
+      "bg": "component.toast.bg",
+      "ratio": 16.3,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "focus ring on page",
+      "fg": "component.focus.ring.color",
+      "bg": "surface.page",
+      "ratio": 5.46,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
+      "label": "focus ring on default",
+      "fg": "component.focus.ring.color",
+      "bg": "surface.default",
+      "ratio": 5.7,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "heading on page",
+      "fg": "text.heading",
+      "bg": "surface.page",
+      "ratio": 17.55,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "heading on default",
+      "fg": "text.heading",
+      "bg": "surface.default",
+      "ratio": 15.6,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "default on page",
+      "fg": "text.default",
+      "bg": "surface.page",
+      "ratio": 16.39,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "default on default",
+      "fg": "text.default",
+      "bg": "surface.default",
+      "ratio": 14.58,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "default on subtle",
+      "fg": "text.default",
+      "bg": "surface.subtle",
+      "ratio": 11.96,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "muted on page",
+      "fg": "text.muted",
+      "bg": "surface.page",
+      "ratio": 15.4,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "muted on default",
+      "fg": "text.muted",
+      "bg": "surface.default",
+      "ratio": 13.7,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "muted on subtle",
+      "fg": "text.muted",
+      "bg": "surface.subtle",
+      "ratio": 11.23,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "link on page",
+      "fg": "text.link",
+      "bg": "surface.page",
+      "ratio": 14.14,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "link on default",
+      "fg": "text.link",
+      "bg": "surface.default",
+      "ratio": 12.57,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "placeholder on default",
+      "fg": "text.placeholder",
+      "bg": "surface.default",
+      "ratio": 12.79,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "placeholder on page",
+      "fg": "text.placeholder",
+      "bg": "surface.page",
+      "ratio": 14.39,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "success.text on surface",
+      "fg": "feedback.success.text",
+      "bg": "feedback.success.surface",
+      "ratio": 7.52,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "warning.text on surface",
+      "fg": "feedback.warning.text",
+      "bg": "feedback.warning.surface",
+      "ratio": 12.03,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "error.text on surface",
+      "fg": "feedback.error.text",
+      "bg": "feedback.error.surface",
+      "ratio": 8.2,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "info.text on surface",
+      "fg": "feedback.info.text",
+      "bg": "feedback.info.surface",
+      "ratio": 8.04,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "success.onSolid on solid",
+      "fg": "feedback.success.onSolid",
+      "bg": "feedback.success.solid",
+      "ratio": 10.86,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "warning.onSolid on solid",
+      "fg": "feedback.warning.onSolid",
+      "bg": "feedback.warning.solid",
+      "ratio": 11.34,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "error.onSolid on solid",
+      "fg": "feedback.error.onSolid",
+      "bg": "feedback.error.solid",
+      "ratio": 9.97,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "info.onSolid on solid",
+      "fg": "feedback.info.onSolid",
+      "bg": "feedback.info.solid",
+      "ratio": 10.49,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "onPrimary on primary",
+      "fg": "action.onPrimary",
+      "bg": "action.primary",
+      "ratio": 10.61,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "onDanger on danger",
+      "fg": "action.onDanger",
+      "bg": "action.danger",
+      "ratio": 9.97,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "aaaText on aaaSurface",
+      "fg": "accent.aaaText",
+      "bg": "accent.aaaSurface",
+      "ratio": 7.89,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "onAaa on aaaSolid",
+      "fg": "accent.onAaa",
+      "bg": "accent.aaaSolid",
+      "ratio": 10.25,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "cyan accent on default",
+      "fg": "accent.cyan",
+      "bg": "surface.default",
+      "ratio": 9.77,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "cyan accent on page",
+      "fg": "accent.cyan",
+      "bg": "surface.page",
+      "ratio": 10.99,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "selected.text on surface",
+      "fg": "selected.text",
+      "bg": "selected.surface",
+      "ratio": 10.61,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "control border on default",
+      "fg": "border.control",
+      "bg": "surface.default",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "control hover border on default",
+      "fg": "border.controlHover",
+      "bg": "surface.default",
+      "ratio": 12.79,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "control hover border on page",
+      "fg": "border.controlHover",
+      "bg": "surface.page",
+      "ratio": 14.39,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "control border on page",
+      "fg": "border.control",
+      "bg": "surface.page",
+      "ratio": 9.94,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "error border on default",
+      "fg": "border.error",
+      "bg": "surface.default",
+      "ratio": 5.89,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "error border on page",
+      "fg": "border.error",
+      "bg": "surface.page",
+      "ratio": 6.62,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "disabled text on disabledBg",
+      "fg": "action.disabled",
+      "bg": "action.disabledBg",
+      "ratio": 4.61,
+      "threshold": 4.5,
+      "kind": "exempt",
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "darkContrast",
+      "label": "focus border on default",
+      "fg": "border.focus",
+      "bg": "surface.default",
+      "ratio": 5.76,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "focusRing on page",
+      "fg": "action.focusRing",
+      "bg": "surface.page",
+      "ratio": 6.48,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "primary on page (accent)",
+      "fg": "action.primary",
+      "bg": "surface.page",
+      "ratio": 11.94,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "border.default on default",
+      "fg": "border.default",
+      "bg": "surface.default",
+      "ratio": 4.25,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "border.default on page",
+      "fg": "border.default",
+      "bg": "surface.page",
+      "ratio": 4.78,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "border.strong on default",
+      "fg": "border.strong",
+      "bg": "surface.default",
+      "ratio": 5.62,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "border.strong on page",
+      "fg": "border.strong",
+      "bg": "surface.page",
+      "ratio": 6.32,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.success.border on default",
+      "fg": "feedback.success.border",
+      "bg": "surface.default",
+      "ratio": 9.35,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.success.border on page",
+      "fg": "feedback.success.border",
+      "bg": "surface.page",
+      "ratio": 10.52,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.warning.border on default",
+      "fg": "feedback.warning.border",
+      "bg": "surface.default",
+      "ratio": 9.76,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.warning.border on page",
+      "fg": "feedback.warning.border",
+      "bg": "surface.page",
+      "ratio": 10.98,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.error.border on default",
+      "fg": "feedback.error.border",
+      "bg": "surface.default",
+      "ratio": 5.89,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.error.border on page",
+      "fg": "feedback.error.border",
+      "bg": "surface.page",
+      "ratio": 6.62,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.info.border on default",
+      "fg": "feedback.info.border",
+      "bg": "surface.default",
+      "ratio": 6.41,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "feedback.info.border on page",
+      "fg": "feedback.info.border",
+      "bg": "surface.page",
+      "ratio": 7.21,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "selected.surface on default",
+      "fg": "selected.surface",
+      "bg": "surface.default",
+      "ratio": 10.61,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "selected.surface on page",
+      "fg": "selected.surface",
+      "bg": "surface.page",
+      "ratio": 11.94,
+      "threshold": 3,
+      "kind": "selected",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "selected.mark on default",
+      "fg": "selected.mark",
+      "bg": "surface.default",
+      "ratio": 12.57,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "selected.mark on page",
+      "fg": "selected.mark",
+      "bg": "surface.page",
+      "ratio": 14.14,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.1 on default",
+      "fg": "chart.1",
+      "bg": "surface.default",
+      "ratio": 3.03,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.1 on page",
+      "fg": "chart.1",
+      "bg": "surface.page",
+      "ratio": 3.4,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.2 on default",
+      "fg": "chart.2",
+      "bg": "surface.default",
+      "ratio": 9.76,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.2 on page",
+      "fg": "chart.2",
+      "bg": "surface.page",
+      "ratio": 10.98,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.3 on default",
+      "fg": "chart.3",
+      "bg": "surface.default",
+      "ratio": 5.99,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.3 on page",
+      "fg": "chart.3",
+      "bg": "surface.page",
+      "ratio": 6.73,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.4 on default",
+      "fg": "chart.4",
+      "bg": "surface.default",
+      "ratio": 12.28,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.4 on page",
+      "fg": "chart.4",
+      "bg": "surface.page",
+      "ratio": 13.81,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.5 on default",
+      "fg": "chart.5",
+      "bg": "surface.default",
+      "ratio": 5.89,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chart.5 on page",
+      "fg": "chart.5",
+      "bg": "surface.page",
+      "ratio": 6.62,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button primary label",
+      "fg": "component.button.primary.fg",
+      "bg": "component.button.primary.bg",
+      "ratio": 10.61,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "muted text on inverse",
+      "fg": "text.inverseMuted",
+      "bg": "surface.inverse",
+      "ratio": 9.91,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "card edge on page",
+      "fg": "component.card.border",
+      "bg": "surface.page",
+      "ratio": 4.78,
+      "threshold": 3,
+      "kind": "decorative",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "interactive card edge on page",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.page",
+      "ratio": 9.94,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "interactive card edge on card",
+      "fg": "component.card.borderInteractive",
+      "bg": "component.card.bg",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "interactive card hover edge on page",
+      "fg": "component.card.borderInteractiveHover",
+      "bg": "surface.page",
+      "ratio": 14.39,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "interactive card edge on subtle",
+      "fg": "component.card.borderInteractive",
+      "bg": "surface.subtle",
+      "ratio": 7.25,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "input text read-only",
+      "fg": "component.input.fg",
+      "bg": "component.input.bgReadOnly",
+      "ratio": 11.96,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "field label on default",
+      "fg": "component.field.labelFg",
+      "bg": "surface.default",
+      "ratio": 15.6,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "field label on page",
+      "fg": "component.field.labelFg",
+      "bg": "surface.page",
+      "ratio": 17.55,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "field helper on default",
+      "fg": "component.field.helperFg",
+      "bg": "surface.default",
+      "ratio": 13.7,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "field helper on page",
+      "fg": "component.field.helperFg",
+      "bg": "surface.page",
+      "ratio": 15.4,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "field error on default",
+      "fg": "component.field.errorFg",
+      "bg": "surface.default",
+      "ratio": 13.34,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "field error on page",
+      "fg": "component.field.errorFg",
+      "bg": "surface.page",
+      "ratio": 15,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "link label on page",
+      "fg": "component.link.fg",
+      "bg": "surface.page",
+      "ratio": 14.14,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "link label on default",
+      "fg": "component.link.fg",
+      "bg": "surface.default",
+      "ratio": 12.57,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "link label on subtle",
+      "fg": "component.link.fg",
+      "bg": "surface.subtle",
+      "ratio": 10.31,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button primary label pressed",
+      "fg": "component.button.primary.fg",
+      "bg": "component.button.primary.bgPressed",
+      "ratio": 14.3,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button danger label pressed",
+      "fg": "component.button.danger.fg",
+      "bg": "component.button.danger.bgPressed",
+      "ratio": 15.49,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button primary hover label",
+      "fg": "component.button.primary.fg",
+      "bg": "component.button.primary.bgHover",
+      "ratio": 12.57,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button secondary label",
+      "fg": "component.button.secondary.fg",
+      "bg": "component.button.secondary.bg",
+      "ratio": 10.61,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button secondary hover label",
+      "fg": "component.button.secondary.fg",
+      "bg": "component.button.secondary.bgHover",
+      "ratio": 8.7,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button secondary edge",
+      "fg": "component.button.secondary.border",
+      "bg": "surface.page",
+      "ratio": 9.94,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button danger label",
+      "fg": "component.button.danger.fg",
+      "bg": "component.button.danger.bg",
+      "ratio": 9.97,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button danger hover label",
+      "fg": "component.button.danger.fg",
+      "bg": "component.button.danger.bgHover",
+      "ratio": 13.08,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button text label",
+      "fg": "component.button.text.fg",
+      "bg": "surface.page",
+      "ratio": 14.14,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button text hover label",
+      "fg": "component.button.text.fg",
+      "bg": "component.button.text.bgHover",
+      "ratio": 10.31,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "button disabled label",
+      "fg": "component.button.disabled.fg",
+      "bg": "component.button.disabled.bg",
+      "ratio": 4.61,
+      "threshold": 4.5,
+      "kind": "exempt",
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "darkContrast",
+      "label": "input text",
+      "fg": "component.input.fg",
+      "bg": "component.input.bg",
+      "ratio": 14.58,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "input placeholder",
+      "fg": "component.input.placeholder",
+      "bg": "component.input.bg",
+      "ratio": 12.79,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "input edge",
+      "fg": "component.input.border",
+      "bg": "component.input.bg",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "input hover edge",
+      "fg": "component.input.borderHover",
+      "bg": "component.input.bg",
+      "ratio": 12.79,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "input focus edge",
+      "fg": "component.input.borderFocus",
+      "bg": "component.input.bg",
+      "ratio": 5.76,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "input error edge",
+      "fg": "component.input.borderError",
+      "bg": "component.input.bg",
+      "ratio": 5.89,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "checkbox edge",
+      "fg": "component.checkbox.border",
+      "bg": "surface.default",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "checkbox error edge",
+      "fg": "component.checkbox.borderError",
+      "bg": "surface.default",
+      "ratio": 5.89,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "radio error edge",
+      "fg": "component.radio.borderError",
+      "bg": "surface.default",
+      "ratio": 5.89,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "checkbox checked fill",
+      "fg": "component.checkbox.checkedBg",
+      "bg": "surface.default",
+      "ratio": 10.61,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "checkbox check mark",
+      "fg": "component.checkbox.checkedFg",
+      "bg": "component.checkbox.checkedBg",
+      "ratio": 10.61,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "radio edge",
+      "fg": "component.radio.border",
+      "bg": "surface.default",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "radio hover edge",
+      "fg": "component.radio.borderHover",
+      "bg": "surface.default",
+      "ratio": 12.79,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "radio checked fill",
+      "fg": "component.radio.checkedBg",
+      "bg": "surface.default",
+      "ratio": 10.61,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "radio mark",
+      "fg": "component.radio.checkedFg",
+      "bg": "component.radio.checkedBg",
+      "ratio": 10.61,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "radio disabled edge",
+      "fg": "component.radio.disabled",
+      "bg": "component.radio.disabledBg",
+      "ratio": 4.61,
+      "threshold": 3,
+      "kind": "exempt",
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "darkContrast",
+      "label": "switch thumb on track",
+      "fg": "component.switch.thumb",
+      "bg": "component.switch.track",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "switch thumb on checked track",
+      "fg": "component.switch.thumbChecked",
+      "bg": "component.switch.trackChecked",
+      "ratio": 10.61,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "switch track on surface",
+      "fg": "component.switch.track",
+      "bg": "surface.default",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "switch checked track on surface",
+      "fg": "component.switch.trackChecked",
+      "bg": "surface.default",
+      "ratio": 10.61,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "switch disabled thumb on track",
+      "fg": "component.switch.thumbDisabled",
+      "bg": "component.switch.trackDisabled",
+      "ratio": 4.61,
+      "threshold": 3,
+      "kind": "exempt",
+      "pass": true,
+      "required": false
+    },
+    {
+      "mode": "darkContrast",
+      "label": "select text",
+      "fg": "component.select.fg",
+      "bg": "component.select.bg",
+      "ratio": 14.58,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "select placeholder",
+      "fg": "component.select.placeholder",
+      "bg": "component.select.bg",
+      "ratio": 12.79,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "select icon",
+      "fg": "component.select.icon",
+      "bg": "component.select.bg",
+      "ratio": 13.7,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "select edge",
+      "fg": "component.select.border",
+      "bg": "component.select.bg",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "select hover edge",
+      "fg": "component.select.borderHover",
+      "bg": "component.select.bg",
+      "ratio": 12.79,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "select focus edge",
+      "fg": "component.select.borderFocus",
+      "bg": "component.select.bg",
+      "ratio": 5.76,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "select error edge",
+      "fg": "component.select.borderError",
+      "bg": "component.select.bg",
+      "ratio": 5.89,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip neutral label",
+      "fg": "component.chip.neutral.fg",
+      "bg": "component.chip.neutral.bg",
+      "ratio": 11.96,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip neutral edge",
+      "fg": "component.chip.neutral.border",
+      "bg": "surface.default",
+      "ratio": 8.84,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "badge neutral label",
+      "fg": "component.badge.neutral.fg",
+      "bg": "component.badge.neutral.bg",
+      "ratio": 11.96,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip success label",
+      "fg": "component.chip.success.fg",
+      "bg": "component.chip.success.bg",
+      "ratio": 7.52,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip success edge",
+      "fg": "component.chip.success.border",
+      "bg": "surface.default",
+      "ratio": 9.35,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "badge success label",
+      "fg": "component.badge.success.fg",
+      "bg": "component.badge.success.bg",
+      "ratio": 7.52,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip warning label",
+      "fg": "component.chip.warning.fg",
+      "bg": "component.chip.warning.bg",
+      "ratio": 12.03,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip warning edge",
+      "fg": "component.chip.warning.border",
+      "bg": "surface.default",
+      "ratio": 9.76,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "badge warning label",
+      "fg": "component.badge.warning.fg",
+      "bg": "component.badge.warning.bg",
+      "ratio": 12.03,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip error label",
+      "fg": "component.chip.error.fg",
+      "bg": "component.chip.error.bg",
+      "ratio": 8.2,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip error edge",
+      "fg": "component.chip.error.border",
+      "bg": "surface.default",
+      "ratio": 8.59,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "badge error label",
+      "fg": "component.badge.error.fg",
+      "bg": "component.badge.error.bg",
+      "ratio": 8.2,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip info label",
+      "fg": "component.chip.info.fg",
+      "bg": "component.chip.info.bg",
+      "ratio": 8.04,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "chip info edge",
+      "fg": "component.chip.info.border",
+      "bg": "surface.default",
+      "ratio": 9.04,
+      "threshold": 4.5,
+      "kind": "control",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "badge info label",
+      "fg": "component.badge.info.fg",
+      "bg": "component.badge.info.bg",
+      "ratio": 8.04,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "skip link label",
+      "fg": "component.skipLink.fg",
+      "bg": "component.skipLink.bg",
+      "ratio": 10.61,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "icon on default",
+      "fg": "component.icon.fg",
+      "bg": "surface.default",
+      "ratio": 14.58,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "icon muted on default",
+      "fg": "component.icon.fgMuted",
+      "bg": "surface.default",
+      "ratio": 13.7,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "dialog text",
+      "fg": "component.dialog.fg",
+      "bg": "component.dialog.bg",
+      "ratio": 14.58,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "dialog title",
+      "fg": "component.dialog.titleFg",
+      "bg": "component.dialog.bg",
+      "ratio": 15.6,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "tabs label",
+      "fg": "component.tabs.fg",
+      "bg": "surface.default",
+      "ratio": 13.7,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "tabs label on hover",
+      "fg": "component.tabs.fgHover",
+      "bg": "component.tabs.bgHover",
+      "ratio": 12.8,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "tabs selected label",
+      "fg": "component.tabs.fgSelected",
+      "bg": "surface.default",
+      "ratio": 12.57,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "tabs indicator",
+      "fg": "component.tabs.indicator",
+      "bg": "surface.default",
+      "ratio": 10.61,
+      "threshold": 3,
+      "kind": "ui",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "menu item",
+      "fg": "component.menu.fg",
+      "bg": "component.menu.bg",
+      "ratio": 14.58,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "menu item on hover",
+      "fg": "component.menu.fg",
+      "bg": "component.menu.itemBgHover",
+      "ratio": 11.96,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "menu danger item",
+      "fg": "component.menu.itemFgDanger",
+      "bg": "component.menu.bg",
+      "ratio": 13.34,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "menu danger item on hover",
+      "fg": "component.menu.itemFgDanger",
+      "bg": "component.menu.itemBgHover",
+      "ratio": 10.94,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "tooltip text",
+      "fg": "component.tooltip.fg",
+      "bg": "component.tooltip.bg",
+      "ratio": 15.6,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "toast text",
+      "fg": "component.toast.fg",
+      "bg": "component.toast.bg",
+      "ratio": 15.6,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "toast muted text",
+      "fg": "component.toast.fgMuted",
+      "bg": "component.toast.bg",
+      "ratio": 9.91,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "focus ring on toast",
+      "fg": "component.toast.focusRing",
+      "bg": "component.toast.bg",
+      "ratio": 15.6,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "focus ring on page",
+      "fg": "component.focus.ring.color",
+      "bg": "surface.page",
+      "ratio": 6.48,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "focus ring on default",
+      "fg": "component.focus.ring.color",
+      "bg": "surface.default",
+      "ratio": 5.76,
+      "threshold": 4.5,
+      "kind": "focus",
+      "pass": true,
+      "required": true
     }
   ]
 }

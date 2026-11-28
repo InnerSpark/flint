@@ -11,11 +11,12 @@
       "Dark surfaces": "Deep End #0D2230 is the card surface and deep.950 the page, so Flint's chart blue clears 3:1 on cards.",
       "Heat button with Deep End label": "5.76:1, under 7:1. The primary button is Deep End navy with a white label instead."
     },
-    "added": "Dark mode: Deep End surfaces, teal.300 primary with a Deep End label, heat.400 focus ring. Charts keep Flint's palette in both modes so the color-vision check holds."
+    "added": "Dark mode: Deep End surfaces, teal.300 primary with a Deep End label, heat.400 focus ring. Charts keep Flint's palette in both modes so the color-vision check holds.",
+    "increaseContrast": "Increase Contrast: muted text deep.700 (light) and a new deep.75 (dark), selected rows teal.900 with white (light) and teal.300 with Deep End (dark), Deep End borders in dark (deep.400 edges, deep.200 controls), Deep End switch thumb. Base Increase Contrast values would have replaced TubHop's own colors, so the build asks for these."
   },
   "color": {
     "deep": {
-      "50": "#eef3f6", "100": "#cde9ee", "200": "#a9c3cf", "300": "#7f9cab", "400": "#668797", "500": "#4a5f6b",
+      "50": "#eef3f6", "75": "#dfeef2", "100": "#cde9ee", "200": "#a9c3cf", "300": "#7f9cab", "400": "#668797", "500": "#4a5f6b",
       "600": "#2f4a5b", "700": "#1f4456", "800": "#163243", "900": "#0d2230", "950": "#081620"
     },
     "teal": {
@@ -55,6 +56,13 @@
       },
       "border": { "default": "{color.deep.600}", "control": "{color.deep.400}", "controlHover": "{color.deep.200}", "strong": "{color.deep.400}", "focus": "{color.heat.400}", "disabled": "{color.deep.600}" },
       "selected": { "surface": "{color.deep.800}", "text": "{color.teal.200}" }
+    },
+    "lightContrast": { "text": { "muted": "{color.deep.700}" }, "selected": { "surface": "{color.teal.900}", "text": "{color.white}" } },
+    "darkContrast": {
+      "text": { "muted": "{color.deep.75}" },
+      "action": { "onControl": "{color.deep.900}" },
+      "border": { "default": "{color.deep.400}", "strong": "{color.deep.300}", "control": "{color.deep.200}", "controlHover": "{color.deep.100}" },
+      "selected": { "surface": "{color.teal.300}", "text": "{color.deep.900}" }
     }
   }
 }

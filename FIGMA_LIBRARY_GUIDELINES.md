@@ -7,16 +7,24 @@ Source of truth for values: `tokens.json` in the `flint` repo. The Figma variabl
 
 ## 1. The non-negotiables
 
-- **Contrast is AAA.** Body and UI text must hit 7:1 against its background, in light and dark. Large text (24px+, or 18.66px+ bold) must hit 4.5:1. Non-text UI (borders, focus rings, icons that carry meaning) must hit 3:1. Our published conformance claim is still WCAG 2.2 AA; AAA is our internal bar, not a claim.
+- **Contrast is AAA.** Body and UI text must hit 7:1 against its background, in light, dark and both Increase Contrast modes. Large text (24px+, or 18.66px+ bold) must hit 4.5:1. Non-text UI (borders, focus rings, icons that carry meaning) must hit 3:1. Our published conformance claim is still WCAG 2.2 AA; AAA is our internal bar, not a claim.
 - **Tokens only.** Every fill, stroke, text color, radius, spacing and size is bound to a variable. No raw hex. No direct Primitives in a design; use Semantic.
 - **Library components first.** Use an instance of a Flint component before drawing anything. If nothing fits, file an ASDS ticket before building a new one.
 - **Never rely on color alone.** Status, selection and errors always pair color with text, an icon, weight or a shape (WCAG 1.4.1).
 - **Every interactive thing has every state.** Default, hover, focus, disabled, and where it applies active, selected and error.
-- **Check both modes.** Every screen gets a look in Light and Dark before handoff.
+- **Check every mode.** Every screen gets a look in Light and Dark before handoff, and in Light Increase Contrast and Dark Increase Contrast when its colors or edges change.
 
 ## 2. Color
 
-Use the **Semantic** collection. It has two modes, Light and Dark. Set the mode on the top frame; everything inside follows.
+Use the **Semantic** collection. It has four modes: Light, Dark, Light Increase Contrast and Dark Increase Contrast. Set the mode on the top frame; everything inside follows.
+
+### Increase Contrast
+
+The two Increase Contrast modes are what people see with Increase Contrast on (iOS and macOS) or `prefers-contrast: more` (web). Only some variables change; the rest match Light or Dark.
+
+- Card edges, dividers, alert edges and selected surfaces clear 3:1. Control edges and focus rings clear 4.5:1. Muted text gets darker (lighter in Dark). Text stays at 7:1.
+- A selected row or segment becomes a solid fill: surface/selected with text/selected on it. For a selected label or icon on a plain surface, use selected/mark, never text/selected.
+- A card that is itself a button or link uses card/border-interactive for its stroke, in every mode.
 
 ### Brand and platform modes
 
@@ -24,7 +32,7 @@ Two more collections switch the whole design, the same way Light and Dark do. Se
 
 | Collection | Modes | What changes |
 |---|---|---|
-| Brand | Flint, AccessSpark, Inner Spark Media, Studio | The few tokens a brand overrides: secondary action, focus ring, focus border, default text, card radius. Inner Spark Media gets its orange focus ring and an 8 card radius; Studio gets a lighter default text that still clears 7:1. |
+| Brand | Flint, AccessSpark, Inner Spark Media, Studio, TubHop, Squadhop | The tokens a brand overrides, in each Semantic mode. Inner Spark Media gets its orange focus ring and an 8 card radius; Studio gets a lighter default text that still clears 7:1; TubHop and Squadhop bring their own surfaces, text, actions and selected colors. |
 | Platform | Web, iOS | Touch target and control height: 24 and 40 on the web, 44 and 44 on iOS. Platforms never change color. |
 
 Don't bind to `brand/*` or `platform/*` directly. They're hidden from the pickers; Semantic and Sizing point at them. The repo has the same layers (`brands/*.json`, `platforms/*.json`), and the variables mirror them.
@@ -42,6 +50,7 @@ Use these pairs as-is. If you need a pair that isn't listed, measure it before y
 | text/muted | surface/default, page, subtle | 9.4:1+ | 7.5:1+ |
 | text/link | surface/default, subtle | 7.1:1+ | 8.4:1+ |
 | text/selected | surface/selected | 7.18:1 | 7.91:1 |
+| selected/mark | surface/default, page | 7.4:1+ | 12:1+ |
 | action/on-primary | action/primary | 7.8:1 | 10.5:1 |
 | feedback/*/text | matching feedback/*/surface | 7:1+ | 7:1+ |
 | feedback/*/on-solid | matching feedback/*/solid | 7:1+ | 7:1+ |
@@ -159,7 +168,7 @@ Changing a variable in the library does nothing for other files until it is publ
 1. **Change the library:** edit the variable or component in place. Don't create a second variable with the same name; consumers bound to the old one keep the old value silently.
 2. **Publish:** Assets panel, library icon, Publish. Write what changed and the version.
 3. **Accept in every consumer file:** open the file, accept "Library updates available", Update all.
-4. **Verify:** spot-check contrast in a consumer file in Light and Dark.
+4. **Verify:** spot-check contrast in a consumer file in Light and Dark, and in both Increase Contrast modes.
 
 Version rules match the repo: breaking token or component change is a major, new tokens or components are a minor, fixes are a patch. Log every publish in the Guidelines page changelog and the repo CHANGELOG.
 

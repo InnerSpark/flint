@@ -2,7 +2,7 @@
  * dist/brands.css (ASDS-86): every brand's variables under [data-brand="<name>"], so docs and
  * design reviews can show brands side by side, nested in either mode. Built from each brand's
  * own tokens.css, so it can't drift from what apps ship. Apps import their brand's tokens.css
- * instead; this file carries all four palettes.
+ * instead; this file carries every brand's palettes, with Increase Contrast under data-contrast="more".
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,7 +17,13 @@ for (const brand of BRANDS) {
     ':root': B,
     '[data-theme="dark"]': `${B}[data-theme="dark"], [data-theme="dark"] ${B}, ${B} [data-theme="dark"]`,
     '[data-theme="light"]': `${B}[data-theme="light"], ${B} [data-theme="light"]`,
-    ':root, [data-theme], [data-platform]': `${B}, ${B} [data-theme], ${B} [data-platform]`,
+    ':root, [data-theme], [data-platform], [data-contrast]': `${B}, ${B} [data-theme], ${B} [data-platform], ${B} [data-contrast]`,
+    // Increase Contrast: data-contrast="more" with data-brand, on one element or nested.
+    '[data-contrast="more"]': `${B}[data-contrast="more"], ${B} [data-contrast="more"], [data-contrast="more"] ${B}`,
+    '[data-contrast="more"][data-theme="dark"], [data-contrast="more"] [data-theme="dark"], [data-theme="dark"] [data-contrast="more"]':
+      `${B}[data-contrast="more"][data-theme="dark"], [data-contrast="more"] ${B}[data-theme="dark"], [data-contrast="more"][data-theme="dark"] ${B}, ${B}[data-contrast="more"] [data-theme="dark"], ${B}[data-theme="dark"] [data-contrast="more"], [data-theme="dark"] ${B}[data-contrast="more"]`,
+    '[data-contrast="more"][data-theme="light"], [data-contrast="more"] [data-theme="light"]':
+      `${B}[data-contrast="more"][data-theme="light"], [data-contrast="more"] ${B}[data-theme="light"], ${B}[data-contrast="more"] [data-theme="light"]`,
   };
   const css = readFileSync(join(distFor(brand), 'tokens.css'), 'utf8');
   const found = blocks(css);

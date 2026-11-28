@@ -3,11 +3,12 @@
      @import "tailwindcss";
      @import "@innerspark/flint/tokens.css";
      @import "@innerspark/flint/shadcn.css";
-   Dark mode is Flint's: set data-theme="dark" on <html>. No .dark block is needed. */
+   Dark mode is Flint's: set data-theme="dark" on <html>. No .dark block is needed.
+   Increase Contrast is Flint's too: it follows prefers-contrast: more, or data-contrast="more". */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root, [data-theme] {
+:root, [data-theme], [data-contrast] {
   --background: var(--color-surface-page);
   --foreground: var(--color-text-default);
   --card: var(--color-surface-default);

@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { currentBrand, distFor } from './layers.mjs';
+import { MODES } from './resolve.mjs';
 
 const MIN_DISTANCE = 0.1;
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,7 +36,7 @@ const oklab = ([r, g, b]) => {
 
 let failures = 0;
 console.log('\n== chart colors under color vision deficiency ==');
-for (const mode of ['light', 'dark']) {
+for (const mode of MODES) {
   const chart = Object.entries(tokens.semantic[mode].chart);
   for (const [name, matrix] of Object.entries(SIMS)) {
     const labs = chart.map(([k, hex]) => [k, oklab(simulate(rgb(hex), matrix))]);

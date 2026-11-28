@@ -27,17 +27,20 @@ const ramps = Object.entries(resolved.color).filter(([, v]) => typeof v === 'obj
 
 // Contrast: every pairing the build measures, by kind, light and dark side by side.
 const labels = [...new Set(contrast.pairs.map((p) => p.label))];
-const pairs = labels.map((label) => ({ label, light: contrast.pairs.find((p) => p.label === label && p.mode === 'light'), dark: contrast.pairs.find((p) => p.label === label && p.mode === 'dark') }));
+const find = (label, mode) => contrast.pairs.find((p) => p.label === label && p.mode === mode);
+const pairs = labels.map((label) => ({ label, light: find(label, 'light'), dark: find(label, 'dark'), lightContrast: find(label, 'lightContrast'), darkContrast: find(label, 'darkContrast') }));
+const ALL = ['light', 'dark', 'lightContrast', 'darkContrast'];
 const KINDS = [
   ['text', 'Text', `Text and icons on the surfaces they sit on. ${contrast.textBar}:1.`],
-  ['control', 'Control edges', `Edges that show where a control is. ${contrast.nonTextBar}:1.`],
-  ['focus', 'Focus rings', `The focus ring on every surface it can land on. ${contrast.nonTextBar}:1.`],
+  ['control', 'Control edges', `Edges that show where a control is, including cards that are buttons or links. ${contrast.nonTextBar}:1, and 4.5:1 with Increase Contrast.`],
+  ['focus', 'Focus rings', `The focus ring on every surface it can land on. ${contrast.nonTextBar}:1, and 4.5:1 with Increase Contrast.`],
   ['ui', 'Other UI', `Fills and marks that carry meaning without text. ${contrast.nonTextBar}:1.`],
-  ['decorative', 'Decorative', 'Dividers and card edges. Advisory: WCAG does not require them to contrast.'],
+  ['decorative', 'Decorative', 'Dividers, card edges and alert edges. Advisory in light and dark, where WCAG does not require them to contrast. Required at 3:1 with Increase Contrast.'],
+  ['selected', 'Selected surfaces', 'A selected row or segment against the card it sits on. Advisory in light and dark, where weight or a bar carries the state. Required at 3:1 with Increase Contrast.'],
   ['exempt', 'Disabled', 'Disabled labels. Advisory: WCAG exempts inactive controls.'],
 ].filter(([k]) => pairs.some((p) => p.light.kind === k));
-const advisory = (k) => k === 'decorative' || k === 'exempt';
-const failing = contrast.pairs.filter((p) => !p.pass && !advisory(p.kind)).length;
+const advisory = (k) => k === 'exempt';
+const failing = contrast.pairs.filter((p) => !p.pass && p.required).length;
 
 // Charts: simulations use the Machado, Oliveira and Fernandes (2009) matrices at full severity, and
 // luminance for grayscale. A preview of how series separate, not a diagnosis tool.
@@ -71,18 +74,19 @@ const toc = [{ id: 'core', text: 'Core roles' }, { id: 'roles', text: 'Every rol
   </TableWrap>
 
   <h2 id="contrast">Contrast</h2>
-  <p>The build measures {labels.length} pairings in each mode and fails if a required one drops below its bar: <strong>{contrast.textBar}:1</strong> for text (WCAG AAA, Flint's internal bar) and <strong>{contrast.nonTextBar}:1</strong> for control edges, focus rings and chart marks. Flint's published claim stays WCAG 2.2 AA. {failing === 0 ? 'Every required pairing passes today.' : `${failing} required pairings fail today.`}</p>
+  <p>The build measures {labels.length} pairings in each of four modes (light, dark, and each with Increase Contrast) and fails if a required one drops below its bar: <strong>{contrast.textBar}:1</strong> for text (WCAG AAA, Flint's internal bar) and <strong>{contrast.nonTextBar}:1</strong> for control edges, focus rings and chart marks. Flint's published claim stays WCAG 2.2 AA. {failing === 0 ? 'Every required pairing passes today.' : `${failing} required pairings fail today.`}</p>
+  <p id="increase-contrast"><strong>Increase Contrast</strong> follows the system setting: Increase Contrast on iOS and macOS, <code>prefers-contrast: more</code> on the web. It raises the bar: card edges, dividers and selected surfaces must clear 3:1, control edges and focus rings 4.5:1, and muted text moves toward default text. No pairing may be weaker than it is without the setting.</p>
   {KINDS.map(([kind, name, note]) => {
     const list = pairs.filter((p) => p.light.kind === kind);
-    const bad = list.filter((p) => !p.light.pass || !p.dark.pass).length;
+    const bad = list.filter((p) => ALL.some((m) => p[m].required && !p[m].pass)).length;
     return (
       <details class="more">
-        <summary>{name}<span class="summary-note">{list.length} pairings, {advisory(kind) ? 'advisory' : bad ? `${bad} failing` : 'all pass'}</span></summary>
+        <summary>{name}<span class="summary-note">{list.length} pairings, {advisory(kind) ? 'advisory' : bad ? `${bad} failing` : 'all required pass'}</span></summary>
         <p>{note}</p>
         <TableWrap label={`${name} contrast`}>
           <table class="data">
-            <thead><tr><th scope="col">Pairing</th><th scope="col">Needs</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
-            <tbody>{list.map((p) => <tr><th scope="row">{p.label}</th><td>{p.light.threshold}:1</td><td class="nowrap">{p.light.ratio.toFixed(2)}:1 <Result pair={p.light} /></td><td class="nowrap">{p.dark.ratio.toFixed(2)}:1 <Result pair={p.dark} /></td></tr>)}</tbody>
+            <thead><tr><th scope="col">Pairing</th><th scope="col">Needs</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Needs with Increase Contrast</th><th scope="col">Light, Increase Contrast</th><th scope="col">Dark, Increase Contrast</th></tr></thead>
+            <tbody>{list.map((p) => <tr><th scope="row">{p.label}</th><td>{p.light.threshold}:1</td><td class="nowrap">{p.light.ratio.toFixed(2)}:1 <Result pair={p.light} /></td><td class="nowrap">{p.dark.ratio.toFixed(2)}:1 <Result pair={p.dark} /></td><td>{p.lightContrast.threshold}:1</td><td class="nowrap">{p.lightContrast.ratio.toFixed(2)}:1 <Result pair={p.lightContrast} /></td><td class="nowrap">{p.darkContrast.ratio.toFixed(2)}:1 <Result pair={p.darkContrast} /></td></tr>)}</tbody>
           </table>
         </TableWrap>
       </details>

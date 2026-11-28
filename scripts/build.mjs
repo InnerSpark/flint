@@ -1,7 +1,8 @@
 /**
  * Flint token build. Reads tokens.json (single source of truth) and emits:
  *   dist/tokens.json  tokens.json with every {reference} resolved to its value
- *   dist/tokens.css   CSS custom properties (:root + [data-theme="dark"])
+ *   dist/tokens.css   CSS custom properties (:root + [data-theme="dark"], plus Increase Contrast
+ *                     under @media (prefers-contrast: more) and [data-contrast="more"])
  *   dist/fonts.css    metric-matched Open Sans fallback @font-face
  *   dist/index.js     ESM named + default exports of the resolved tokens
  *   dist/index.d.ts   types
@@ -13,7 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { resolveTokens, refOf } from './resolve.mjs';
+import { resolveTokens, refOf, MODES } from './resolve.mjs';
 import { loadSource, currentBrand, distFor, DEFAULT_BRAND } from './layers.mjs';
 import { SHADCN_MAP, SHADCN_THEME_COLORS } from './shadcn-map.mjs';
 import { kebab, camel, cssVarForPath, componentVar } from './names.mjs';
@@ -120,7 +121,70 @@ function componentVars() {
   return out;
 }
 
-const fmt = (pairs) => pairs.map(([n, v]) => `  ${n}: ${v};`).join('\n');
+const fmt = (pairs, indent = '  ') => pairs.map(([n, v]) => `${indent}${n}: ${v};`).join('\n');
+
+// Increase Contrast: only the variables that differ from light or dark, so the
+// contrast blocks stay short and every other value keeps coming from its base mode.
+// Every contrast block lists the same variables: any that changes in either contrast mode. A dark
+// block that skipped one would leave the light contrast value showing through on a dark page.
+function contrastVars(mode) {
+  const changed = new Set();
+  for (const [c, b] of [['lightContrast', 'light'], ['darkContrast', 'dark']]) {
+    const base = new Map(semanticVars(b));
+    for (const [n, v] of semanticVars(c)) if (base.get(n) !== v) changed.add(n);
+  }
+  return semanticVars(mode).filter(([n]) => changed.has(n));
+}
+// [data-contrast="more"] lets previews and design reviews show the mode without the OS setting.
+// Put it on the element that carries data-theme (usually <html>), or on a preview frame.
+const CONTRAST_SELECTORS = {
+  lightContrast: '[data-contrast="more"]',
+  darkContrast: '[data-contrast="more"][data-theme="dark"], [data-contrast="more"] [data-theme="dark"], [data-theme="dark"] [data-contrast="more"]',
+  lightAgain: '[data-contrast="more"][data-theme="light"], [data-contrast="more"] [data-theme="light"]',
+};
+const contrastBlocks = () => `
+/* Increase Contrast: follows the system setting (prefers-contrast: more) */
+@media (prefers-contrast: more) {
+  :root {
+${fmt(contrastVars('lightContrast'), '    ')}
+  }
+
+  [data-theme="dark"] {
+${fmt(contrastVars('darkContrast'), '    ')}
+  }
+
+  [data-theme="light"] {
+${fmt(contrastVars('lightContrast'), '    ')}
+  }
+}
+
+/* Increase Contrast on demand, for previews: data-contrast="more" next to data-theme */
+${CONTRAST_SELECTORS.lightContrast} {
+${fmt(contrastVars('lightContrast'))}
+}
+
+${CONTRAST_SELECTORS.darkContrast} {
+${fmt(contrastVars('darkContrast'))}
+}
+
+${CONTRAST_SELECTORS.lightAgain} {
+${fmt(contrastVars('lightContrast'))}
+}
+`;
+const contrastMediaBlocks = () => `
+/* Increase Contrast: follows the system setting (prefers-contrast: more) */
+@media (prefers-contrast: more) {
+  :root {
+${fmt(contrastVars('lightContrast'), '    ')}
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+${fmt(contrastVars('darkContrast'), '    ')}
+  }
+}
+`;
 
 writeFileSync(join(dist, 'tokens.css'), `/* GENERATED from tokens.json. Flint Design System. Do not edit by hand. */
 :root {
@@ -145,7 +209,7 @@ ${fmt(semanticVars('light'))}
   /* elevation (light) */
 ${fmt(Object.entries(tokens.shadow || {}).map(([k, v]) => [`--shadow-${k}`, v]))}
 }
-
+${contrastBlocks()}
 [data-density="compact"] {
   /* density (compact): inset/gap only, control + target sizes are unchanged */
 ${fmt(densityVars('compact'))}
@@ -158,7 +222,7 @@ ${fmt(densityVars('compact'))}
 ${fmt(platformVars())}
 }
 
-:root, [data-theme], [data-platform] {
+:root, [data-theme], [data-platform], [data-contrast] {
 ${fmt(componentVars())}
 }
 `);
@@ -180,7 +244,7 @@ ${fmt(semanticVars('dark'))}
 ${fmt(shadowDarkVars())}
   }
 }
-
+${contrastMediaBlocks()}
 [data-density="compact"] {
   /* density (compact): inset/gap only, control + target sizes are unchanged */
 ${fmt(densityVars('compact'))}
@@ -193,7 +257,7 @@ ${fmt(densityVars('compact'))}
 ${fmt(platformVars())}
 }
 
-:root, [data-theme], [data-platform] {
+:root, [data-theme], [data-platform], [data-contrast] {
 ${fmt(componentVars())}
 }
 `);
@@ -218,11 +282,12 @@ writeFileSync(join(dist, 'shadcn.css'), `/* GENERATED from tokens.json. Flint ->
      @import "tailwindcss";
      @import "@innerspark/flint/tokens.css";
      @import "@innerspark/flint/shadcn.css";
-   Dark mode is Flint's: set data-theme="dark" on <html>. No .dark block is needed. */
+   Dark mode is Flint's: set data-theme="dark" on <html>. No .dark block is needed.
+   Increase Contrast is Flint's too: it follows prefers-contrast: more, or data-contrast="more". */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root, [data-theme] {
+:root, [data-theme], [data-contrast] {
 ${fmt(Object.entries(SHADCN_MAP).map(([name, path]) => [name, `var(${cssVarForPath(path)})`]))}
 }
 
@@ -283,8 +348,9 @@ export interface Tokens {
   control: Record<string, number>;
   iconSize: Record<string, number>;
   targetMin: number;
-  semantic: { light: SemanticScheme; dark: SemanticScheme };
-  component: { light: ComponentScheme; dark: ComponentScheme };
+  /** lightContrast and darkContrast: Increase Contrast versions of light and dark. */
+  semantic: { light: SemanticScheme; dark: SemanticScheme; lightContrast: SemanticScheme; darkContrast: SemanticScheme };
+  component: { light: ComponentScheme; dark: ComponentScheme; lightContrast: ComponentScheme; darkContrast: ComponentScheme };
 }
 declare const tokens: Tokens;
 export const color: Tokens['color'];
@@ -354,8 +420,8 @@ const dtcg = {
   shadowDark: Object.fromEntries(Object.entries(tokens.shadowDark).map(([k, v]) => [k, { $type: 'shadow', $value: shadowVal(v) }])),
   typography: Object.fromEntries(Object.entries(tokens.typography).map(([k, t]) => [k, { $type: 'typography', $value: { fontFamily: t.fontFamily, fontSize: px(t.fontSize), fontWeight: t.fontWeight, lineHeight: t.lineHeight, letterSpacing: px(t.letterSpacing) } }])),
   // Semantic values stay as {color.*} aliases so DTCG tools (Tokens Studio, Style Dictionary) keep the link to the ladder.
-  semantic: { light: colorGroup(source.semantic.light), dark: colorGroup(source.semantic.dark) },
-  component: Object.fromEntries(['light', 'dark'].map((m) => [m, dtcgComponent(source.component || {}, m)])),
+  semantic: Object.fromEntries(MODES.map((m) => [m, colorGroup(source.semantic[m])])),
+  component: Object.fromEntries(MODES.map((m) => [m, dtcgComponent(source.component || {}, m)])),
 };
 writeFileSync(join(dist, 'tokens.dtcg.json'), JSON.stringify(dtcg, null, 2));
 
@@ -372,12 +438,20 @@ const flatten = (obj, path = []) => Object.entries(obj).flatMap(([k, v]) => (typ
 const at = (obj, path) => path.reduce((o, k) => (o == null ? undefined : o[k]), obj);
 const num = (n) => (Number.isInteger(n) ? `${n}` : `${+n.toFixed(4)}`);
 
-const semanticArgs = flatten(apple.semantic.light).map(([path, lightVal]) => {
-  const darkVal = at(apple.semantic.dark, path);
-  if (typeof darkVal !== 'string') throw new Error(`Swift export: semantic.dark.${path.join('.')} missing`);
-  const l = swiftColor(lightVal), d = swiftColor(darkVal);
-  const args = [`light: ${l.hex}`, l.a !== 1 ? `lightOpacity: ${l.a}` : null, `dark: ${d.hex}`, d.a !== 1 ? `darkOpacity: ${d.a}` : null].filter(Boolean).join(', ');
-  return [camel(...path), args];
+// Each color: light and dark, plus its Increase Contrast values when they differ.
+const colorArgs = (get) => {
+  const [lv, dv, lcv, dcv] = MODES.map(get);
+  if (typeof dv !== 'string') throw new Error('Swift export: dark value missing');
+  const l = swiftColor(lv), d = swiftColor(dv), lc = swiftColor(lcv), dc = swiftColor(dcv);
+  if (lc.a !== l.a || dc.a !== d.a) throw new Error('Swift export: Increase Contrast may not change a color\'s opacity');
+  return [
+    `light: ${l.hex}`, l.a !== 1 ? `lightOpacity: ${l.a}` : null, `dark: ${d.hex}`, d.a !== 1 ? `darkOpacity: ${d.a}` : null,
+    lc.hex !== l.hex ? `lightContrast: ${lc.hex}` : null, dc.hex !== d.hex ? `darkContrast: ${dc.hex}` : null,
+  ].filter(Boolean).join(', ');
+};
+const semanticArgs = flatten(apple.semantic.light).map(([path]) => {
+  for (const m of MODES) if (typeof at(apple.semantic[m], path) !== 'string') throw new Error(`Swift export: semantic.${m}.${path.join('.')} missing`);
+  return [camel(...path), colorArgs((m) => at(apple.semantic[m], path))];
 });
 const semanticLines = semanticArgs.map(([name, args]) => `    public static let ${name} = dynamic(${args})`);
 // Same semantic tokens as UIColor / NSColor (ASDS-38). UIColor(Flint.Colors.x) resolves once and
@@ -385,11 +459,9 @@ const semanticLines = semanticArgs.map(([name, args]) => `    public static let 
 const componentSwiftLines = (() => {
   const walk = (node, path) => Object.entries(node).flatMap(([k, v]) => (v && typeof v === 'object' ? walk(v, [...path, k]) : [[[...path, k], v]]));
   return walk(appleSource.component || {}, []).map(([path]) => {
-    const lv = at(apple.component.light, path), dv = at(apple.component.dark, path);
+    const lv = at(apple.component.light, path);
     if (typeof lv === 'number') return `    public static let ${camel(...path)}: CGFloat = ${num(lv)}`;
-    const l = swiftColor(lv), d = swiftColor(dv);
-    const args = [`light: ${l.hex}`, l.a !== 1 ? `lightOpacity: ${l.a}` : null, `dark: ${d.hex}`, d.a !== 1 ? `darkOpacity: ${d.a}` : null].filter(Boolean).join(', ');
-    return `    public static let ${camel(...path)} = dynamic(${args})`;
+    return `    public static let ${camel(...path)} = dynamic(${colorArgs((m) => at(apple.component[m], path))})`;
   });
 })();
 const platformLines = semanticArgs.map(([name, args]) => `    public static let ${name} = dynamicPlatform(${args})`);
@@ -415,7 +487,7 @@ const easingNames = Object.keys(apple.motion.easing).map((k) => camel(k));
 const easingCases = Object.entries(apple.motion.easing).map(([k, v]) => { const [a, b, c, d] = bezier(v); return `        case .${camel(k)}: return (${a}, ${b}, ${c}, ${d})`; });
 
 writeFileSync(join(swiftDir, 'Flint.swift'), `// GENERATED from tokens.json (brand ${BRAND}, platform ios) by scripts/build.mjs. Flint Design System. Do not edit by hand.
-// Colors: Flint.Colors (semantic, light/dark aware) and Flint.Palette (raw ramps).
+// Colors: Flint.Colors (semantic, follows light/dark and Increase Contrast) and Flint.Palette (raw ramps).
 // Layout: Flint.Space, Flint.Radius, Flint.Control, Flint.IconSize, Flint.Target.
 // Type:   Flint.Typography + .flintText(_:). Needs the Open Sans static TTFs bundled in the app.
 // Motion: Flint.Motion.animation(_:duration:reduceMotion:) returns nil when Reduce Motion is on.
@@ -427,7 +499,9 @@ import AppKit
 #endif
 
 public enum Flint {
-  /// Semantic colors. Each resolves to its light or dark value from the system appearance.
+  /// Semantic colors. Each resolves to its light or dark value from the system appearance, and to
+  /// its Increase Contrast value when that setting is on (iOS: Settings, Accessibility, Display &
+  /// Text Size; macOS: Accessibility, Display, Increase contrast).
   public enum Colors {
 ${semanticLines.join('\n')}
   }
@@ -571,46 +645,54 @@ extension Color {
 }
 
 #if canImport(UIKit)
-private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> UIColor {
-  func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
-  let l = rgb(light), d = rgb(dark)
-  return UIColor { traits in
-    traits.userInterfaceStyle == .dark
-      ? UIColor(red: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : UIColor(red: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
+private func flintRGB(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
+
+/// Picks the value for the current traits: light or dark, and the Increase Contrast value when
+/// accessibilityContrast is high. A missing contrast value falls back to light or dark.
+private func flintUIColor(light: UInt32, lightOpacity: Double, dark: UInt32, darkOpacity: Double, lightContrast: UInt32?, darkContrast: UInt32?) -> UIColor {
+  UIColor { traits in
+    let isDark = traits.userInterfaceStyle == .dark
+    let high = traits.accessibilityContrast == .high
+    let hex = isDark ? (high ? (darkContrast ?? dark) : dark) : (high ? (lightContrast ?? light) : light)
+    let c = flintRGB(hex)
+    return UIColor(red: c.0, green: c.1, blue: c.2, alpha: isDark ? darkOpacity : lightOpacity)
   }
+}
+
+private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> UIColor {
+  flintUIColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast)
+}
+
+private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
+  Color(uiColor: flintUIColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast))
 }
 #elseif canImport(AppKit)
-private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> NSColor {
-  func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
-  let l = rgb(light), d = rgb(dark)
-  return NSColor(name: nil) { appearance in
-    appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-      ? NSColor(srgbRed: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : NSColor(srgbRed: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
+private func flintRGB(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
+
+/// macOS reports Increase contrast as the high-contrast versions of Aqua and Dark Aqua.
+private func flintNSColor(light: UInt32, lightOpacity: Double, dark: UInt32, darkOpacity: Double, lightContrast: UInt32?, darkContrast: UInt32?) -> NSColor {
+  NSColor(name: nil) { appearance in
+    let match = appearance.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])
+    let isDark = match == .darkAqua || match == .accessibilityHighContrastDarkAqua
+    let high = match == .accessibilityHighContrastAqua || match == .accessibilityHighContrastDarkAqua
+    let hex = isDark ? (high ? (darkContrast ?? dark) : dark) : (high ? (lightContrast ?? light) : light)
+    let c = flintRGB(hex)
+    return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: isDark ? darkOpacity : lightOpacity)
   }
 }
-#endif
 
-private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> Color {
-  func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
-  let l = rgb(light), d = rgb(dark)
-  #if canImport(UIKit)
-  return Color(uiColor: UIColor { traits in
-    traits.userInterfaceStyle == .dark
-      ? UIColor(red: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : UIColor(red: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
-  })
-  #elseif canImport(AppKit)
-  return Color(nsColor: NSColor(name: nil) { appearance in
-    appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-      ? NSColor(srgbRed: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : NSColor(srgbRed: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
-  })
-  #else
-  return Color(flintHex: light, opacity: lightOpacity)
-  #endif
+private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> NSColor {
+  flintNSColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast)
 }
+
+private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
+  Color(nsColor: flintNSColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast))
+}
+#else
+private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
+  Color(flintHex: light, opacity: lightOpacity)
+}
+#endif
 `);
 
 // SwiftUI components (ASDS-38). One source in swift/Components, copied next to each brand's

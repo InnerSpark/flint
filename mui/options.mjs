@@ -1,7 +1,8 @@
 /**
  * Pure MUI ThemeOptions built from Flint tokens. No dependency on @mui itself, so
  * it can be tested standalone. `createFlintTheme` (index.mjs) wraps this with MUI's
- * `createTheme`. Parameterized by mode, so the same source drives light and dark.
+ * `createTheme`. Parameterized by mode, so the same source drives light and dark, and
+ * `contrast: 'more'` picks the Increase Contrast values of either.
  */
 import { color, semantic, component, fontFamily, fontWeight, fontSize, lineHeight, radius, shadow, shadowDark, space, breakpoint, density, targetMin, motion } from '../dist/index.js';
 
@@ -13,23 +14,26 @@ const t = (size, weight, lh, ls = '0') => ({
   letterSpacing: ls,
 });
 
-export function flintThemeOptions(mode = 'light', densityName = 'comfortable') {
+export function flintThemeOptions(mode = 'light', densityName = 'comfortable', contrast = 'standard') {
+  // mode may also be a token mode name ('lightContrast', 'darkContrast'), which the parity check uses.
+  const scheme = contrast === 'more' && !mode.endsWith('Contrast') ? `${mode}Contrast` : mode;
+  const paletteMode = scheme.startsWith('dark') ? 'dark' : 'light';
   // Density varies inset/gap only. theme.spacing stays on the 8px base so sx multipliers
   // keep their meaning, and control/icon/target sizes are identical in both densities, so
   // compact never shrinks the touch target.
   const D = density[densityName] || density.comfortable;
-  const c = semantic[mode];
+  const c = semantic[scheme];
   // Component tier (ASDS-39): button, input and focus decisions come from tokens, not this file.
-  const k = component[mode];
+  const k = component[scheme];
   const ring = `${k.focus.ring.width}px solid ${k.focus.ring.color}`;
-  const S = mode === 'dark' ? shadowDark : shadow;
+  const S = paletteMode === 'dark' ? shadowDark : shadow;
   // MUI draws a checkbox or radio box at 18/24 of its icon, so size the icon to land the box on the token.
   const boxIcon = (box) => Math.round((box * 24) / 18);
   const focusRing = { outline: ring, outlineOffset: `${k.focus.ring.offset}px` };
   const intent = (name) => ({ success: c.feedback.success, warning: c.feedback.warning, error: c.feedback.error, info: c.feedback.info }[name]);
   return {
     palette: {
-      mode,
+      mode: paletteMode,
       primary: { main: c.action.primary, dark: c.action.primaryHover, contrastText: c.action.onPrimary },
       secondary: { main: c.action.secondary },
       success: { main: c.feedback.success.solid },

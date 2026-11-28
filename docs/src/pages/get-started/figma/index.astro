@@ -5,7 +5,7 @@ const toc = [{ id: 'library', text: 'The library' }, { id: 'rules', text: 'Rules
 ---
 <Docs illo="figma" title="Figma" crumb="Get started" lead="The Flint library mirrors tokens.json. If the two ever disagree, the repo wins and the library gets fixed." toc={toc} wide>
   <h2 id="library">The library</h2>
-  <p>Enable the <a href="https://www.figma.com/design/SPVtGNr2eMf2LrwV4F3VVo/Flint-Design-System">Flint Design System library</a> in your file. Variables live in five collections: Primitives, Semantic (Light and Dark), Sizing (Comfortable and Compact), Brand (Flint, AccessSpark, Inner Spark Media, Studio) and Platform (Web and iOS). Set the modes on the top frame of a design. Every Semantic and Sizing variable carries its CSS and Swift name for Dev Mode.</p>
+  <p>Enable the <a href="https://www.figma.com/design/SPVtGNr2eMf2LrwV4F3VVo/Flint-Design-System">Flint Design System library</a> in your file. Variables live in five collections: Primitives, Semantic (Light, Dark, Light Increase Contrast and Dark Increase Contrast), Sizing (Comfortable and Compact), Brand (Flint, AccessSpark, Inner Spark Media, Studio, TubHop and Squadhop) and Platform (Web and iOS). Set the modes on the top frame of a design. Every Semantic and Sizing variable carries its CSS and Swift name for Dev Mode.</p>
   <p>Pages follow the docs: foundations, an Illustration page, the web components by group, and an iOS components page with every SwiftUI component in Solid (iOS 16 to 25) and Liquid Glass (iOS 26 and later) styles.</p>
 
   <h2 id="rules">Rules for designing</h2>
@@ -14,20 +14,20 @@ const toc = [{ id: 'library', text: 'The library' }, { id: 'rules', text: 'Rules
     <li><strong>Library components first.</strong> Use an instance before drawing anything. If nothing fits, file an ASDS ticket.</li>
     <li><strong>Don't detach instances.</strong> If an instance can't do what you need, that's a ticket too.</li>
     <li><strong>Every state.</strong> Default, hover, focus, disabled, and selected or error where they apply.</li>
-    <li><strong>Check both modes.</strong> Set the mode on the top frame and look at every screen in Light and Dark before handoff.</li>
+    <li><strong>Check every mode.</strong> Set the mode on the top frame and look at every screen in Light and Dark before handoff, and in the two Increase Contrast modes for any screen whose colors or edges change.</li>
     <li><strong>Annotate for accessibility.</strong> Landmarks, names for icon-only controls, states, live regions and focus order. See <a href="/guides/usage-rules/#annotations">Annotate every screen</a>.</li>
     <li><strong>Demo data</strong> uses the Sam Carter persona and example.com. Never real personal data or another company's brand.</li>
   </ul>
 
   <h2 id="make">Figma Make</h2>
-  <p>Point Figma Make at <code>dist/tokens.css</code> for the full set of variables in light and dark, or at <code>dist/tokens.json</code> for structured values. For Tokens Studio, use <code>dist/tokens.dtcg.json</code>.</p>
+  <p>Point Figma Make at <code>dist/tokens.css</code> for the full set of variables in light, dark and Increase Contrast, or at <code>dist/tokens.json</code> for structured values. For Tokens Studio, use <code>dist/tokens.dtcg.json</code>.</p>
 
   <h2 id="publishing">Publishing changes</h2>
   <ol>
     <li>Change the variable or component in place. Never make a second variable with the same name.</li>
     <li>Publish from the Assets panel with a note of what changed and the version.</li>
     <li>Accept the update in every consuming file.</li>
-    <li>Spot-check contrast in a consuming file in Light and Dark.</li>
+    <li>Spot-check contrast in a consuming file in Light and Dark, and with Increase Contrast.</li>
   </ol>
   <Notice title="Versions match the repo">
     <p>A breaking change is a major, a new token or component is a minor, a fix is a patch. Log every publish in the library changelog and in the repo.</p>

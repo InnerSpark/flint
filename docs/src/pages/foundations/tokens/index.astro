@@ -16,8 +16,13 @@ import { source, resolved, leaves, at, refName, isColor, cssVarForPath, componen
 import swiftSrc from '../../../../../dist/swift/Flint.swift?raw';
 import '../../../styles/explorer.css';
 
+// A semantic token may point at another semantic token in a named mode ("{semantic.light.selected.text}").
+// It shows in the chain as the plain semantic name, and the walk reads that mode's value.
+const SEMANTIC_MODES = ['light', 'dark', 'lightContrast', 'darkContrast'];
+const plain = (name) => { const [h, m, ...r] = name.split('.'); return h === 'semantic' && SEMANTIC_MODES.includes(m) ? ['semantic', ...r].join('.') : name; };
 const lookup = (name, mode) => {
   const [h, ...r] = name.split('.');
+  if (h === 'semantic' && SEMANTIC_MODES.includes(r[0])) return at(source.semantic[r[0]], r.slice(1));
   if (h === 'semantic') return at(source.semantic[mode], r);
   if (h === 'component') return at(source.component, r);
   return at(source, [h, ...r]);
@@ -41,9 +46,9 @@ for (const t of Object.values(T)) {
     let r;
     while ((r = refName(v))) {
       const prev = steps[steps.length - 1];
-      const target = add(r);
+      const target = add(plain(r));
       (target.usedBy[prev] ??= new Set()).add(mode);
-      steps.push(r);
+      steps.push(plain(r));
       v = lookup(r, mode);
     }
     t.chain[mode] = steps;

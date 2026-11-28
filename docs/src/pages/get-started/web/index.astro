@@ -152,6 +152,8 @@ const shadcnRows = Object.entries(SHADCN_MAP);
   <Code label="HTML" code={darkCode} />
   <p>For automatic dark mode with no toggle, import the media version instead. It follows <code>prefers-color-scheme</code>.</p>
   <Code label="JavaScript" code={mediaCode} />
+  <h3 id="css-contrast">Increase Contrast</h3>
+  <p>Both files follow <code>prefers-contrast: more</code> with no code: card edges, dividers and selected rows get stronger, and so do control edges and focus rings. To show it without the system setting, for a preview or a design review, put <code>data-contrast="more"</code> on the element that has <code>data-theme</code>.</p>
   <h3 id="css-density">Density</h3>
   <p>Compact tightens <code>--inset-*</code> and <code>--gap-*</code> by one step. Control heights and the 24px minimum target never change.</p>
   <Code label="HTML" code={densityCode} />
@@ -177,9 +179,9 @@ const shadcnRows = Object.entries(SHADCN_MAP);
   <p>Each component is rendered and checked for its classes and ARIA on every push, and the types are compiled against a sample app. React 19.2 and Node 22, matching AccessSpark.</p>
 
   <h2 id="mui">MUI</h2>
-  <p>A ready MUI theme built from Flint: palette, type, spacing, breakpoints, elevation and component overrides, in light and dark. <code>@mui/material</code> is an optional peer dependency.</p>
+  <p>A ready MUI theme built from Flint: palette, type, spacing, breakpoints, elevation and component overrides, in light, dark and Increase Contrast. <code>@mui/material</code> is an optional peer dependency.</p>
   <Code label="React" code={themeCode} />
-  <p>Pass <code>mode: 'dark'</code> for dark and <code>density: 'compact'</code> for compact. <code>flintThemeOptions(mode, density)</code> returns the raw options if you build the theme yourself.</p>
+  <p>Pass <code>mode: 'dark'</code> for dark, <code>density: 'compact'</code> for compact and <code>contrast: 'more'</code> for Increase Contrast. MUI can't read <code>prefers-contrast</code> itself, so check it with <code>matchMedia</code> and rebuild the theme when it changes. <code>flintThemeOptions(mode, density, contrast)</code> returns the raw options if you build the theme yourself.</p>
   <h3 id="mui-tailwind">Next to Tailwind</h3>
   <p>MUI's baseline reset is not in a cascade layer, so on a page that also uses Tailwind it overrides every Tailwind utility. Put MUI in its own layer, below Tailwind's utilities.</p>
   <Code label="React" code={layerCode} />

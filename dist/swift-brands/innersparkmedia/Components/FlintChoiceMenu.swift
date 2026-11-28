@@ -56,7 +56,7 @@ public struct FlintChoiceMenu<Value: Hashable>: View {
       .frame(minHeight: Flint.Target.minimum)
       .contentShape(Rectangle())
     }
-    .flintCard(padding: Flint.Space.s12)
+    .flintCard(padding: Flint.Space.s12, interactive: true)
     .accessibilityLabel(title)
     .accessibilityValue(current)
     .accessibilityHint(!isEnabled ? (disabledReason ?? "") : (detail ?? ""))
