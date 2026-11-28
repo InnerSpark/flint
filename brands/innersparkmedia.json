@@ -9,7 +9,8 @@
       "body text #1A1A2E": "Not on a Flint ramp and close to Flint's gray.800 #1E293B. Keeps Flint's default.",
       "orange #C85A00": "4.27:1 on white. Fails 4.5:1 for text (the site comment says 5.0:1), passes 3:1 for UI. Live site uses it only as the focus outline, so it maps to the focus ring and accent, never to text."
     },
-    "added": "No dark mode on the live site. Dark uses Flint's dark values with orange.400 as the focus ring and accent."
+    "added": "No dark mode on the live site. Dark uses Flint's dark values with orange.400 as the focus ring and accent.",
+    "increaseContrast": "Increase Contrast: orange.600 is 4.27:1 on white, under the 4.5:1 focus bar, so light uses orange.700 #9E4600 (6.31:1). Dark orange.400 already clears it."
   },
   "color": {
     "orange": {
@@ -26,6 +27,7 @@
   },
   "semantic": {
     "light": { "action": { "secondary": "{color.orange.600}", "focusRing": "{color.orange.600}" }, "border": { "focus": "{color.orange.600}" } },
-    "dark": { "action": { "secondary": "{color.orange.400}", "focusRing": "{color.orange.400}" }, "border": { "focus": "{color.orange.400}" } }
+    "dark": { "action": { "secondary": "{color.orange.400}", "focusRing": "{color.orange.400}" }, "border": { "focus": "{color.orange.400}" } },
+    "lightContrast": { "action": { "focusRing": "{color.orange.700}" }, "border": { "focus": "{color.orange.700}" } }
   }
 }

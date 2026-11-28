@@ -31,10 +31,12 @@
   --color-gray-550: #5f6f84;
   --color-gray-600: #475569;
   --color-gray-700: #334155;
+  --color-gray-750: #293548;
   --color-gray-800: #1e293b;
   --color-gray-900: #0f172a;
   --color-ink-50: #f0f6fc;
   --color-ink-100: #c9d1d9;
+  --color-ink-150: #bcc5ce;
   --color-ink-200: #aeb8c2;
   --color-ink-300: #9aa4af;
   --color-ink-400: #828b95;
@@ -89,6 +91,7 @@
   --color-white: #ffffff;
   --color-black: #0a0f1a;
   --color-deep-50: #eef3f6;
+  --color-deep-75: #dfeef2;
   --color-deep-100: #cde9ee;
   --color-deep-200: #a9c3cf;
   --color-deep-300: #7f9cab;
@@ -282,6 +285,7 @@
   --color-action-danger-hover: #7f1d1d;
   --color-action-danger-pressed: #450a0a;
   --color-action-on-danger: #ffffff;
+  --color-action-on-control: #ffffff;
   --color-action-disabled: #64748b;
   --color-action-disabled-bg: #f1f5f9;
   --color-border-default: #e2e8f0;
@@ -318,6 +322,7 @@
   --color-accent-cyan: #0c4a6e;
   --color-selected-surface: #edfbfd;
   --color-selected-text: #09454e;
+  --color-selected-mark: #09454e;
   --color-chart-1: #0d3b6e;
   --color-chart-2: #d97706;
   --color-chart-3: #6d28d9;
@@ -352,6 +357,7 @@
   --color-action-danger-hover: #fecaca;
   --color-action-danger-pressed: #fee2e2;
   --color-action-on-danger: #0d1117;
+  --color-action-on-control: #ffffff;
   --color-action-disabled: #7f9cab;
   --color-action-disabled-bg: #163243;
   --color-border-default: #2f4a5b;
@@ -388,6 +394,7 @@
   --color-accent-cyan: #7dd3fc;
   --color-selected-surface: #163243;
   --color-selected-text: #acedf6;
+  --color-selected-mark: #acedf6;
   --color-chart-1: #2767cc;
   --color-chart-2: #fbbf24;
   --color-chart-3: #a78bfa;
@@ -400,6 +407,43 @@
   --shadow-popover: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 6px 20px rgba(0, 0, 0, 0.5);
   --shadow-dialog: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 12px 40px rgba(0, 0, 0, 0.6);
   --shadow-raised: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Increase Contrast: follows the system setting (prefers-contrast: more) */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-muted: #1f4456;
+    --color-action-on-control: #ffffff;
+    --color-border-default: #64748b;
+    --color-border-control: #475569;
+    --color-border-control-hover: #334155;
+    --color-border-strong: #475569;
+    --color-border-error: #b91c1c;
+    --color-feedback-success-border: #15803d;
+    --color-feedback-warning-border: #b45309;
+    --color-feedback-error-border: #b91c1c;
+    --color-feedback-info-border: #1550a0;
+    --color-selected-surface: #09454e;
+    --color-selected-text: #ffffff;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --color-text-muted: #dfeef2;
+    --color-action-on-control: #0d2230;
+    --color-border-default: #668797;
+    --color-border-control: #a9c3cf;
+    --color-border-control-hover: #cde9ee;
+    --color-border-strong: #7f9cab;
+    --color-border-error: #f87171;
+    --color-feedback-success-border: #4ade80;
+    --color-feedback-warning-border: #fbbf24;
+    --color-feedback-error-border: #f87171;
+    --color-feedback-info-border: #60a5fa;
+    --color-selected-surface: #75e0f0;
+    --color-selected-text: #0d2230;
   }
 }
 
@@ -434,8 +478,13 @@
   --type-tab-label-tracking: 0;
 }
 
-:root, [data-theme], [data-platform] {
+:root, [data-theme], [data-platform], [data-contrast] {
   --link-fg: var(--color-text-link);
+  --card-bg: var(--color-surface-default);
+  --card-border: var(--color-border-default);
+  --card-border-interactive: var(--color-border-control);
+  --card-border-interactive-hover: var(--color-border-control-hover);
+  --card-radius: var(--radius-card);
   --button-radius: var(--radius-control);
   --button-height: var(--control-md);
   --button-height-sm: var(--control-sm);
@@ -489,7 +538,7 @@
   --switch-track: var(--color-border-control);
   --switch-track-checked: var(--color-action-primary);
   --switch-track-disabled: var(--color-action-disabled-bg);
-  --switch-thumb: var(--color-white);
+  --switch-thumb: var(--color-action-on-control);
   --switch-thumb-checked: var(--color-action-on-primary);
   --switch-thumb-disabled: var(--color-action-disabled);
   --select-radius: var(--radius-control);
@@ -548,7 +597,7 @@
   --dialog-radius: var(--radius-card-lg);
   --tabs-fg: var(--color-text-muted);
   --tabs-fg-hover: var(--color-text-heading);
-  --tabs-fg-selected: var(--color-selected-text);
+  --tabs-fg-selected: var(--color-selected-mark);
   --tabs-indicator: var(--color-action-primary);
   --tabs-border: var(--color-border-default);
   --tabs-bg-hover: var(--color-surface-subtle);

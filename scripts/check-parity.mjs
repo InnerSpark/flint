@@ -7,14 +7,15 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { resolveTokens, refOf, MODES } from './resolve.mjs';
+import { resolveTokens, refOf, MODES, baseMode } from './resolve.mjs';
 import { loadSource } from './layers.mjs';
 import { cssVarForPath, componentVar, camel } from './names.mjs';
 import { SHADCN_MAP } from './shadcn-map.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(root, f), 'utf8');
-const source = JSON.parse(read('tokens.json'));
+// loadSource() fills the sparse Increase Contrast sets in from light and dark.
+const source = loadSource();
 const tokens = resolveTokens(source);
 
 const fails = [];
@@ -45,12 +46,21 @@ const blocks = (css) => {
   }
   return out;
 };
+// Which blocks a browser applies for each mode, in source order. Increase Contrast modes add the
+// data-contrast blocks on top of their base mode; the @media (prefers-contrast) copies are checked
+// against those below.
+const CONTRAST_BLOCK = {
+  lightContrast: '[data-contrast="more"]',
+  darkContrast: '[data-contrast="more"][data-theme="dark"], [data-contrast="more"] [data-theme="dark"], [data-theme="dark"] [data-contrast="more"]',
+};
 const cssScope = (files, mode) => {
   const scope = {};
+  const base = baseMode(mode);
   for (const f of files) {
-    for (const b of blocks(read(f))) {
+    // @media blocks are checked separately below; a browser only applies them with the setting on.
+    for (const b of blocks(read(f).replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, ''))) {
       const s = b.selector;
-      const applies = s === ':root' || s === ':root, [data-theme]' || s === ':root, [data-theme], [data-platform]' || s === `[data-theme="${mode}"]`;
+      const applies = s === ':root' || s === ':root, [data-theme], [data-contrast]' || s === ':root, [data-theme], [data-platform], [data-contrast]' || s === `[data-theme="${base}"]` || (CONTRAST_BLOCK[mode] && s === CONTRAST_BLOCK[mode]);
       if (applies) Object.assign(scope, b.vars);
     }
   }
@@ -78,6 +88,29 @@ for (const mode of MODES) {
     if (raw !== `var(${cssVarForPath(path)})`) fails.push(`shadcn ${mode.padEnd(5)} ${name}: must be var(${cssVarForPath(path)}), got ${raw ?? 'missing'}`);
     const wanted = path.startsWith('semantic.') ? at(tokens.semantic[mode], path.split('.').slice(1)) : asCss(at(tokens, path.split('.')));
     expect('shadcn', name, mode, css.get(name), typeof wanted === 'number' ? `${wanted}px` : wanted);
+  }
+}
+
+// The @media (prefers-contrast: more) copies must say exactly what the data-contrast blocks say.
+for (const f of ['dist/tokens.css', 'dist/tokens.media.css']) {
+  const css = read(f);
+  const media = [...css.matchAll(/@media \(prefers-(?:color-scheme: dark\) and \(prefers-)?contrast: more\) \{([\s\S]*?)\n\}/g)].map((m) => m[0]);
+  checks++;
+  if (!media.length) { fails.push(`css    any   ${f}: no @media (prefers-contrast: more) block`); continue; }
+  // Every contrast block must name the same variables, or one mode's value leaks into the other.
+  const names = (block) => [...block.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]).sort().join(' ');
+  const inner = [...css.replace(/@media[^{]*\{/g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter((m) => /data-contrast|prefers-contrast/.test(css) && m[2].includes('--color-') && (m[1].includes('data-contrast="more"') || media.some((x) => x.includes(m[2]))))
+    .map((m) => names(m[2]));
+  checks++;
+  if (new Set(inner).size > 1) fails.push(`css    any   ${f}: the Increase Contrast blocks don't all set the same variables`);
+  for (const mode of ['lightContrast', 'darkContrast']) {
+    const want = leaves(tokens.semantic[mode]).filter(([p, v]) => at(tokens.semantic[baseMode(mode)], p) !== v);
+    for (const [p, v] of want) {
+      const name = cssVarForPath(['semantic', mode, ...p].join('.'));
+      checks++;
+      if (!media.some((m) => m.includes(`${name}: ${v};`))) fails.push(`css    ${mode} ${f}: @media (prefers-contrast: more) is missing ${name}: ${v}`);
+    }
   }
 }
 
@@ -128,26 +161,28 @@ const swiftEnum = (name) => {
 };
 const hex = (v) => `0x${String(v).replace('#', '').toLowerCase()}`;
 const colorLine = (body, name, fn) => {
-  const m = body.match(new RegExp(`static let ${name} = ${fn}\\(light: (0x[0-9a-f]{6})(?:, lightOpacity: [\\d.]+)?, dark: (0x[0-9a-f]{6})`));
-  return m ? { light: m[1], dark: m[2] } : {};
+  const line = (body.match(new RegExp(`static let ${name} = ${fn}\\(([^\\n]*)\\)\\n`)) || [])[1];
+  if (!line) return {};
+  const arg = (k) => (line.match(new RegExp(`(?:^|, )${k}: (0x[0-9a-f]{6})`)) || [])[1];
+  const light = arg('light'), dark = arg('dark');
+  // Increase Contrast args appear only when they differ; a missing one falls back to light or dark.
+  return { light, dark, lightContrast: arg('lightContrast') ?? light, darkContrast: arg('darkContrast') ?? dark };
 };
 const numLine = (body, name) => (body.match(new RegExp(`static let ${name}: CGFloat = ([\\d.]+)`)) || [])[1];
 const colorsBody = swiftEnum('Colors'), uiBody = swiftEnum('UIColors'), compBody = swiftEnum('Component');
 for (const [path, light] of leaves(apple.semantic.light)) {
   if (!String(light).startsWith('#')) continue; // rgba scrims are checked by value elsewhere
-  const name = camel(...path), dark = at(apple.semantic.dark, path);
+  const name = camel(...path);
   for (const [platform, body, fn] of [['swift', colorsBody, 'dynamic'], ['uikit', uiBody, 'dynamicPlatform']]) {
     const got = colorLine(body, name, fn);
-    expect(platform, `Colors.${name}`, 'light', got.light, hex(light));
-    expect(platform, `Colors.${name}`, 'dark', got.dark, hex(dark));
+    for (const mode of MODES) expect(platform, `Colors.${name}`, mode, got[mode], hex(at(apple.semantic[mode], path)));
   }
 }
 for (const [path, light] of leaves(apple.component.light)) {
-  const name = camel(...path), dark = at(apple.component.dark, path);
+  const name = camel(...path);
   if (typeof light === 'number') { expect('swift', `Component.${name}`, 'any', numLine(compBody, name), String(light)); continue; }
   const got = colorLine(compBody, name, 'dynamic');
-  expect('swift', `Component.${name}`, 'light', got.light, hex(light));
-  expect('swift', `Component.${name}`, 'dark', got.dark, hex(dark));
+  for (const mode of MODES) expect('swift', `Component.${name}`, mode, got[mode], hex(at(apple.component[mode], path)));
 }
 const radiusBody = swiftEnum('Radius'), spaceBody = swiftEnum('Space');
 for (const [k, v] of Object.entries(apple.radius)) expect('swift', `Radius.${camel(k)}`, 'any', numLine(radiusBody, camel(k)), String(v));
@@ -155,6 +190,6 @@ for (const [k, v] of Object.entries(apple.space)) expect('swift', `Space.s${k}`,
 
 console.log(`\n== parity ==`);
 if (fails.length) for (const f of fails) console.log(`FAIL ${f}`);
-else console.log(`PASS   ${checks} checks: CSS, shadcn, MUI and Swift match tokens.json in light and dark`);
+else console.log(`PASS   ${checks} checks: CSS, shadcn, MUI and Swift match tokens.json in light, dark and both Increase Contrast modes`);
 console.log(`\n${fails.length} parity failure(s).`);
 process.exit(fails.length ? 1 : 0);

@@ -18,11 +18,22 @@
  *    WCAG-exempt); reported as advisory ("ADV"), never fail the build.
  *  - action.disabled is exempt under 1.4.3 (inactive controls). Reported as advisory,
  *    but we hold it well above the old value for legibility.
+ *  - card.borderInteractive (a card that is itself a button or link) is a control edge:
+ *    required at 3:1 in every mode.
+ *
+ * Increase Contrast: lightContrast and darkContrast get every pair above, with a
+ * higher bar where the mode exists to help:
+ *  - text stays 7:1 (4.5:1 for the exempt disabled pairs, still advisory).
+ *  - decorative edges (card edges, dividers, alert edges) and selected surfaces become REQUIRED
+ *    at 3:1. In light and dark they stay advisory.
+ *  - control edges and focus indicators go to 4.5:1.
+ *  - no pair may be weaker than it is in light or dark, and muted text must move toward
+ *    default text (stronger than its light or dark value, never stronger than default text).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { resolveTokens } from './resolve.mjs';
+import { resolveTokens, MODES, baseMode } from './resolve.mjs';
 import { loadSource, currentBrand, distFor } from './layers.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -82,7 +93,19 @@ const PAIRS = [
   ["focusRing on page", "action.focusRing", "surface.page", 3.0, "focus"],
   ["primary on page (accent)", "action.primary", "surface.page", 3.0, "ui"],
   ["border.default on default", "border.default", "surface.default", 3.0, "decorative"],
+  ["border.default on page", "border.default", "surface.page", 3.0, "decorative"],
   ["border.strong on default", "border.strong", "surface.default", 3.0, "decorative"],
+  ["border.strong on page", "border.strong", "surface.page", 3.0, "decorative"],
+  ...["success", "warning", "error", "info"].flatMap((t) => [
+    [`feedback.${t}.border on default`, `feedback.${t}.border`, "surface.default", 3.0, "decorative"],
+    [`feedback.${t}.border on page`, `feedback.${t}.border`, "surface.page", 3.0, "decorative"],
+  ]),
+  // Selected surfaces: a selected row or segment against the card it sits on.
+  ["selected.surface on default", "selected.surface", "surface.default", 3.0, "selected"],
+  ["selected.surface on page", "selected.surface", "surface.page", 3.0, "selected"],
+  // selected.mark: the selected color on a plain surface (a selected tab label, a list icon).
+  ["selected.mark on default", "selected.mark", "surface.default", AAA_TEXT, "text"],
+  ["selected.mark on page", "selected.mark", "surface.page", AAA_TEXT, "text"],
   // chart colors (ASDS-40): marks must stand out from the surface they sit on (1.4.11)
   ...['1', '2', '3', '4', '5'].flatMap((n) => [
     [`chart.${n} on default`, `chart.${n}`, "surface.default", 3.0, "ui"],
@@ -91,6 +114,13 @@ const PAIRS = [
   // component tier (ASDS-39): every label on its own fill, every control edge on its surface
   ["button primary label", "component.button.primary.fg", "component.button.primary.bg", AAA_TEXT, "text"],
   ["muted text on inverse", "text.inverseMuted", "surface.inverse", AAA_TEXT, "text"],
+  // Cards. A plain card's edge is decorative; a card that is itself a button or link
+  // needs a control edge in every mode.
+  ["card edge on page", "component.card.border", "surface.page", 3.0, "decorative"],
+  ["interactive card edge on page", "component.card.borderInteractive", "surface.page", 3.0, "control"],
+  ["interactive card edge on card", "component.card.borderInteractive", "component.card.bg", 3.0, "control"],
+  ["interactive card hover edge on page", "component.card.borderInteractiveHover", "surface.page", 3.0, "control"],
+  ["interactive card edge on subtle", "component.card.borderInteractive", "surface.subtle", 3.0, "control"],
   ["input text read-only", "component.input.fg", "component.input.bgReadOnly", AAA_TEXT, "text"],
   ["field label on default", "component.field.labelFg", "surface.default", AAA_TEXT, "text"],
   ["field label on page", "component.field.labelFg", "surface.page", AAA_TEXT, "text"],
@@ -168,20 +198,55 @@ const PAIRS = [
   ["focus ring on default", "component.focus.ring.color", "surface.default", 3.0, "focus"],
 ];
 
+// Increase Contrast raises the bar for some kinds of pair. Light and dark keep the old one.
+const CONTRAST_BAR = { control: 4.5, focus: 4.5 };
+const isContrast = (mode) => mode !== baseMode(mode);
+const barFor = (mode, kind, th) => (isContrast(mode) && CONTRAST_BAR[kind] ? Math.max(th, CONTRAST_BAR[kind]) : th);
+// Advisory kinds never fail the build. Decorative edges and selected surfaces are advisory in
+// light and dark, and required in Increase Contrast.
+const advisoryIn = (mode, kind) => kind === "exempt" || (!isContrast(mode) && (kind === "decorative" || kind === "selected"));
+
 let failures = 0;
 const results = [];
-for (const mode of ["light", "dark"]) {
+const measured = {};
+for (const mode of MODES) {
   console.log(`\n== ${mode} ==`);
-  for (const [label, fg, bg, th, kind] of PAIRS) {
+  for (const [label, fg, bg, th0, kind] of PAIRS) {
+    const th = barFor(mode, kind, th0);
     const r = ratio(get(mode, fg), get(mode, bg));
-    const advisory = kind === "decorative" || kind === "exempt";
+    (measured[mode] ||= {})[label] = r;
+    const advisory = advisoryIn(mode, kind);
     const ok = r >= th;
     if (!ok && !advisory) failures++;
     const tag = ok ? "PASS" : (advisory ? "ADV " : "FAIL");
-    results.push({ mode, label, fg, bg, ratio: +r.toFixed(2), threshold: th, kind, pass: ok });
+    results.push({ mode, label, fg, bg, ratio: +r.toFixed(2), threshold: th, kind, pass: ok, required: !advisory });
     console.log(`${tag} ${r.toFixed(2).padStart(6)} (>=${th}) ${kind.padEnd(11)} ${label}`);
   }
 }
+
+// Increase Contrast may only add contrast. Every pair is at least as strong as in light or dark,
+// and muted text moves toward default text without passing it.
+console.log('\n== Increase Contrast only adds contrast ==');
+let weaker = 0;
+for (const mode of MODES.filter(isContrast)) {
+  const from = baseMode(mode);
+  for (const [label, , , , kind] of PAIRS) {
+    if (kind === "exempt") continue;
+    if (measured[mode][label] + 0.005 < measured[from][label]) {
+      weaker++;
+      console.log(`FAIL ${mode} ${label}: ${measured[mode][label].toFixed(2)} is weaker than ${from} (${measured[from][label].toFixed(2)})`);
+    }
+  }
+  for (const bg of ["surface.default", "surface.page"]) {
+    const muted = (m) => ratio(get(m, "text.muted"), get(m, bg)), body = (m) => ratio(get(m, "text.default"), get(m, bg));
+    const same = get(from, "text.muted") === get(from, "text.default");
+    if (!same && !(muted(mode) > muted(from))) { weaker++; console.log(`FAIL ${mode} muted text on ${bg} did not move toward default text (${muted(from).toFixed(2)} -> ${muted(mode).toFixed(2)})`); }
+    if (muted(mode) > body(mode) + 0.005) { weaker++; console.log(`FAIL ${mode} muted text on ${bg} (${muted(mode).toFixed(2)}) is stronger than default text (${body(mode).toFixed(2)})`); }
+  }
+}
+if (!weaker) console.log('PASS   no pair is weaker with Increase Contrast, and muted text moves toward default text');
+failures += weaker;
+
 // Usage check. The value checks above cannot see which token a component actually
 // binds to, and that is exactly how checkbox, radio and the switch track shipped on
 // border.strong (1.48:1 in light) while every value check still passed. border.strong
@@ -227,7 +292,7 @@ for (const [name, group] of Object.entries(tokens.density || {})) {
 
 // Contrast guarantees as data (ASDS-25): every checked pairing and its measured ratio, so the
 // workbench and AI tools can trust a pairing without recomputing it.
-writeFileSync(join(distFor(BRAND), 'contrast.json'), JSON.stringify({ standard: 'WCAG 2.2', textBar: AAA_TEXT, nonTextBar: 3, pairs: results }, null, 2) + '\n');
+writeFileSync(join(distFor(BRAND), 'contrast.json'), JSON.stringify({ standard: 'WCAG 2.2', textBar: AAA_TEXT, nonTextBar: 3, increaseContrast: { modes: MODES.filter(isContrast), controlAndFocusBar: 4.5, requiredKinds: ['decorative', 'selected'] }, pairs: results }, null, 2) + '\n');
 
 const total = failures + usageFailures;
 console.log(`\n${failures} required contrast failure(s), ${usageFailures} usage failure(s).`);

@@ -1,5 +1,5 @@
 // GENERATED from tokens.json (brand studio, platform ios) by scripts/build.mjs. Flint Design System. Do not edit by hand.
-// Colors: Flint.Colors (semantic, light/dark aware) and Flint.Palette (raw ramps).
+// Colors: Flint.Colors (semantic, follows light/dark and Increase Contrast) and Flint.Palette (raw ramps).
 // Layout: Flint.Space, Flint.Radius, Flint.Control, Flint.IconSize, Flint.Target.
 // Type:   Flint.Typography + .flintText(_:). Needs the Open Sans static TTFs bundled in the app.
 // Motion: Flint.Motion.animation(_:duration:reduceMotion:) returns nil when Reduce Motion is on.
@@ -11,7 +11,9 @@ import AppKit
 #endif
 
 public enum Flint {
-  /// Semantic colors. Each resolves to its light or dark value from the system appearance.
+  /// Semantic colors. Each resolves to its light or dark value from the system appearance, and to
+  /// its Increase Contrast value when that setting is on (iOS: Settings, Accessibility, Display &
+  /// Text Size; macOS: Accessibility, Display, Increase contrast).
   public enum Colors {
     public static let surfacePage = dynamic(light: 0xf8fafc, dark: 0x0d1117)
     public static let surfaceDefault = dynamic(light: 0xffffff, dark: 0x161b22)
@@ -19,8 +21,8 @@ public enum Flint {
     public static let surfaceInverse = dynamic(light: 0x0d2b45, dark: 0xf8fafc)
     public static let surfaceCode = dynamic(light: 0x1e293b, dark: 0x010409)
     public static let textHeading = dynamic(light: 0x0d2b45, dark: 0xf0f6fc)
-    public static let textDefault = dynamic(light: 0x334155, dark: 0xc9d1d9)
-    public static let textMuted = dynamic(light: 0x334155, dark: 0xaeb8c2)
+    public static let textDefault = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
+    public static let textMuted = dynamic(light: 0x334155, dark: 0xaeb8c2, lightContrast: 0x293548, darkContrast: 0xbcc5ce)
     public static let textPlaceholder = dynamic(light: 0x334155, dark: 0xaeb8c2)
     public static let textLink = dynamic(light: 0x1550a0, dark: 0x93c5fd)
     public static let textInverse = dynamic(light: 0xffffff, dark: 0x0d1117)
@@ -36,32 +38,33 @@ public enum Flint {
     public static let actionDangerHover = dynamic(light: 0x7f1d1d, dark: 0xfecaca)
     public static let actionDangerPressed = dynamic(light: 0x450a0a, dark: 0xfee2e2)
     public static let actionOnDanger = dynamic(light: 0xffffff, dark: 0x0d1117)
+    public static let actionOnControl = dynamic(light: 0xffffff, dark: 0xffffff, darkContrast: 0x0d1117)
     public static let actionDisabled = dynamic(light: 0x64748b, dark: 0x828b95)
     public static let actionDisabledBg = dynamic(light: 0xf1f5f9, dark: 0x21262d)
-    public static let borderDefault = dynamic(light: 0xe2e8f0, dark: 0x6e7681)
-    public static let borderControl = dynamic(light: 0x64748b, dark: 0x6e7681)
-    public static let borderControlHover = dynamic(light: 0x475569, dark: 0x9aa4af)
-    public static let borderStrong = dynamic(light: 0xcbd5e1, dark: 0xaeb8c2)
+    public static let borderDefault = dynamic(light: 0xe2e8f0, dark: 0x6e7681, lightContrast: 0x64748b, darkContrast: 0x828b95)
+    public static let borderControl = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let borderControlHover = dynamic(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
+    public static let borderStrong = dynamic(light: 0xcbd5e1, dark: 0xaeb8c2, lightContrast: 0x475569)
     public static let borderFocus = dynamic(light: 0x1550a0, dark: 0x60a5fa)
-    public static let borderError = dynamic(light: 0xdc2626, dark: 0xf87171)
+    public static let borderError = dynamic(light: 0xdc2626, dark: 0xf87171, lightContrast: 0xb91c1c)
     public static let borderDisabled = dynamic(light: 0xe2e8f0, dark: 0x545d68)
     public static let feedbackSuccessSurface = dynamic(light: 0xf0fdf4, dark: 0x14532d)
-    public static let feedbackSuccessBorder = dynamic(light: 0xbbf7d0, dark: 0x166534)
+    public static let feedbackSuccessBorder = dynamic(light: 0xbbf7d0, dark: 0x166534, lightContrast: 0x15803d, darkContrast: 0x4ade80)
     public static let feedbackSuccessSolid = dynamic(light: 0x166534, dark: 0x4ade80)
     public static let feedbackSuccessText = dynamic(light: 0x14532d, dark: 0xbbf7d0)
     public static let feedbackSuccessOnSolid = dynamic(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackWarningSurface = dynamic(light: 0xfffbeb, dark: 0x451a03)
-    public static let feedbackWarningBorder = dynamic(light: 0xfde68a, dark: 0x92400e)
+    public static let feedbackWarningBorder = dynamic(light: 0xfde68a, dark: 0x92400e, lightContrast: 0xb45309, darkContrast: 0xfbbf24)
     public static let feedbackWarningSolid = dynamic(light: 0x92400e, dark: 0xfbbf24)
     public static let feedbackWarningText = dynamic(light: 0x78350f, dark: 0xfde68a)
     public static let feedbackWarningOnSolid = dynamic(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackErrorSurface = dynamic(light: 0xfef2f2, dark: 0x7f1d1d)
-    public static let feedbackErrorBorder = dynamic(light: 0xfecaca, dark: 0x991b1b)
+    public static let feedbackErrorBorder = dynamic(light: 0xfecaca, dark: 0x991b1b, lightContrast: 0xb91c1c, darkContrast: 0xf87171)
     public static let feedbackErrorSolid = dynamic(light: 0x991b1b, dark: 0xfca5a5)
     public static let feedbackErrorText = dynamic(light: 0x7f1d1d, dark: 0xfee2e2)
     public static let feedbackErrorOnSolid = dynamic(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackInfoSurface = dynamic(light: 0xeff6ff, dark: 0x0d2b45)
-    public static let feedbackInfoBorder = dynamic(light: 0xdbeafe, dark: 0x0d3b6e)
+    public static let feedbackInfoBorder = dynamic(light: 0xdbeafe, dark: 0x0d3b6e, lightContrast: 0x1550a0, darkContrast: 0x60a5fa)
     public static let feedbackInfoSolid = dynamic(light: 0x1550a0, dark: 0x93c5fd)
     public static let feedbackInfoText = dynamic(light: 0x0d3b6e, dark: 0x93c5fd)
     public static let feedbackInfoOnSolid = dynamic(light: 0xffffff, dark: 0x0d1117)
@@ -70,8 +73,9 @@ public enum Flint {
     public static let accentAaaText = dynamic(light: 0x5b21b6, dark: 0xddd6fe)
     public static let accentOnAaa = dynamic(light: 0xffffff, dark: 0x0d1117)
     public static let accentCyan = dynamic(light: 0x0c4a6e, dark: 0x7dd3fc)
-    public static let selectedSurface = dynamic(light: 0xeff6ff, dark: 0x0d3b6e)
-    public static let selectedText = dynamic(light: 0x1550a0, dark: 0xbfdbfe)
+    public static let selectedSurface = dynamic(light: 0xeff6ff, dark: 0x0d3b6e, lightContrast: 0x1550a0, darkContrast: 0x93c5fd)
+    public static let selectedText = dynamic(light: 0x1550a0, dark: 0xbfdbfe, lightContrast: 0xffffff, darkContrast: 0x0d1117)
+    public static let selectedMark = dynamic(light: 0x1550a0, dark: 0xbfdbfe)
     public static let chart1 = dynamic(light: 0x0d3b6e, dark: 0x2767cc)
     public static let chart2 = dynamic(light: 0xd97706, dark: 0xfbbf24)
     public static let chart3 = dynamic(light: 0x6d28d9, dark: 0xa78bfa)
@@ -90,8 +94,8 @@ public enum Flint {
     public static let surfaceInverse = dynamicPlatform(light: 0x0d2b45, dark: 0xf8fafc)
     public static let surfaceCode = dynamicPlatform(light: 0x1e293b, dark: 0x010409)
     public static let textHeading = dynamicPlatform(light: 0x0d2b45, dark: 0xf0f6fc)
-    public static let textDefault = dynamicPlatform(light: 0x334155, dark: 0xc9d1d9)
-    public static let textMuted = dynamicPlatform(light: 0x334155, dark: 0xaeb8c2)
+    public static let textDefault = dynamicPlatform(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
+    public static let textMuted = dynamicPlatform(light: 0x334155, dark: 0xaeb8c2, lightContrast: 0x293548, darkContrast: 0xbcc5ce)
     public static let textPlaceholder = dynamicPlatform(light: 0x334155, dark: 0xaeb8c2)
     public static let textLink = dynamicPlatform(light: 0x1550a0, dark: 0x93c5fd)
     public static let textInverse = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
@@ -107,32 +111,33 @@ public enum Flint {
     public static let actionDangerHover = dynamicPlatform(light: 0x7f1d1d, dark: 0xfecaca)
     public static let actionDangerPressed = dynamicPlatform(light: 0x450a0a, dark: 0xfee2e2)
     public static let actionOnDanger = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
+    public static let actionOnControl = dynamicPlatform(light: 0xffffff, dark: 0xffffff, darkContrast: 0x0d1117)
     public static let actionDisabled = dynamicPlatform(light: 0x64748b, dark: 0x828b95)
     public static let actionDisabledBg = dynamicPlatform(light: 0xf1f5f9, dark: 0x21262d)
-    public static let borderDefault = dynamicPlatform(light: 0xe2e8f0, dark: 0x6e7681)
-    public static let borderControl = dynamicPlatform(light: 0x64748b, dark: 0x6e7681)
-    public static let borderControlHover = dynamicPlatform(light: 0x475569, dark: 0x9aa4af)
-    public static let borderStrong = dynamicPlatform(light: 0xcbd5e1, dark: 0xaeb8c2)
+    public static let borderDefault = dynamicPlatform(light: 0xe2e8f0, dark: 0x6e7681, lightContrast: 0x64748b, darkContrast: 0x828b95)
+    public static let borderControl = dynamicPlatform(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let borderControlHover = dynamicPlatform(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
+    public static let borderStrong = dynamicPlatform(light: 0xcbd5e1, dark: 0xaeb8c2, lightContrast: 0x475569)
     public static let borderFocus = dynamicPlatform(light: 0x1550a0, dark: 0x60a5fa)
-    public static let borderError = dynamicPlatform(light: 0xdc2626, dark: 0xf87171)
+    public static let borderError = dynamicPlatform(light: 0xdc2626, dark: 0xf87171, lightContrast: 0xb91c1c)
     public static let borderDisabled = dynamicPlatform(light: 0xe2e8f0, dark: 0x545d68)
     public static let feedbackSuccessSurface = dynamicPlatform(light: 0xf0fdf4, dark: 0x14532d)
-    public static let feedbackSuccessBorder = dynamicPlatform(light: 0xbbf7d0, dark: 0x166534)
+    public static let feedbackSuccessBorder = dynamicPlatform(light: 0xbbf7d0, dark: 0x166534, lightContrast: 0x15803d, darkContrast: 0x4ade80)
     public static let feedbackSuccessSolid = dynamicPlatform(light: 0x166534, dark: 0x4ade80)
     public static let feedbackSuccessText = dynamicPlatform(light: 0x14532d, dark: 0xbbf7d0)
     public static let feedbackSuccessOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackWarningSurface = dynamicPlatform(light: 0xfffbeb, dark: 0x451a03)
-    public static let feedbackWarningBorder = dynamicPlatform(light: 0xfde68a, dark: 0x92400e)
+    public static let feedbackWarningBorder = dynamicPlatform(light: 0xfde68a, dark: 0x92400e, lightContrast: 0xb45309, darkContrast: 0xfbbf24)
     public static let feedbackWarningSolid = dynamicPlatform(light: 0x92400e, dark: 0xfbbf24)
     public static let feedbackWarningText = dynamicPlatform(light: 0x78350f, dark: 0xfde68a)
     public static let feedbackWarningOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackErrorSurface = dynamicPlatform(light: 0xfef2f2, dark: 0x7f1d1d)
-    public static let feedbackErrorBorder = dynamicPlatform(light: 0xfecaca, dark: 0x991b1b)
+    public static let feedbackErrorBorder = dynamicPlatform(light: 0xfecaca, dark: 0x991b1b, lightContrast: 0xb91c1c, darkContrast: 0xf87171)
     public static let feedbackErrorSolid = dynamicPlatform(light: 0x991b1b, dark: 0xfca5a5)
     public static let feedbackErrorText = dynamicPlatform(light: 0x7f1d1d, dark: 0xfee2e2)
     public static let feedbackErrorOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackInfoSurface = dynamicPlatform(light: 0xeff6ff, dark: 0x0d2b45)
-    public static let feedbackInfoBorder = dynamicPlatform(light: 0xdbeafe, dark: 0x0d3b6e)
+    public static let feedbackInfoBorder = dynamicPlatform(light: 0xdbeafe, dark: 0x0d3b6e, lightContrast: 0x1550a0, darkContrast: 0x60a5fa)
     public static let feedbackInfoSolid = dynamicPlatform(light: 0x1550a0, dark: 0x93c5fd)
     public static let feedbackInfoText = dynamicPlatform(light: 0x0d3b6e, dark: 0x93c5fd)
     public static let feedbackInfoOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
@@ -141,8 +146,9 @@ public enum Flint {
     public static let accentAaaText = dynamicPlatform(light: 0x5b21b6, dark: 0xddd6fe)
     public static let accentOnAaa = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let accentCyan = dynamicPlatform(light: 0x0c4a6e, dark: 0x7dd3fc)
-    public static let selectedSurface = dynamicPlatform(light: 0xeff6ff, dark: 0x0d3b6e)
-    public static let selectedText = dynamicPlatform(light: 0x1550a0, dark: 0xbfdbfe)
+    public static let selectedSurface = dynamicPlatform(light: 0xeff6ff, dark: 0x0d3b6e, lightContrast: 0x1550a0, darkContrast: 0x93c5fd)
+    public static let selectedText = dynamicPlatform(light: 0x1550a0, dark: 0xbfdbfe, lightContrast: 0xffffff, darkContrast: 0x0d1117)
+    public static let selectedMark = dynamicPlatform(light: 0x1550a0, dark: 0xbfdbfe)
     public static let chart1 = dynamicPlatform(light: 0x0d3b6e, dark: 0x2767cc)
     public static let chart2 = dynamicPlatform(light: 0xd97706, dark: 0xfbbf24)
     public static let chart3 = dynamicPlatform(light: 0x6d28d9, dark: 0xa78bfa)
@@ -159,8 +165,8 @@ public enum Flint {
     public static let surfaceInverse = dynamicPlatform(light: 0x0d2b45, dark: 0xf8fafc)
     public static let surfaceCode = dynamicPlatform(light: 0x1e293b, dark: 0x010409)
     public static let textHeading = dynamicPlatform(light: 0x0d2b45, dark: 0xf0f6fc)
-    public static let textDefault = dynamicPlatform(light: 0x334155, dark: 0xc9d1d9)
-    public static let textMuted = dynamicPlatform(light: 0x334155, dark: 0xaeb8c2)
+    public static let textDefault = dynamicPlatform(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
+    public static let textMuted = dynamicPlatform(light: 0x334155, dark: 0xaeb8c2, lightContrast: 0x293548, darkContrast: 0xbcc5ce)
     public static let textPlaceholder = dynamicPlatform(light: 0x334155, dark: 0xaeb8c2)
     public static let textLink = dynamicPlatform(light: 0x1550a0, dark: 0x93c5fd)
     public static let textInverse = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
@@ -176,32 +182,33 @@ public enum Flint {
     public static let actionDangerHover = dynamicPlatform(light: 0x7f1d1d, dark: 0xfecaca)
     public static let actionDangerPressed = dynamicPlatform(light: 0x450a0a, dark: 0xfee2e2)
     public static let actionOnDanger = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
+    public static let actionOnControl = dynamicPlatform(light: 0xffffff, dark: 0xffffff, darkContrast: 0x0d1117)
     public static let actionDisabled = dynamicPlatform(light: 0x64748b, dark: 0x828b95)
     public static let actionDisabledBg = dynamicPlatform(light: 0xf1f5f9, dark: 0x21262d)
-    public static let borderDefault = dynamicPlatform(light: 0xe2e8f0, dark: 0x6e7681)
-    public static let borderControl = dynamicPlatform(light: 0x64748b, dark: 0x6e7681)
-    public static let borderControlHover = dynamicPlatform(light: 0x475569, dark: 0x9aa4af)
-    public static let borderStrong = dynamicPlatform(light: 0xcbd5e1, dark: 0xaeb8c2)
+    public static let borderDefault = dynamicPlatform(light: 0xe2e8f0, dark: 0x6e7681, lightContrast: 0x64748b, darkContrast: 0x828b95)
+    public static let borderControl = dynamicPlatform(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let borderControlHover = dynamicPlatform(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
+    public static let borderStrong = dynamicPlatform(light: 0xcbd5e1, dark: 0xaeb8c2, lightContrast: 0x475569)
     public static let borderFocus = dynamicPlatform(light: 0x1550a0, dark: 0x60a5fa)
-    public static let borderError = dynamicPlatform(light: 0xdc2626, dark: 0xf87171)
+    public static let borderError = dynamicPlatform(light: 0xdc2626, dark: 0xf87171, lightContrast: 0xb91c1c)
     public static let borderDisabled = dynamicPlatform(light: 0xe2e8f0, dark: 0x545d68)
     public static let feedbackSuccessSurface = dynamicPlatform(light: 0xf0fdf4, dark: 0x14532d)
-    public static let feedbackSuccessBorder = dynamicPlatform(light: 0xbbf7d0, dark: 0x166534)
+    public static let feedbackSuccessBorder = dynamicPlatform(light: 0xbbf7d0, dark: 0x166534, lightContrast: 0x15803d, darkContrast: 0x4ade80)
     public static let feedbackSuccessSolid = dynamicPlatform(light: 0x166534, dark: 0x4ade80)
     public static let feedbackSuccessText = dynamicPlatform(light: 0x14532d, dark: 0xbbf7d0)
     public static let feedbackSuccessOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackWarningSurface = dynamicPlatform(light: 0xfffbeb, dark: 0x451a03)
-    public static let feedbackWarningBorder = dynamicPlatform(light: 0xfde68a, dark: 0x92400e)
+    public static let feedbackWarningBorder = dynamicPlatform(light: 0xfde68a, dark: 0x92400e, lightContrast: 0xb45309, darkContrast: 0xfbbf24)
     public static let feedbackWarningSolid = dynamicPlatform(light: 0x92400e, dark: 0xfbbf24)
     public static let feedbackWarningText = dynamicPlatform(light: 0x78350f, dark: 0xfde68a)
     public static let feedbackWarningOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackErrorSurface = dynamicPlatform(light: 0xfef2f2, dark: 0x7f1d1d)
-    public static let feedbackErrorBorder = dynamicPlatform(light: 0xfecaca, dark: 0x991b1b)
+    public static let feedbackErrorBorder = dynamicPlatform(light: 0xfecaca, dark: 0x991b1b, lightContrast: 0xb91c1c, darkContrast: 0xf87171)
     public static let feedbackErrorSolid = dynamicPlatform(light: 0x991b1b, dark: 0xfca5a5)
     public static let feedbackErrorText = dynamicPlatform(light: 0x7f1d1d, dark: 0xfee2e2)
     public static let feedbackErrorOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let feedbackInfoSurface = dynamicPlatform(light: 0xeff6ff, dark: 0x0d2b45)
-    public static let feedbackInfoBorder = dynamicPlatform(light: 0xdbeafe, dark: 0x0d3b6e)
+    public static let feedbackInfoBorder = dynamicPlatform(light: 0xdbeafe, dark: 0x0d3b6e, lightContrast: 0x1550a0, darkContrast: 0x60a5fa)
     public static let feedbackInfoSolid = dynamicPlatform(light: 0x1550a0, dark: 0x93c5fd)
     public static let feedbackInfoText = dynamicPlatform(light: 0x0d3b6e, dark: 0x93c5fd)
     public static let feedbackInfoOnSolid = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
@@ -210,8 +217,9 @@ public enum Flint {
     public static let accentAaaText = dynamicPlatform(light: 0x5b21b6, dark: 0xddd6fe)
     public static let accentOnAaa = dynamicPlatform(light: 0xffffff, dark: 0x0d1117)
     public static let accentCyan = dynamicPlatform(light: 0x0c4a6e, dark: 0x7dd3fc)
-    public static let selectedSurface = dynamicPlatform(light: 0xeff6ff, dark: 0x0d3b6e)
-    public static let selectedText = dynamicPlatform(light: 0x1550a0, dark: 0xbfdbfe)
+    public static let selectedSurface = dynamicPlatform(light: 0xeff6ff, dark: 0x0d3b6e, lightContrast: 0x1550a0, darkContrast: 0x93c5fd)
+    public static let selectedText = dynamicPlatform(light: 0x1550a0, dark: 0xbfdbfe, lightContrast: 0xffffff, darkContrast: 0x0d1117)
+    public static let selectedMark = dynamicPlatform(light: 0x1550a0, dark: 0xbfdbfe)
     public static let chart1 = dynamicPlatform(light: 0x0d3b6e, dark: 0x2767cc)
     public static let chart2 = dynamicPlatform(light: 0xd97706, dark: 0xfbbf24)
     public static let chart3 = dynamicPlatform(light: 0x6d28d9, dark: 0xa78bfa)
@@ -254,10 +262,12 @@ public enum Flint {
     public static let gray550 = Color(flintHex: 0x5f6f84)
     public static let gray600 = Color(flintHex: 0x475569)
     public static let gray700 = Color(flintHex: 0x334155)
+    public static let gray750 = Color(flintHex: 0x293548)
     public static let gray800 = Color(flintHex: 0x1e293b)
     public static let gray900 = Color(flintHex: 0x0f172a)
     public static let ink50 = Color(flintHex: 0xf0f6fc)
     public static let ink100 = Color(flintHex: 0xc9d1d9)
+    public static let ink150 = Color(flintHex: 0xbcc5ce)
     public static let ink200 = Color(flintHex: 0xaeb8c2)
     public static let ink300 = Color(flintHex: 0x9aa4af)
     public static let ink400 = Color(flintHex: 0x828b95)
@@ -317,6 +327,11 @@ public enum Flint {
   /// across MUI, shadcn and SwiftUI. Colors follow the system appearance like Flint.Colors.
   public enum Component {
     public static let linkFg = dynamic(light: 0x1550a0, dark: 0x93c5fd)
+    public static let cardBg = dynamic(light: 0xffffff, dark: 0x161b22)
+    public static let cardBorder = dynamic(light: 0xe2e8f0, dark: 0x6e7681, lightContrast: 0x64748b, darkContrast: 0x828b95)
+    public static let cardBorderInteractive = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let cardBorderInteractiveHover = dynamic(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
+    public static let cardRadius: CGFloat = 12
     public static let buttonRadius: CGFloat = 8
     public static let buttonHeight: CGFloat = 44
     public static let buttonHeightSm: CGFloat = 32
@@ -327,7 +342,7 @@ public enum Flint {
     public static let buttonSecondaryBg = dynamic(light: 0xffffff, dark: 0x161b22)
     public static let buttonSecondaryBgHover = dynamic(light: 0xf1f5f9, dark: 0x21262d)
     public static let buttonSecondaryFg = dynamic(light: 0x1550a0, dark: 0x93c5fd)
-    public static let buttonSecondaryBorder = dynamic(light: 0x64748b, dark: 0x6e7681)
+    public static let buttonSecondaryBorder = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
     public static let buttonDangerBg = dynamic(light: 0x991b1b, dark: 0xfca5a5)
     public static let buttonDangerBgHover = dynamic(light: 0x7f1d1d, dark: 0xfecaca)
     public static let buttonDangerBgPressed = dynamic(light: 0x450a0a, dark: 0xfee2e2)
@@ -338,57 +353,57 @@ public enum Flint {
     public static let buttonDisabledFg = dynamic(light: 0x64748b, dark: 0x828b95)
     public static let buttonDisabledBorder = dynamic(light: 0xe2e8f0, dark: 0x545d68)
     public static let fieldLabelFg = dynamic(light: 0x0d2b45, dark: 0xf0f6fc)
-    public static let fieldHelperFg = dynamic(light: 0x334155, dark: 0xaeb8c2)
+    public static let fieldHelperFg = dynamic(light: 0x334155, dark: 0xaeb8c2, lightContrast: 0x293548, darkContrast: 0xbcc5ce)
     public static let fieldErrorFg = dynamic(light: 0x7f1d1d, dark: 0xfee2e2)
     public static let inputRadius: CGFloat = 8
     public static let inputHeight: CGFloat = 44
     public static let inputBg = dynamic(light: 0xffffff, dark: 0x161b22)
     public static let inputBgReadOnly = dynamic(light: 0xf1f5f9, dark: 0x21262d)
-    public static let inputFg = dynamic(light: 0x334155, dark: 0xc9d1d9)
+    public static let inputFg = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
     public static let inputPlaceholder = dynamic(light: 0x334155, dark: 0xaeb8c2)
-    public static let inputBorder = dynamic(light: 0x64748b, dark: 0x6e7681)
-    public static let inputBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af)
+    public static let inputBorder = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let inputBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
     public static let inputBorderFocus = dynamic(light: 0x1550a0, dark: 0x60a5fa)
-    public static let inputBorderError = dynamic(light: 0xdc2626, dark: 0xf87171)
+    public static let inputBorderError = dynamic(light: 0xdc2626, dark: 0xf87171, lightContrast: 0xb91c1c)
     public static let checkboxSize: CGFloat = 24
     public static let checkboxRadius: CGFloat = 4
-    public static let checkboxBorder = dynamic(light: 0x64748b, dark: 0x6e7681)
-    public static let checkboxBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af)
-    public static let checkboxBorderError = dynamic(light: 0xdc2626, dark: 0xf87171)
+    public static let checkboxBorder = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let checkboxBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
+    public static let checkboxBorderError = dynamic(light: 0xdc2626, dark: 0xf87171, lightContrast: 0xb91c1c)
     public static let checkboxCheckedBg = dynamic(light: 0x1550a0, dark: 0x93c5fd)
     public static let checkboxCheckedFg = dynamic(light: 0xffffff, dark: 0x0d1117)
     public static let checkboxDisabled = dynamic(light: 0x64748b, dark: 0x828b95)
     public static let checkboxDisabledBg = dynamic(light: 0xf1f5f9, dark: 0x21262d)
     public static let radioSize: CGFloat = 24
-    public static let radioBorder = dynamic(light: 0x64748b, dark: 0x6e7681)
-    public static let radioBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af)
-    public static let radioBorderError = dynamic(light: 0xdc2626, dark: 0xf87171)
+    public static let radioBorder = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let radioBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
+    public static let radioBorderError = dynamic(light: 0xdc2626, dark: 0xf87171, lightContrast: 0xb91c1c)
     public static let radioCheckedBg = dynamic(light: 0x1550a0, dark: 0x93c5fd)
     public static let radioCheckedFg = dynamic(light: 0xffffff, dark: 0x0d1117)
     public static let radioDisabled = dynamic(light: 0x64748b, dark: 0x828b95)
     public static let radioDisabledBg = dynamic(light: 0xf1f5f9, dark: 0x21262d)
-    public static let switchTrack = dynamic(light: 0x64748b, dark: 0x6e7681)
+    public static let switchTrack = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
     public static let switchTrackChecked = dynamic(light: 0x1550a0, dark: 0x93c5fd)
     public static let switchTrackDisabled = dynamic(light: 0xf1f5f9, dark: 0x21262d)
-    public static let switchThumb = dynamic(light: 0xffffff, dark: 0xffffff)
+    public static let switchThumb = dynamic(light: 0xffffff, dark: 0xffffff, darkContrast: 0x0d1117)
     public static let switchThumbChecked = dynamic(light: 0xffffff, dark: 0x0d1117)
     public static let switchThumbDisabled = dynamic(light: 0x64748b, dark: 0x828b95)
     public static let selectRadius: CGFloat = 8
     public static let selectHeight: CGFloat = 44
     public static let selectBg = dynamic(light: 0xffffff, dark: 0x161b22)
-    public static let selectFg = dynamic(light: 0x334155, dark: 0xc9d1d9)
+    public static let selectFg = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
     public static let selectPlaceholder = dynamic(light: 0x334155, dark: 0xaeb8c2)
-    public static let selectIcon = dynamic(light: 0x334155, dark: 0xaeb8c2)
-    public static let selectBorder = dynamic(light: 0x64748b, dark: 0x6e7681)
-    public static let selectBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af)
+    public static let selectIcon = dynamic(light: 0x334155, dark: 0xaeb8c2, lightContrast: 0x293548, darkContrast: 0xbcc5ce)
+    public static let selectBorder = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
+    public static let selectBorderHover = dynamic(light: 0x475569, dark: 0x9aa4af, lightContrast: 0x334155, darkContrast: 0xc9d1d9)
     public static let selectBorderFocus = dynamic(light: 0x1550a0, dark: 0x60a5fa)
-    public static let selectBorderError = dynamic(light: 0xdc2626, dark: 0xf87171)
+    public static let selectBorderError = dynamic(light: 0xdc2626, dark: 0xf87171, lightContrast: 0xb91c1c)
     public static let selectMenuRadius: CGFloat = 8
     public static let chipRadius: CGFloat = 9999
     public static let chipFontWeight: CGFloat = 600
     public static let chipNeutralBg = dynamic(light: 0xf1f5f9, dark: 0x21262d)
-    public static let chipNeutralFg = dynamic(light: 0x334155, dark: 0xc9d1d9)
-    public static let chipNeutralBorder = dynamic(light: 0x64748b, dark: 0x6e7681)
+    public static let chipNeutralFg = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
+    public static let chipNeutralBorder = dynamic(light: 0x64748b, dark: 0x6e7681, lightContrast: 0x475569, darkContrast: 0xaeb8c2)
     public static let chipSuccessBg = dynamic(light: 0xf0fdf4, dark: 0x14532d)
     public static let chipSuccessFg = dynamic(light: 0x14532d, dark: 0xbbf7d0)
     public static let chipSuccessBorder = dynamic(light: 0x166534, dark: 0x4ade80)
@@ -405,7 +420,7 @@ public enum Flint {
     public static let badgeFontWeight: CGFloat = 600
     public static let badgeFontSize: CGFloat = 12
     public static let badgeNeutralBg = dynamic(light: 0xf1f5f9, dark: 0x21262d)
-    public static let badgeNeutralFg = dynamic(light: 0x334155, dark: 0xc9d1d9)
+    public static let badgeNeutralFg = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
     public static let badgeSuccessBg = dynamic(light: 0xf0fdf4, dark: 0x14532d)
     public static let badgeSuccessFg = dynamic(light: 0x14532d, dark: 0xbbf7d0)
     public static let badgeWarningBg = dynamic(light: 0xfffbeb, dark: 0x451a03)
@@ -420,22 +435,22 @@ public enum Flint {
     public static let iconSm: CGFloat = 16
     public static let iconMd: CGFloat = 20
     public static let iconLg: CGFloat = 24
-    public static let iconFg = dynamic(light: 0x334155, dark: 0xc9d1d9)
-    public static let iconFgMuted = dynamic(light: 0x334155, dark: 0xaeb8c2)
+    public static let iconFg = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
+    public static let iconFgMuted = dynamic(light: 0x334155, dark: 0xaeb8c2, lightContrast: 0x293548, darkContrast: 0xbcc5ce)
     public static let dialogBg = dynamic(light: 0xffffff, dark: 0x161b22)
-    public static let dialogFg = dynamic(light: 0x334155, dark: 0xc9d1d9)
+    public static let dialogFg = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
     public static let dialogTitleFg = dynamic(light: 0x0d2b45, dark: 0xf0f6fc)
-    public static let dialogBorder = dynamic(light: 0xe2e8f0, dark: 0x6e7681)
+    public static let dialogBorder = dynamic(light: 0xe2e8f0, dark: 0x6e7681, lightContrast: 0x64748b, darkContrast: 0x828b95)
     public static let dialogRadius: CGFloat = 16
-    public static let tabsFg = dynamic(light: 0x334155, dark: 0xaeb8c2)
+    public static let tabsFg = dynamic(light: 0x334155, dark: 0xaeb8c2, lightContrast: 0x293548, darkContrast: 0xbcc5ce)
     public static let tabsFgHover = dynamic(light: 0x0d2b45, dark: 0xf0f6fc)
     public static let tabsFgSelected = dynamic(light: 0x1550a0, dark: 0xbfdbfe)
     public static let tabsIndicator = dynamic(light: 0x1550a0, dark: 0x93c5fd)
-    public static let tabsBorder = dynamic(light: 0xe2e8f0, dark: 0x6e7681)
+    public static let tabsBorder = dynamic(light: 0xe2e8f0, dark: 0x6e7681, lightContrast: 0x64748b, darkContrast: 0x828b95)
     public static let tabsBgHover = dynamic(light: 0xf1f5f9, dark: 0x21262d)
     public static let menuBg = dynamic(light: 0xffffff, dark: 0x161b22)
-    public static let menuFg = dynamic(light: 0x334155, dark: 0xc9d1d9)
-    public static let menuBorder = dynamic(light: 0xe2e8f0, dark: 0x6e7681)
+    public static let menuFg = dynamic(light: 0x334155, dark: 0xc9d1d9, lightContrast: 0x1e293b)
+    public static let menuBorder = dynamic(light: 0xe2e8f0, dark: 0x6e7681, lightContrast: 0x64748b, darkContrast: 0x828b95)
     public static let menuItemBgHover = dynamic(light: 0xf1f5f9, dark: 0x21262d)
     public static let menuItemFgDanger = dynamic(light: 0x7f1d1d, dark: 0xfee2e2)
     public static let menuRadius: CGFloat = 8
@@ -609,43 +624,51 @@ extension Color {
 }
 
 #if canImport(UIKit)
-private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> UIColor {
-  func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
-  let l = rgb(light), d = rgb(dark)
-  return UIColor { traits in
-    traits.userInterfaceStyle == .dark
-      ? UIColor(red: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : UIColor(red: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
+private func flintRGB(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
+
+/// Picks the value for the current traits: light or dark, and the Increase Contrast value when
+/// accessibilityContrast is high. A missing contrast value falls back to light or dark.
+private func flintUIColor(light: UInt32, lightOpacity: Double, dark: UInt32, darkOpacity: Double, lightContrast: UInt32?, darkContrast: UInt32?) -> UIColor {
+  UIColor { traits in
+    let isDark = traits.userInterfaceStyle == .dark
+    let high = traits.accessibilityContrast == .high
+    let hex = isDark ? (high ? (darkContrast ?? dark) : dark) : (high ? (lightContrast ?? light) : light)
+    let c = flintRGB(hex)
+    return UIColor(red: c.0, green: c.1, blue: c.2, alpha: isDark ? darkOpacity : lightOpacity)
   }
+}
+
+private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> UIColor {
+  flintUIColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast)
+}
+
+private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
+  Color(uiColor: flintUIColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast))
 }
 #elseif canImport(AppKit)
-private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> NSColor {
-  func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
-  let l = rgb(light), d = rgb(dark)
-  return NSColor(name: nil) { appearance in
-    appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-      ? NSColor(srgbRed: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : NSColor(srgbRed: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
+private func flintRGB(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
+
+/// macOS reports Increase contrast as the high-contrast versions of Aqua and Dark Aqua.
+private func flintNSColor(light: UInt32, lightOpacity: Double, dark: UInt32, darkOpacity: Double, lightContrast: UInt32?, darkContrast: UInt32?) -> NSColor {
+  NSColor(name: nil) { appearance in
+    let match = appearance.bestMatch(from: [.aqua, .darkAqua, .accessibilityHighContrastAqua, .accessibilityHighContrastDarkAqua])
+    let isDark = match == .darkAqua || match == .accessibilityHighContrastDarkAqua
+    let high = match == .accessibilityHighContrastAqua || match == .accessibilityHighContrastDarkAqua
+    let hex = isDark ? (high ? (darkContrast ?? dark) : dark) : (high ? (lightContrast ?? light) : light)
+    let c = flintRGB(hex)
+    return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: isDark ? darkOpacity : lightOpacity)
   }
 }
-#endif
 
-private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1) -> Color {
-  func rgb(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
-  let l = rgb(light), d = rgb(dark)
-  #if canImport(UIKit)
-  return Color(uiColor: UIColor { traits in
-    traits.userInterfaceStyle == .dark
-      ? UIColor(red: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : UIColor(red: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
-  })
-  #elseif canImport(AppKit)
-  return Color(nsColor: NSColor(name: nil) { appearance in
-    appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-      ? NSColor(srgbRed: d.0, green: d.1, blue: d.2, alpha: darkOpacity)
-      : NSColor(srgbRed: l.0, green: l.1, blue: l.2, alpha: lightOpacity)
-  })
-  #else
-  return Color(flintHex: light, opacity: lightOpacity)
-  #endif
+private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> NSColor {
+  flintNSColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast)
 }
+
+private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
+  Color(nsColor: flintNSColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast))
+}
+#else
+private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
+  Color(flintHex: light, opacity: lightOpacity)
+}
+#endif

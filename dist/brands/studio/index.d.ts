@@ -43,8 +43,9 @@ export interface Tokens {
   control: Record<string, number>;
   iconSize: Record<string, number>;
   targetMin: number;
-  semantic: { light: SemanticScheme; dark: SemanticScheme };
-  component: { light: ComponentScheme; dark: ComponentScheme };
+  /** lightContrast and darkContrast: Increase Contrast versions of light and dark. */
+  semantic: { light: SemanticScheme; dark: SemanticScheme; lightContrast: SemanticScheme; darkContrast: SemanticScheme };
+  component: { light: ComponentScheme; dark: ComponentScheme; lightContrast: ComponentScheme; darkContrast: ComponentScheme };
 }
 declare const tokens: Tokens;
 export const color: Tokens['color'];

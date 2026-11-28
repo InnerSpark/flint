@@ -33,7 +33,7 @@ const refCode = `"semantic": {
 
   <details class="more">
     <summary>References, and one token's name on every platform</summary>
-    <p>Semantic colors exist twice, once per mode, and each points at a ladder step. Component tokens point at a semantic token without naming a mode, so they follow light and dark on their own. The build resolves every reference and fails on one that points nowhere.</p>
+    <p>Semantic colors exist once per mode (light, dark, and the Increase Contrast version of each), and each points at a ladder step. The Increase Contrast sets list only the tokens that change; the rest come from light or dark. Component tokens point at a semantic token without naming a mode, so they follow every mode on their own. The build resolves every reference and fails on one that points nowhere.</p>
     <Code label="tokens.json" code={refCode} />
     <TableWrap label="Token names by platform">
       <table class="data">
@@ -101,8 +101,9 @@ const refCode = `"semantic": {
     <table class="data">
       <thead><tr><th scope="col">Area</th><th scope="col">Guarantee</th><th scope="col">WCAG</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Text contrast</th><td>Every semantic text pairing clears {contrast.textBar}:1 in light and dark. The build fails otherwise.</td><td>1.4.3, 1.4.6</td></tr>
-        <tr><th scope="row">Non-text contrast</th><td>Control edges, focus rings and chart marks clear {contrast.nonTextBar}:1.</td><td>1.4.11</td></tr>
+        <tr><th scope="row">Text contrast</th><td>Every semantic text pairing clears {contrast.textBar}:1 in light, dark and Increase Contrast. The build fails otherwise.</td><td>1.4.3, 1.4.6</td></tr>
+        <tr><th scope="row">Non-text contrast</th><td>Control edges, focus rings and chart marks clear {contrast.nonTextBar}:1. So does the edge of a card that is a button or link.</td><td>1.4.11</td></tr>
+        <tr><th scope="row">Increase Contrast</th><td>Follows the system setting on iOS, macOS and the web. Card edges, dividers and selected surfaces clear 3:1, control edges and focus rings 4.5:1, and nothing gets weaker. The build fails otherwise.</td><td>1.4.11</td></tr>
         <tr><th scope="row">Focus</th><td>A solid 2px ring, offset 2px, in the focus color. Never removed, never transparent.</td><td>2.4.7, 2.4.11</td></tr>
         <tr><th scope="row">Target size</th><td>24px minimum as a token. Density can't shrink it. 44pt on iOS.</td><td>2.5.8</td></tr>
         <tr><th scope="row">Motion</th><td>Every animation has a reduced-motion version; Swift's helper returns none when Reduce Motion is on.</td><td>2.3.3</td></tr>

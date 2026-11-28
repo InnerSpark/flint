@@ -11,6 +11,15 @@
  *   - Platforms change sizes, targets and type only. No color, semantic, shadow or component
  *     values, so contrast stays a per-brand check.
  *   - Keys starting with "$" ($description, $source) are notes and are dropped.
+ *
+ * Increase Contrast. semantic.lightContrast and semantic.darkContrast are sparse: they
+ * list only the tokens that change when the system asks for more contrast (iOS and macOS Increase
+ * Contrast, prefers-contrast: more on the web). Every other token falls back to light or dark.
+ * The order is: base light, brand light, base contrast changes, brand contrast changes. Rules:
+ *   - A contrast path must exist in semantic.light (or dark). It is a new value, never a new name.
+ *   - If a brand changes a light (or dark) token that Increase Contrast also changes, the brand
+ *     must give its own contrast value too. Otherwise the base contrast value would quietly
+ *     replace the brand's color.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +58,30 @@ function merge(base, layer, kind, name, path = []) {
   return out;
 }
 
+// Increase Contrast modes and the mode each one falls back to.
+export const CONTRAST_MODES = { lightContrast: 'light', darkContrast: 'dark' };
+
+const leafPaths = (node, path = []) => Object.entries(node || {}).flatMap(([k, v]) => (isGroup(v) ? leafPaths(v, [...path, k]) : [[...path, k]]));
+const has = (obj, path) => path.reduce((o, k) => (o && typeof o === 'object' && k in o ? o[k] : undefined), obj) !== undefined;
+
+/** Pull the sparse contrast sets out of a layer, so the plain merge never sees them. */
+function takeContrast(layer, where) {
+  const out = {};
+  for (const mode of Object.keys(CONTRAST_MODES)) {
+    out[mode] = strip((layer.semantic && layer.semantic[mode]) || {});
+    if (layer.semantic) delete layer.semantic[mode];
+  }
+  return out;
+}
+
+function checkContrastPaths(set, base, where) {
+  for (const [mode, from] of Object.entries(CONTRAST_MODES)) {
+    for (const p of leafPaths(set[mode])) {
+      if (!has(base.semantic[from], p)) throw new Error(`${where}: semantic.${mode}.${p.join('.')} has no semantic.${from}.${p.join('.')}. Increase Contrast gives existing tokens new values; it can't add names`);
+    }
+  }
+}
+
 const readLayer = (dir, name) => {
   const file = join(root, dir, `${name}.json`);
   if (!existsSync(file)) throw new Error(`No ${dir}/${name}.json`);
@@ -60,8 +93,25 @@ export function loadSource({ brand = DEFAULT_BRAND, platform = 'web' } = {}) {
   if (!BRANDS.includes(brand)) throw new Error(`Unknown brand "${brand}". Brands: ${BRANDS.join(', ')}`);
   if (!PLATFORMS.includes(platform)) throw new Error(`Unknown platform "${platform}". Platforms: ${PLATFORMS.join(', ')}`);
   let source = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
-  source = merge(source, readLayer('brands', brand), 'brand', brand);
+  const baseContrast = takeContrast(source);
+  checkContrastPaths(baseContrast, source, 'tokens.json');
+  const brandLayer = readLayer('brands', brand);
+  const brandContrast = takeContrast(brandLayer);
+  checkContrastPaths(brandContrast, source, `brand "${brand}"`);
+  // A brand that owns a token Increase Contrast changes must say what it becomes.
+  for (const [mode, from] of Object.entries(CONTRAST_MODES)) {
+    for (const p of leafPaths(baseContrast[mode])) {
+      if (has(brandLayer.semantic && brandLayer.semantic[from], p) && !has(brandContrast[mode], p)) {
+        throw new Error(`brand "${brand}" sets semantic.${from}.${p.join('.')}, which Increase Contrast also changes. Add semantic.${mode}.${p.join('.')} to brands/${brand}.json`);
+      }
+    }
+  }
+  source = merge(source, brandLayer, 'brand', brand);
   source = merge(source, readLayer('platforms', platform), 'platform', platform);
+  const deep = (a, b) => { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = isGroup(v) && isGroup(a[k]) ? deep(a[k], v) : v; return o; };
+  for (const [mode, from] of Object.entries(CONTRAST_MODES)) {
+    source.semantic[mode] = deep(deep(source.semantic[from], baseContrast[mode]), brandContrast[mode]);
+  }
   return source;
 }
 

@@ -45,7 +45,7 @@ public struct FlintRow: View {
     HStack(spacing: Flint.Space.s12) {
       if let systemImage, !stacked {
         Image(systemName: systemImage)
-          .foregroundStyle(Flint.Colors.selectedText)
+          .foregroundStyle(Flint.Colors.selectedMark)
           .frame(width: iconWidth)
       }
       let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: Flint.Space.s4)) : AnyLayout(HStackLayout(spacing: Flint.Space.s8))

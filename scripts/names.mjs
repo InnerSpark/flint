@@ -10,7 +10,7 @@ export const camel = (...parts) => parts.map((p, i) => { const s = String(p); re
 export const cssVarForPath = (path) => {
   const [head, ...rest] = path.split('.');
   if (head === 'semantic' || head === 'color') {
-    const parts = head === 'semantic' && ['light', 'dark'].includes(rest[0]) ? rest.slice(1) : rest;
+    const parts = head === 'semantic' && ['light', 'dark', 'lightContrast', 'darkContrast'].includes(rest[0]) ? rest.slice(1) : rest;
     return `--color-${parts.map(kebab).join('-')}`;
   }
   if (head === 'targetMin') return '--target-min';

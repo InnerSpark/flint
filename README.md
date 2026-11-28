@@ -11,8 +11,8 @@ The single source of truth for color, type, spacing, radius, size, motion, and e
 ## Token layers
 
 1. **Primitives:** the raw ladders in `color.*` (`color.blue.700`), plus `space`, `radius`, `fontSize`, and the other scales. Never use a primitive color directly in UI.
-2. **Semantic:** `semantic.light.*` and `semantic.dark.*`, named for intent (`text.link`, `action.primary`). Each color is a reference to a primitive, for example `"link": "{color.blue.700}"`. Change a ladder step and every semantic token that points at it follows.
-3. **Component:** `component.*`, the decisions a component makes (`button.primary.bg`, `input.border`, `focus.ring.width`). Each points at a semantic token without naming a mode (`"bg": "{semantic.action.primary}"`), so it follows light and dark. CSS: `--button-primary-bg`. JS: `component.light.button.primary.bg`. Swift: `Flint.Component.buttonPrimaryBg`.
+2. **Semantic:** `semantic.light.*` and `semantic.dark.*`, named for intent (`text.link`, `action.primary`), plus `semantic.lightContrast.*` and `semantic.darkContrast.*` for Increase Contrast. The contrast sets list only the tokens that change; the rest come from light or dark. Each color is a reference to a primitive, for example `"link": "{color.blue.700}"`. Change a ladder step and every semantic token that points at it follows.
+3. **Component:** `component.*`, the decisions a component makes (`button.primary.bg`, `input.border`, `focus.ring.width`). Each points at a semantic token without naming a mode (`"bg": "{semantic.action.primary}"`), so it follows every mode. CSS: `--button-primary-bg`. JS: `component.light.button.primary.bg`. Swift: `Flint.Component.buttonPrimaryBg`.
 
 The build resolves every reference. CSS, JS, MUI, and Swift consumers always get final values. The DTCG export keeps the references so Tokens Studio and Style Dictionary see the link back to the ladder.
 
@@ -23,7 +23,7 @@ Two more layers sit on top of `tokens.json` and merge in before references resol
 - **Brand:** `brands/<brand>.json` can override any token. Brands: `flint` (the base, empty), `accessspark` (same as Flint today), `innersparkmedia` (orange accent and focus ring, 8px cards, lighter shadows), `studio` (softer body text) `tubhop` (Deep End navy, Water teal and Heat orange on a warm page, with Deep End dark mode) and `squadhop` (Leap Magenta actions, links and focus with Squadhop Ink headings; dark mode keeps Flint's ink surfaces). Values came from each live site; anything under Flint's 7:1 text or 3:1 UI bar uses the nearest passing step, and the file's `$source` records the original and why.
 - **Platform:** `platforms/ios.json` overrides sizes, targets and type for the Swift package: `targetMin` and `control.md` are 44, plus `navTitleLarge`, `navTitle` and `tabLabel` type styles. Platforms can't touch color.
 
-Every brand gets the contrast and color-vision checks in light and dark. A brand path that isn't in `tokens.json`, or a platform that sets a color, fails the build.
+Every brand gets the contrast and color-vision checks in light, dark and both Increase Contrast modes. A brand that changes a token Increase Contrast also changes must give its own contrast value. A brand path that isn't in `tokens.json`, or a platform that sets a color, fails the build.
 
 | Brand | CSS | JS | Swift product |
 |---|---|---|---|
@@ -66,7 +66,9 @@ import '@innerspark/flint/tokens.css';
 .card { background: var(--color-surface-default); color: var(--color-text-heading); padding: var(--space-16); border-radius: var(--radius-md); }
 ```
 
-Dark mode: set `data-theme="dark"` on a parent; every `--color-*` flips. For automatic dark with no toggle, import `@innerspark/flint/tokens.media.css` instead, which flips via `prefers-color-scheme`. Optional metric-matched fallback (no layout shift): `import '@innerspark/flint/fonts.css';` and add `'Open Sans Fallback'` to your stack.
+Dark mode: set `data-theme="dark"` on a parent; every `--color-*` flips. For automatic dark with no toggle, import `@innerspark/flint/tokens.media.css` instead, which flips via `prefers-color-scheme`.
+
+Increase Contrast: both files follow `prefers-contrast: more` with no code. Card edges, dividers and selected rows clear 3:1, control edges and focus rings 4.5:1, and muted text gets darker. To show it without the system setting (previews, design reviews), put `data-contrast="more"` on the element that has `data-theme`. A card that is a link or button uses `.flint-card--interactive` (or is an `a.flint-card` / `button.flint-card`), which gets a control edge in every mode. Optional metric-matched fallback (no layout shift): `import '@innerspark/flint/fonts.css';` and add `'Open Sans Fallback'` to your stack.
 
 Motion and layering ship as tokens too: `var(--duration-base)` / `var(--ease-standard)` for transitions, `var(--z-modal)` etc. for stacking (also on the `motion` and `zIndex` JS exports). Respect `prefers-reduced-motion`: gate non-essential transitions on it.
 
@@ -136,7 +138,10 @@ Every shadcn variable becomes a `var()` into Flint; `dark:` follows `data-theme=
 ```ts
 import { createFlintTheme } from '@innerspark/flint/mui';
 const theme = createFlintTheme('light'); // or 'dark'
+const strong = createFlintTheme({ mode: 'light', contrast: 'more' }); // Increase Contrast
 ```
+
+MUI can't follow `prefers-contrast` by itself: read `matchMedia('(prefers-contrast: more)')` and rebuild the theme when it changes.
 
 For a compact layout, use the object form: `createFlintTheme({ mode: 'light', density: 'compact' })`. Density tightens `inset` and `gap` by one step on the space ramp and leaves control, icon and target sizes alone, so it never shrinks a touch target. Non-MUI surfaces get the same thing by setting `data-density="compact"` on a parent, which flips the `--inset-*` and `--gap-*` vars.
 
@@ -158,7 +163,7 @@ Text("Awning")
 ```
 
 - **UIKit / AppKit colors:** `Flint.UIColors.*` (iOS) and `Flint.NSColors.*` (macOS) are the same semantic tokens as dynamic platform colors. Use them for `UINavigationBarAppearance` and other UIKit APIs; `UIColor(Flint.Colors.x)` locks to light mode.
-- **Colors:** `Flint.Colors.*` are the semantic tokens, flat camelCase (`--color-feedback-success-text` is `feedback.success.text` is `Flint.Colors.feedbackSuccessText`). Each follows the system light/dark appearance. `Flint.Palette.*` holds the raw ramps (`blue500`) and does not change between modes.
+- **Colors:** `Flint.Colors.*` are the semantic tokens, flat camelCase (`--color-feedback-success-text` is `feedback.success.text` is `Flint.Colors.feedbackSuccessText`). Each follows the system light/dark appearance and Increase Contrast (iOS `accessibilityContrast`, macOS high-contrast appearances), with no app code. `Flint.Palette.*` holds the raw ramps (`blue500`) and does not change between modes.
 - **Layout:** `Flint.Space.s0` to `s64`, `Flint.Radius`, `Flint.Control`, `Flint.IconSize`. `Flint.Target.minimum` is the iOS `targetMin`, 44 (Apple HIG); `Flint.Target.touch` is the same value, kept for older code. `Flint.Control.md` and the button, input and select heights are 44 too.
 - **Type:** `.flintText(Flint.Typography.bodyMd)` sets font, line height, and tracking, all scaled with Dynamic Type. Apple chrome styles: `navTitleLarge` (34), `navTitle` (17), `tabLabel` (12). Bundle the Open Sans static TTFs (Regular, Medium, SemiBold, Bold, ExtraBold) in the app and list them under `UIAppFonts`; the styles use PostScript names like `OpenSans-Bold`.
 - **Motion:** `withAnimation(Flint.Motion.animation(.standard, duration: Flint.Motion.Duration.base, reduceMotion: reduceMotion)) { ... }`, with `reduceMotion` from `@Environment(\.accessibilityReduceMotion)`. Returns nil (no animation) when Reduce Motion is on.
@@ -166,7 +171,7 @@ Text("Awning")
 
 **Components (ASDS-38).** Every brand product includes the same SwiftUI components, drawn from that brand's tokens. The source is `swift/Components/`; the build copies it into each product, so edit the source, not `dist/`.
 
-- Buttons and content: `.buttonStyle(.flint(.primary))` (primary, secondary, danger, text), `.flintCard()`, `FlintNotice`, `FlintTag`, `FlintSectionTitle`, `FlintEmptyState`, `FlintStatTile`.
+- Buttons and content: `.buttonStyle(.flint(.primary))` (primary, secondary, danger, text), `.flintCard()` (`.flintCard(interactive: true)` for a card that is itself a button), `FlintNotice`, `FlintTag`, `FlintSectionTitle`, `FlintEmptyState`, `FlintStatTile`.
 - Controls: `FlintToggleRow`, `FlintChoicePicker` (segmented, rows at large text), `FlintStepper` (one adjustable VoiceOver element).
 - Screens and lists: `FlintScreen`, `.flintList()`, `FlintRow`, `FlintRowButton`, `FlintListHeader`.
 - Sheets: `.flintSheet()` and `FlintSheetHeader` (heading plus a Close button).
@@ -177,11 +182,11 @@ CI builds every product for macOS and the iOS Simulator on each push.
 
 ## Figma library
 
-The [Flint Design System library](https://www.figma.com/design/SPVtGNr2eMf2LrwV4F3VVo/Flint-Design-System) mirrors this repo. Its variables have five collections: Primitives, Semantic (Light, Dark), Sizing (Comfortable, Compact), Brand (one mode per brand) and Platform (Web, iOS), matching `tokens.json`, `brands/` and `platforms/`. It has the web components, an iOS components page with Solid and Liquid Glass styles, and the illustrations. Rules for designing with it are in [`FIGMA_LIBRARY_GUIDELINES.md`](FIGMA_LIBRARY_GUIDELINES.md). If the library and the repo disagree, the repo wins.
+The [Flint Design System library](https://www.figma.com/design/SPVtGNr2eMf2LrwV4F3VVo/Flint-Design-System) mirrors this repo. Its variables have five collections: Primitives, Semantic (Light, Dark, Light Increase Contrast, Dark Increase Contrast), Sizing (Comfortable, Compact), Brand (one mode per brand) and Platform (Web, iOS), matching `tokens.json`, `brands/` and `platforms/`. It has the web components, an iOS components page with Solid and Liquid Glass styles, and the illustrations. Rules for designing with it are in [`FIGMA_LIBRARY_GUIDELINES.md`](FIGMA_LIBRARY_GUIDELINES.md). If the library and the repo disagree, the repo wins.
 
 ## Figma Make
 
-Point Figma Make at **`dist/tokens.css`** (the full `--color` / `--space` / `--radius` / `--font` set in light and dark) or at **`dist/tokens.json`** for the structured, resolved values. Either gives Make the whole Flint scale to design against. For a standards-based ingest (Tokens Studio, Style Dictionary), use `@innerspark/flint/tokens.dtcg.json` (W3C DTCG `$type` / `$value`, semantic split into `light` and `dark`).
+Point Figma Make at **`dist/tokens.css`** (the full `--color` / `--space` / `--radius` / `--font` set in light, dark and Increase Contrast) or at **`dist/tokens.json`** for the structured, resolved values. Either gives Make the whole Flint scale to design against. For a standards-based ingest (Tokens Studio, Style Dictionary), use `@innerspark/flint/tokens.dtcg.json` (W3C DTCG `$type` / `$value`, semantic split into `light`, `dark`, `lightContrast` and `darkContrast`).
 
 ## Build
 
@@ -199,7 +204,7 @@ Flint semver, independent of the consuming apps. See CHANGELOG.md for releases. 
 
 ## Color usage
 
-- Colored text, icons, and numbers use the readable tokens: `feedback.{success,warning,error,info}.text`, `text.link` for primary-colored text, `accent.aaaText` for purple. These pass AA on the surfaces they sit on, in both light and dark.
+- Colored text, icons, and numbers use the readable tokens: `feedback.{success,warning,error,info}.text`, `text.link` for primary-colored text, `accent.aaaText` for purple. These pass AA on the surfaces they sit on, in light, dark and Increase Contrast.
 - The saturated `*.solid` tokens, plus `action.primary` and `accent.aaaSolid`, are fills only. Put white `*.onSolid` text on top. Never use a `*.solid` as a foreground color on a page or card: its value does not change between modes, so as text it fails on dark surfaces.
 
 ## License

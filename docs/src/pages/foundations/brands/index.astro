@@ -60,7 +60,7 @@ Text("Hello").foregroundStyle(Flint.Colors.textHeading)`;
     <li><strong>Platform</strong><span><code>platforms/ios.json</code> overrides sizes, targets and type. Never color.</span></li>
     <li><strong>Mode and density</strong><span>Light or dark, comfortable or compact, switched while the app runs.</span></li>
   </ol>
-  <p>Brand and platform are chosen when Flint builds, so each app ships one brand. The build checks every brand in light and dark against the 7:1 text and 3:1 UI bars, and simulates color blindness on the chart colors. A brand file with a typo, or a platform file that touches color, fails the build.</p>
+  <p>Brand and platform are chosen when Flint builds, so each app ships one brand. The build checks every brand in light, dark and both Increase Contrast modes against the 7:1 text and 3:1 UI bars, and simulates color blindness on the chart colors. A brand file with a typo, or a platform file that touches color, fails the build.</p>
 
   <h2 id="brands">The brands</h2>
   <p>The same markup in each brand, light and dark. The second button shows its focus ring.</p>

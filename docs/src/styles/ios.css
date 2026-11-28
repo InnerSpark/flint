@@ -102,7 +102,7 @@
 .ios-group { margin: 0; padding: 0; list-style: none; border-radius: var(--radius-card); background: var(--color-surface-default); overflow: hidden; }
 .ios-group > li + li { box-shadow: inset 3.25rem 1px 0 var(--color-surface-default), inset 0 1px 0 var(--color-border-default); }
 .ios-row { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--target-min); padding: var(--space-8) var(--space-16); border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
-.ios-row-icon { display: grid; place-items: center; width: 1.75rem; flex: none; color: var(--color-selected-text); }
+.ios-row-icon { display: grid; place-items: center; width: 1.75rem; flex: none; color: var(--color-selected-mark); }
 .ios-row-text { display: grid; gap: var(--space-2); flex: 1; min-width: 0; }
 .ios-row-value { color: var(--color-text-muted); text-align: right; }
 .ios-row-chev { color: var(--color-text-muted); }
