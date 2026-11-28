@@ -165,10 +165,20 @@ The test: can a blind user finish this flow with VoiceOver or NVDA alone?
 
 Changing a variable in the library does nothing for other files until it is published and accepted.
 
-1. **Change the library:** edit the variable or component in place. Don't create a second variable with the same name; consumers bound to the old one keep the old value silently.
+1. **Change the library:** color variables (Primitives, Brand, Semantic) are generated from code. Don't edit them by hand: change `tokens.json` or `brands/*.json`, run `npm run build`, then sync (below). Edit components and other variables in place. Don't create a second variable with the same name; consumers bound to the old one keep the old value silently.
 2. **Publish:** Assets panel, library icon, Publish. Write what changed and the version.
 3. **Accept in every consumer file:** open the file, accept "Library updates available", Update all.
 4. **Verify:** spot-check contrast in a consumer file in Light and Dark, and in both Increase Contrast modes.
+
+### Syncing color variables from code
+
+`npm run build` writes `dist/figma/`: the plan (`variables.json`), three apply scripts and a read-back script. `npm run check` fails if the plan is out of date with the tokens.
+
+1. **Apply:** run `dist/figma/apply-1.js`, `apply-2.js` and `apply-3.js`, in order, against the library file with the Figma MCP's `use_figma` tool (ask Claude). They match variables by name, so existing IDs and bindings survive. They add missing variables and modes and never delete anything.
+2. **Verify:** run `dist/figma/readback.js` the same way, save its result as JSON, then `node scripts/figma-sync.mjs --verify that-file.json`. It checks every Semantic color in every brand and mode against code and must report 0 mismatches.
+3. **Publish** as above. Publishing stays a person's call.
+
+Names: `scripts/figma-names.json` maps code token paths to existing Figma names, and code brand ids to Brand mode names. A new token gets its path with `/` separators. A new brand fails the build until it has a Figma name there.
 
 Version rules match the repo: breaking token or component change is a major, new tokens or components are a minor, fixes are a patch. Log every publish in the Guidelines page changelog and the repo CHANGELOG.
 
