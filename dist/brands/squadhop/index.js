@@ -153,7 +153,7 @@ const tokens = {
   "fontFamily": {
     "sans": "'Open Sans', sans-serif",
     "prose": "'Open Sans', sans-serif",
-    "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    "mono": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
   },
   "fontWeight": {
     "regular": 400,
@@ -325,6 +325,13 @@ const tokens = {
       "fontSize": 12,
       "fontWeight": 400,
       "lineHeight": 1.4,
+      "letterSpacing": "0"
+    },
+    "codeSm": {
+      "fontFamily": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+      "fontSize": 14,
+      "fontWeight": 400,
+      "lineHeight": 1.5,
       "letterSpacing": "0"
     }
   },

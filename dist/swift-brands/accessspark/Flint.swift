@@ -1,7 +1,7 @@
 // GENERATED from tokens.json (brand accessspark, platform ios) by scripts/build.mjs. Flint Design System. Do not edit by hand.
 // Colors: Flint.Colors (semantic, follows light/dark and Increase Contrast) and Flint.Palette (raw ramps).
 // Layout: Flint.Space, Flint.Radius, Flint.Control, Flint.IconSize, Flint.Target.
-// Type:   Flint.Typography + .flintText(_:). Needs the Open Sans static TTFs bundled in the app.
+// Type:   Flint.Typography + .flintText(_:). Needs the Open Sans static TTFs (and IBMPlexMono-Regular for codeSm) bundled in the app.
 // Motion: Flint.Motion.animation(_:duration:reduceMotion:) returns nil when Reduce Motion is on.
 import SwiftUI
 #if canImport(UIKit)
@@ -526,6 +526,7 @@ public enum Flint {
     public static let labelKicker = FlintTextStyle(fontName: "OpenSans-Bold", size: 12, relativeTo: .caption, lineHeight: 1.2, tracking: 1.68)
     public static let labelFinePrint = FlintTextStyle(fontName: "OpenSans-Bold", size: 12, relativeTo: .caption, lineHeight: 1.2, tracking: 0.55)
     public static let labelHelper = FlintTextStyle(fontName: "OpenSans-Regular", size: 12, relativeTo: .caption, lineHeight: 1.4, tracking: 0)
+    public static let codeSm = FlintTextStyle(fontName: "IBMPlexMono-Regular", size: 14, relativeTo: .subheadline, lineHeight: 1.5, tracking: 0)
     public static let navTitleLarge = FlintTextStyle(fontName: "OpenSans-Bold", size: 34, relativeTo: .largeTitle, lineHeight: 1.2, tracking: -0.4)
     public static let navTitle = FlintTextStyle(fontName: "OpenSans-Bold", size: 17, relativeTo: .headline, lineHeight: 1.3, tracking: 0)
     public static let tabLabel = FlintTextStyle(fontName: "OpenSans-SemiBold", size: 12, relativeTo: .caption2, lineHeight: 1.2, tracking: 0)

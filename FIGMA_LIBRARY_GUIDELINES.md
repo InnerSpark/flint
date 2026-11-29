@@ -70,7 +70,7 @@ Use these pairs as-is. If you need a pair that isn't listed, measure it before y
 
 ## 3. Typography
 
-Font is Open Sans for everything. Use the text styles; don't set sizes by hand.
+Font is Open Sans for everything except code/sm, which is IBM Plex Mono. Use the text styles; don't set sizes by hand.
 
 | Style | Use |
 |---|---|
@@ -83,6 +83,7 @@ Font is Open Sans for everything. Use the text styles; don't set sizes by hand.
 | label/button (14 bold) | Buttons |
 | label/caption, label/helper (12) | Helper text, metadata |
 | label/kicker (12 bold, uppercase) | Section eyebrows |
+| code/sm (14, IBM Plex Mono) | Selectors, URLs, file paths and short code. Not for running text |
 | ios/nav-title-large (34), ios/nav-title (17), ios/tab-label (12) | iOS bars only: large and inline navigation titles, tab labels |
 
 - Nothing below 12px.

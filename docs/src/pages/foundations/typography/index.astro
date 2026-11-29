@@ -8,8 +8,9 @@ const use = {
   displayXl: 'Marketing heroes only', display: 'Marketing heroes only', headingH1: 'One per page, the page title', headingH2: 'Section titles', headingH3: 'Card and panel titles',
   bodyLg: 'Lead paragraphs', bodyMd: 'Running text', bodySm: 'App default for dense UI', labelButton: 'Buttons', labelDefault: 'Field labels and nav items',
   labelCaption: 'Captions and metadata', labelHelper: 'Helper text under fields', labelKicker: 'Section eyebrows, sparingly', labelFinePrint: 'Legal and fine print',
+  codeSm: 'Selectors, URLs, file paths and short code. Not for running text.',
 };
-const sample = { displayXl: 'Trail ready', display: 'Trail ready at dawn' };
+const sample = { displayXl: 'Trail ready', display: 'Trail ready at dawn', codeSm: '/products/trail-runner-2' };
 const weights = Object.entries(resolved.fontWeight);
 const toc = [{ id: 'typeface', text: 'Typeface' }, { id: 'styles', text: 'Type styles' }, { id: 'rules', text: 'Rules' }, { id: 'css', text: 'In CSS' }];
 const cssCode = `.card-title {
@@ -20,13 +21,13 @@ const cssCode = `.card-title {
   letter-spacing: var(--type-heading-h3-tracking);
 }`;
 ---
-<Docs title="Typography" crumb="Foundations" lead={`${styles.length} type styles, all Open Sans. Use a style, never a hand-set size.`} toc={toc} wide>
+<Docs title="Typography" crumb="Foundations" lead={`${styles.length} type styles: Open Sans, and IBM Plex Mono for code. Use a style, never a hand-set size.`} toc={toc} wide>
   <h2 id="typeface">Typeface</h2>
   <div class="spec-sheet type-hero">
     <p class="type-hero-aa" aria-hidden="true">Aa</p>
     <div class="type-hero-meta">
       <p class="type-hero-name">Open Sans</p>
-      <p class="muted">A humanist sans with open letterforms, so l, I and 1 stay distinct at small sizes. One family for every screen.</p>
+      <p class="muted">A humanist sans with open letterforms, for every screen. Code uses IBM Plex Mono (<code>codeSm</code>), where I, l and 1 and O and 0 are drawn to be told apart.</p>
       <ul class="type-weights">
         {weights.map(([name, w]) => <li style={`font-weight:${w}`}><span class="type-weight-sample" aria-hidden="true">Ag</span> {name[0].toUpperCase() + name.slice(1)} {w}</li>)}
       </ul>
@@ -46,7 +47,7 @@ const cssCode = `.card-title {
             <p class="type-numbers">{t.fontSize}px · {t.fontWeight} · {t.lineHeight}</p>
             <p class="type-use">{use[name] || ''}</p>
           </div>
-          <p class="type-sample" style={`--ts:var(${v}-size);--tl:var(${v}-line-height);font-size:var(--ts);font-weight:var(${v}-weight);line-height:var(--tl);letter-spacing:var(${v}-tracking)`}>{sample[name] || 'Trail ready at dawn, coffee on the stove'}</p>
+          <p class="type-sample" style={`font-family:${t.fontFamily === resolved.fontFamily.mono ? 'var(--font-mono)' : 'var(--font-sans)'};--ts:var(${v}-size);--tl:var(${v}-line-height);font-size:var(--ts);font-weight:var(${v}-weight);line-height:var(--tl);letter-spacing:var(${v}-tracking)`}>{sample[name] || 'Trail ready at dawn, coffee on the stove'}</p>
         </li>
       );
     })}
@@ -60,6 +61,6 @@ const cssCode = `.card-title {
     <li>On iOS, <code>.flintText(_:)</code> scales every style with Dynamic Type.</li>
   </ul>
   <h2 id="css">In CSS</h2>
-  <p>Every style is available as four variables: size, weight, line height and tracking.</p>
+  <p>Every style is available as four variables: size, weight, line height and tracking. Pair them with <code>--font-sans</code>, or <code>--font-mono</code> for <code>codeSm</code>.</p>
   <Code label="CSS" code={cssCode} />
 </Docs>

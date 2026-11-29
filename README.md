@@ -166,7 +166,7 @@ Text("Awning")
 - **UIKit / AppKit colors:** `Flint.UIColors.*` (iOS) and `Flint.NSColors.*` (macOS) are the same semantic tokens as dynamic platform colors. Use them for `UINavigationBarAppearance` and other UIKit APIs; `UIColor(Flint.Colors.x)` locks to light mode.
 - **Colors:** `Flint.Colors.*` are the semantic tokens, flat camelCase (`--color-feedback-success-text` is `feedback.success.text` is `Flint.Colors.feedbackSuccessText`). Each follows the system light/dark appearance and Increase Contrast (iOS `accessibilityContrast`, macOS high-contrast appearances), with no app code. `Flint.Palette.*` holds the raw ramps (`blue500`) and does not change between modes.
 - **Layout:** `Flint.Space.s0` to `s64`, `Flint.Radius`, `Flint.Control`, `Flint.IconSize`. `Flint.Target.minimum` is the iOS `targetMin`, 44 (Apple HIG); `Flint.Target.touch` is the same value, kept for older code. `Flint.Control.md` and the button, input and select heights are 44 too.
-- **Type:** `.flintText(Flint.Typography.bodyMd)` sets font, line height, and tracking, all scaled with Dynamic Type. Apple chrome styles: `navTitleLarge` (34), `navTitle` (17), `tabLabel` (12). Bundle the Open Sans static TTFs (Regular, Medium, SemiBold, Bold, ExtraBold) in the app and list them under `UIAppFonts`; the styles use PostScript names like `OpenSans-Bold`.
+- **Type:** `.flintText(Flint.Typography.bodyMd)` sets font, line height, and tracking, all scaled with Dynamic Type. Apple chrome styles: `navTitleLarge` (34), `navTitle` (17), `tabLabel` (12). Bundle the Open Sans static TTFs (Regular, Medium, SemiBold, Bold, ExtraBold) in the app and list them under `UIAppFonts`; the styles use PostScript names like `OpenSans-Bold`. `codeSm` also needs `IBMPlexMono-Regular.ttf` (Google Fonts build).
 - **Motion:** `withAnimation(Flint.Motion.animation(.standard, duration: Flint.Motion.Duration.base, reduceMotion: reduceMotion)) { ... }`, with `reduceMotion` from `@Environment(\.accessibilityReduceMotion)`. Returns nil (no animation) when Reduce Motion is on.
 - **Not in the Swift output yet:** shadows, z-index, breakpoints.
 
@@ -210,4 +210,4 @@ Flint semver, independent of the consuming apps. See CHANGELOG.md for releases. 
 
 ## License
 
-Source-available, not open source. You can read this repo; you can't use, copy, or adapt it without written permission from Inner Spark Media, LLC. Third-party parts (shadcn/ui code, Open Sans) keep their own licenses. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Source-available, not open source. You can read this repo; you can't use, copy, or adapt it without written permission from Inner Spark Media, LLC. Third-party parts (shadcn/ui code, Open Sans, IBM Plex Mono) keep their own licenses. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

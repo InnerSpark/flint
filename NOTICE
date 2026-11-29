@@ -21,6 +21,10 @@ license, and nothing in LICENSE limits rights those licenses grant.
 - Open Sans (via @fontsource/open-sans): SIL Open Font License 1.1.
   https://openfontlicense.org
 
+- IBM Plex Mono (via @fontsource/ibm-plex-mono): SIL Open Font License 1.1.
+  Copyright 2017 IBM Corp., with Reserved Font Name "Plex".
+  https://openfontlicense.org
+
 - Packages installed from npm (MUI, Radix UI, Tailwind CSS, Astro, axe-core,
   Playwright and their dependencies) keep their own licenses, listed in each
   package under node_modules.
