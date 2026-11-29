@@ -166,7 +166,16 @@ The test: can a blind user finish this flow with VoiceOver or NVDA alone?
 Changing a variable in the library does nothing for other files until it is published and accepted.
 
 1. **Change the library:** color variables (Primitives, Brand, Semantic) are generated from code. Don't edit them by hand: change `tokens.json` or `brands/*.json`, run `npm run build`, then sync (below). Edit components and other variables in place. Don't create a second variable with the same name; consumers bound to the old one keep the old value silently.
-2. **Publish:** Assets panel, library icon, Publish. Write what changed and the version.
+2. **Publish:** Assets panel, library icon, Publish. Every publish gets a description, so people accepting the update know what they're getting. Use this shape, short and plain:
+
+   ```
+   Flint vX.Y.Z: <one-line summary>
+   - <what's new or changed, by collection or component>
+   - <what didn't change, if people might worry>
+   After you accept: <anything consumers must do, or "nothing">
+   ```
+
+   Pull the lines from the CHANGELOG entry for that version. The version must match the git tag.
 3. **Accept in every consumer file:** open the file, accept "Library updates available", Update all.
 4. **Verify:** spot-check contrast in a consumer file in Light and Dark, and in both Increase Contrast modes.
 
