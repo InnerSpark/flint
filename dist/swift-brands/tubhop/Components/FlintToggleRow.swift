@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintToggleRow.swift. Edit the source, not this file.
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 /// A large on/off row in a card: title, detail, and, when disabled, the reason shown and read aloud.
@@ -41,3 +43,4 @@ public struct FlintToggleRow: View {
     .flintCard()
   }
 }
+#endif

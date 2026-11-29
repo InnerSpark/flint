@@ -1,0 +1,48 @@
+{
+  "$description": "Hamhop: AllStar Radio, the iPhone and Apple Watch app and hamhop.app. Flint's navy and blue for the system, with the logo's orange landing dot as the one accent: in Hamhop, orange means live and nothing else. Focus rings stay Flint blue. Open Sans and Flint's spacing, radius, type, neutrals and feedback colors stay as they are.",
+  "$source": {
+    "from": "Hamhop logo The Hop (hamhop-ios docs/decisions/0004 and 0005, 2026-11-10): navy #0D2B45 field, white arc, orange #FB923C landing dot. First added 2026-11-05 on branch hamhop-brand-latest (never pushed), ported onto v1.20.0 on 2026-11-28.",
+    "kept": "Navy #0D2B45 is Flint's blue.900 (headings, inverse surface). Primary actions stay Flint's blue (blue.700 light, blue.300 dark) so the app matches its Figma screens. Neutrals, surfaces, radius, type, spacing, feedback colors and charts match Flint.",
+    "swapped": {
+      "Landing dot orange #FB923C (orange.400) in light mode": "2.26:1 on white, under 3:1 for a shape that means live. Light mode uses orange.600 #C85A00 (4.27:1 on white) for the live accent (action.secondary), never for text. orange.400 stays for the logo on navy (6.41:1) and for dark mode."
+    },
+    "added": "Dark mode: orange.400 live accent on Flint ink. Focus rings are Flint blue in every mode (decided 2026-11-28): orange means live only.",
+    "increaseContrast": "Increase Contrast: the live accent moves to orange.700 #9E4600 (light, 6.31:1 on white) and orange.300 #FDBA74 (dark). Focus rings follow Flint's own Increase Contrast values."
+  },
+  "color": {
+    "orange": {
+      "50": "#fff7ed",
+      "100": "#ffedd5",
+      "200": "#fed7aa",
+      "300": "#fdba74",
+      "400": "#fb923c",
+      "500": "#e8650a",
+      "600": "#c85a00",
+      "700": "#9e4600",
+      "800": "#7a3500",
+      "900": "#5c2700"
+    }
+  },
+  "semantic": {
+    "light": {
+      "action": {
+        "secondary": "{color.orange.600}"
+      }
+    },
+    "dark": {
+      "action": {
+        "secondary": "{color.orange.400}"
+      }
+    },
+    "lightContrast": {
+      "action": {
+        "secondary": "{color.orange.700}"
+      }
+    },
+    "darkContrast": {
+      "action": {
+        "secondary": "{color.orange.300}"
+      }
+    }
+  }
+}

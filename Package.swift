@@ -9,7 +9,7 @@ import PackageDescription
 
 let package = Package(
   name: "Flint",
-  platforms: [.iOS(.v16), .macOS(.v13)],
+  platforms: [.iOS(.v16), .macOS(.v13), .watchOS(.v10)],
   products: [
     .library(name: "Flint", targets: ["Flint"]),
     .library(name: "FlintAccessSpark", targets: ["FlintAccessSpark"]),
@@ -17,6 +17,7 @@ let package = Package(
     .library(name: "FlintStudio", targets: ["FlintStudio"]),
     .library(name: "FlintTubHop", targets: ["FlintTubHop"]),
     .library(name: "FlintSquadhop", targets: ["FlintSquadhop"]),
+    .library(name: "FlintHamhop", targets: ["FlintHamhop"]),
   ],
   targets: [
     .target(name: "Flint", path: "dist/swift"),
@@ -25,5 +26,6 @@ let package = Package(
     .target(name: "FlintStudio", path: "dist/swift-brands/studio"),
     .target(name: "FlintTubHop", path: "dist/swift-brands/tubhop"),
     .target(name: "FlintSquadhop", path: "dist/swift-brands/squadhop"),
+    .target(name: "FlintHamhop", path: "dist/swift-brands/hamhop"),
   ]
 )

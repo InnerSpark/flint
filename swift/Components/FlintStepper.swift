@@ -1,3 +1,5 @@
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 /// Minus, value, plus with large round buttons, and one VoiceOver element you swipe up or down
@@ -98,3 +100,4 @@ public struct FlintStepper: View {
     }
   }
 }
+#endif

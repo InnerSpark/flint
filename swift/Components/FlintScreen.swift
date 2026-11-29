@@ -1,3 +1,5 @@
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 /// A scrolling page: the page background, standard insets, a navigation title. Use inside a
@@ -27,3 +29,4 @@ public struct FlintScreen<Content: View>: View {
     #endif
   }
 }
+#endif

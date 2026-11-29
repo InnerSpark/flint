@@ -1,3 +1,5 @@
+// iPhone, iPad and Mac only: not built for watchOS (SwiftUI Menu is not on watchOS).
+#if !os(watchOS)
 import SwiftUI
 
 /// Pick one of many options from a row that opens a menu: the title, the current choice, and the
@@ -61,3 +63,4 @@ public struct FlintChoiceMenu<Value: Hashable>: View {
     .accessibilityHint(!isEnabled ? (disabledReason ?? "") : (detail ?? ""))
   }
 }
+#endif

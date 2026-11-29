@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintChoicePicker.swift. Edit the source, not this file.
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 /// Pick one of a few options. A segmented control for two to four options; a list of rows with a
@@ -74,3 +76,4 @@ public struct FlintChoicePicker<Value: Hashable>: View {
     }
   }
 }
+#endif

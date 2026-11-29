@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintStatTile.swift. Edit the source, not this file.
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 /// One reading: an icon, a title, a big value and an optional detail. The visual and spoken values
@@ -58,3 +60,4 @@ public struct FlintStatTile: View {
     .accessibilityValue(spokenValue)
   }
 }
+#endif

@@ -11,6 +11,7 @@ import innersparkmedia from '../../../../../brands/innersparkmedia.json';
 import studio from '../../../../../brands/studio.json';
 import tubhop from '../../../../../brands/tubhop.json';
 import squadhop from '../../../../../brands/squadhop.json';
+import hamhop from '../../../../../brands/hamhop.json';
 import ios from '../../../../../platforms/ios.json';
 import { resolved } from '../../../lib/flint.js';
 
@@ -29,6 +30,7 @@ const brands = [
   { id: 'studio', name: 'Inner Spark Studio', where: 'innerspark.studio', file: studio },
   { id: 'tubhop', name: 'TubHop', where: 'The TubHop app and tubhop.app', file: tubhop },
   { id: 'squadhop', name: 'Squadhop', where: 'The Squadhop app, squadhop.app and getsquadhop.com', file: squadhop },
+  { id: 'hamhop', name: 'Hamhop', where: 'The Hamhop iPhone and Apple Watch app, and hamhop.app', file: hamhop },
 ];
 const swaps = brands.flatMap((b) => Object.entries(b.file.$source?.swapped || {}).map(([from, why]) => ({ brand: b.name, from, why })));
 
