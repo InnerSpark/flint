@@ -4,6 +4,8 @@ Flint tokens follow semver, independent of the consuming apps.
 
 ## Unreleased
 
+- Figma guidelines: every library publish gets a description (version, what changed, what to do after accepting).
+
 ## v1.21.0 (2026-11-28)
 Hamhop brand, and watchOS 10 for the Swift package.
 
