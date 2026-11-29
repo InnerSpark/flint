@@ -473,10 +473,10 @@ const cgGroup = (obj, prefix = '') => Object.entries(obj).map(([k, v]) => `    p
 
 const psFamily = (stack) => (stack.match(/'([^']+)'|"([^"]+)"/) || [])[1]?.replace(/\s+/g, '') || 'OpenSans';
 const weightName = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' };
-const roleMap = { navTitleLarge: 'largeTitle', navTitle: 'headline', tabLabel: 'caption2', displayXl: 'largeTitle', display: 'largeTitle', headingH1: 'largeTitle', headingH2: 'title2', headingH3: 'title3', bodyLg: 'body', bodyMd: 'body', bodySm: 'subheadline', labelButton: 'subheadline', labelDefault: 'subheadline' };
+const roleMap = { navTitleLarge: 'largeTitle', navTitle: 'headline', tabLabel: 'caption2', displayXl: 'largeTitle', display: 'largeTitle', headingH1: 'largeTitle', headingH2: 'title2', headingH3: 'title3', bodyLg: 'body', bodyMd: 'body', bodySm: 'subheadline', codeSm: 'subheadline', labelButton: 'subheadline', labelDefault: 'subheadline' };
 const relativeTo = (name, size) => roleMap[name] || (size <= 12 ? 'caption' : size <= 14 ? 'subheadline' : 'body');
 const typeLines = Object.entries(apple.typography).map(([name, t]) => {
-  if (!weightName[t.fontWeight]) throw new Error(`Swift export: no Open Sans face for weight ${t.fontWeight} (${name})`);
+  if (!weightName[t.fontWeight]) throw new Error(`Swift export: no font face for weight ${t.fontWeight} (${name})`);
   const font = `${psFamily(t.fontFamily)}-${weightName[t.fontWeight]}`;
   return `    public static let ${camel(name)} = FlintTextStyle(fontName: "${font}", size: ${num(t.fontSize)}, relativeTo: .${relativeTo(name, t.fontSize)}, lineHeight: ${num(t.lineHeight)}, tracking: ${num(parseFloat(t.letterSpacing) || 0)})`;
 });
@@ -489,7 +489,7 @@ const easingCases = Object.entries(apple.motion.easing).map(([k, v]) => { const 
 writeFileSync(join(swiftDir, 'Flint.swift'), `// GENERATED from tokens.json (brand ${BRAND}, platform ios) by scripts/build.mjs. Flint Design System. Do not edit by hand.
 // Colors: Flint.Colors (semantic, follows light/dark and Increase Contrast) and Flint.Palette (raw ramps).
 // Layout: Flint.Space, Flint.Radius, Flint.Control, Flint.IconSize, Flint.Target.
-// Type:   Flint.Typography + .flintText(_:). Needs the Open Sans static TTFs bundled in the app.
+// Type:   Flint.Typography + .flintText(_:). Needs the Open Sans static TTFs (and IBMPlexMono-Regular for codeSm) bundled in the app.
 // Motion: Flint.Motion.animation(_:duration:reduceMotion:) returns nil when Reduce Motion is on.
 import SwiftUI
 #if canImport(UIKit)

@@ -510,7 +510,7 @@
     },
     "mono": {
       "$type": "fontFamily",
-      "$value": "ui-monospace, SFMono-Regular, Menlo, monospace"
+      "$value": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
     }
   },
   "fontWeight": {
@@ -1059,6 +1059,16 @@
         "fontSize": "12px",
         "fontWeight": 400,
         "lineHeight": 1.4,
+        "letterSpacing": "0px"
+      }
+    },
+    "codeSm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.5,
         "letterSpacing": "0px"
       }
     }

@@ -71,6 +71,17 @@
     },
     {
       "mode": "light",
+      "label": "on-code on code",
+      "fg": "text.onCode",
+      "bg": "surface.code",
+      "ratio": 14.63,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "light",
       "label": "muted on page",
       "fg": "text.muted",
       "bg": "surface.page",
@@ -1747,6 +1758,17 @@
       "fg": "text.default",
       "bg": "surface.subtle",
       "ratio": 9.86,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "dark",
+      "label": "on-code on code",
+      "fg": "text.onCode",
+      "bg": "surface.code",
+      "ratio": 20.54,
       "threshold": 7,
       "kind": "text",
       "pass": true,
@@ -3437,6 +3459,17 @@
     },
     {
       "mode": "lightContrast",
+      "label": "on-code on code",
+      "fg": "text.onCode",
+      "bg": "surface.code",
+      "ratio": 14.63,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "lightContrast",
       "label": "muted on page",
       "fg": "text.muted",
       "bg": "surface.page",
@@ -5113,6 +5146,17 @@
       "fg": "text.default",
       "bg": "surface.subtle",
       "ratio": 9.86,
+      "threshold": 7,
+      "kind": "text",
+      "pass": true,
+      "required": true
+    },
+    {
+      "mode": "darkContrast",
+      "label": "on-code on code",
+      "fg": "text.onCode",
+      "bg": "surface.code",
+      "ratio": 20.54,
       "threshold": 7,
       "kind": "text",
       "pass": true,

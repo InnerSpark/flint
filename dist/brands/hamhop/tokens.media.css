@@ -222,6 +222,10 @@
   --type-label-helper-weight: 400;
   --type-label-helper-line-height: 1.4;
   --type-label-helper-tracking: 0;
+  --type-code-sm-size: 14px;
+  --type-code-sm-weight: 400;
+  --type-code-sm-line-height: 1.5;
+  --type-code-sm-tracking: 0;
   --inset-sm: 8px;
   --inset-md: 12px;
   --inset-lg: 16px;
@@ -231,7 +235,7 @@
   --gap-lg: 16px;
   --font-sans: 'Open Sans', sans-serif;
   --font-prose: 'Open Sans', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* semantic (light) */
   --color-surface-page: #f8fafc;

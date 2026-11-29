@@ -60,6 +60,7 @@ const PAIRS = [
   ["default on page", "text.default", "surface.page", AAA_TEXT, "text"],
   ["default on default", "text.default", "surface.default", AAA_TEXT, "text"],
   ["default on subtle", "text.default", "surface.subtle", AAA_TEXT, "text"],
+  ["on-code on code", "text.onCode", "surface.code", AAA_TEXT, "text"],
   ["muted on page", "text.muted", "surface.page", AAA_TEXT, "text"],
   ["muted on default", "text.muted", "surface.default", AAA_TEXT, "text"],
   ["muted on subtle", "text.muted", "surface.subtle", AAA_TEXT, "text"],
