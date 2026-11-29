@@ -2,7 +2,8 @@
 
 Flint tokens follow semver, independent of the consuming apps.
 
-## Unreleased
+## v1.22.0 (2026-11-29)
+New `code/sm` text style in IBM Plex Mono, for selectors, URLs and file paths. Additive. Decision record: `docs/decisions/0007-code-text-style-ibm-plex-mono.md`.
 
 - **New text style, additive: `code/sm` (`codeSm`).** For selectors, URLs, file paths and short code, not running text. IBM Plex Mono Regular, 14px, line height 1.5, letter spacing 0. CSS gets `--type-code-sm-*`, Swift gets `Flint.Typography.codeSm`, Figma gets the `code/sm` text style (and a row in `FIGMA_LIBRARY_GUIDELINES.md` section 3). Use `text/default` on light surfaces or `text/on-code` on `surface/code`. `check-contrast.mjs` now checks `text.onCode` on `surface.code` in all four modes. ASDS-113, decision record `docs/decisions/0007-code-text-style-ibm-plex-mono.md`.
 - **`--font-mono` now starts with IBM Plex Mono** (OFL-1.1): `'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace`. Where Plex isn't loaded, the old device fonts take over, so nothing changes until you load it. Flint doesn't ship the font: load `@fontsource/ibm-plex-mono` on the web, and bundle `IBMPlexMono-Regular.ttf` in iOS apps that use `codeSm` (without it, iOS falls back to its proportional system font). The docs site now shows all its code in Plex.
