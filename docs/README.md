@@ -40,12 +40,13 @@ Static assets on a Worker, configured in `wrangler.jsonc`. One-time setup in the
 | Project name | `flint-docs` (must match `name` in `wrangler.jsonc`) |
 | Build command | `npm ci && npm run build` |
 | Deploy command | `npx wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler preview` (needs the empty `previews` block in `wrangler.jsonc`) |
 | Path (Advanced settings) | `docs` |
 | Variable | `NODE_VERSION` = `22` (also pinned in `.node-version`) |
 
 Then the Worker, Settings, Domains & Routes, Add, Custom domain, `flint.innersparkmedia.com`. This needs innersparkmedia.com's DNS on Cloudflare.
 
-Every push to `main` rebuilds and redeploys. `public/_headers` sets the security headers. Each page also carries a Content-Security-Policy meta tag: scripts run only if their hash is listed (`scripts/postbuild.mjs` rehashes them from the final HTML), and `verify.mjs` fails on any CSP violation. The postbuild step also writes `sitemap.xml`. 
+Every push to `main` rebuilds and redeploys. Pushes to other branches (pull requests) build a preview instead. `public/_headers` sets the security headers. Each page also carries a Content-Security-Policy meta tag: scripts run only if their hash is listed (`scripts/postbuild.mjs` rehashes them from the final HTML), and `verify.mjs` fails on any CSP violation. The postbuild step also writes `sitemap.xml`. 
 
 ## Component pages (ASDS-94, ASDS-95)
 
