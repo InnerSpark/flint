@@ -1,3 +1,5 @@
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 /// Shown when there's nothing here yet: what happened, what to do, and one way forward.
@@ -51,3 +53,4 @@ public extension FlintEmptyState where Action == EmptyView {
     self.init(title, systemImage: systemImage, message: message, steps: steps) { EmptyView() }
   }
 }
+#endif

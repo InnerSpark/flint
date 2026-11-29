@@ -15,7 +15,8 @@
         "Inner Spark Media",
         "Studio",
         "TubHop",
-        "Squadhop"
+        "Squadhop",
+        "Hamhop"
       ]
     },
     "semantic": {
@@ -663,6 +664,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/50"
+        },
+        "Hamhop": {
+          "alias": "color/gray/50"
         }
       }
     },
@@ -685,6 +689,9 @@
           "alias": "color/deep/950"
         },
         "Squadhop": {
+          "alias": "color/ink/900"
+        },
+        "Hamhop": {
           "alias": "color/ink/900"
         }
       }
@@ -709,6 +716,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/50"
+        },
+        "Hamhop": {
+          "alias": "color/gray/50"
         }
       }
     },
@@ -731,6 +741,9 @@
           "alias": "color/deep/950"
         },
         "Squadhop": {
+          "alias": "color/ink/900"
+        },
+        "Hamhop": {
           "alias": "color/ink/900"
         }
       }
@@ -755,6 +768,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/800"
+        },
+        "Hamhop": {
+          "alias": "color/ink/800"
         }
       }
     },
@@ -777,6 +793,9 @@
           "alias": "color/deep/900"
         },
         "Squadhop": {
+          "alias": "color/ink/800"
+        },
+        "Hamhop": {
           "alias": "color/ink/800"
         }
       }
@@ -801,6 +820,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/100"
+        },
+        "Hamhop": {
+          "alias": "color/gray/100"
         }
       }
     },
@@ -823,6 +845,9 @@
           "alias": "color/deep/800"
         },
         "Squadhop": {
+          "alias": "color/ink/700"
+        },
+        "Hamhop": {
           "alias": "color/ink/700"
         }
       }
@@ -847,6 +872,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/100"
+        },
+        "Hamhop": {
+          "alias": "color/gray/100"
         }
       }
     },
@@ -869,6 +897,9 @@
           "alias": "color/deep/800"
         },
         "Squadhop": {
+          "alias": "color/ink/700"
+        },
+        "Hamhop": {
           "alias": "color/ink/700"
         }
       }
@@ -893,6 +924,9 @@
         },
         "Squadhop": {
           "alias": "color/plum/900"
+        },
+        "Hamhop": {
+          "alias": "color/blue/900"
         }
       }
     },
@@ -915,6 +949,9 @@
           "alias": "color/foam/50"
         },
         "Squadhop": {
+          "alias": "color/gray/50"
+        },
+        "Hamhop": {
           "alias": "color/gray/50"
         }
       }
@@ -939,6 +976,9 @@
         },
         "Squadhop": {
           "alias": "color/plum/900"
+        },
+        "Hamhop": {
+          "alias": "color/blue/900"
         }
       }
     },
@@ -961,6 +1001,9 @@
           "alias": "color/foam/50"
         },
         "Squadhop": {
+          "alias": "color/gray/50"
+        },
+        "Hamhop": {
           "alias": "color/gray/50"
         }
       }
@@ -985,6 +1028,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/950"
+        },
+        "Hamhop": {
+          "alias": "color/ink/950"
         }
       }
     },
@@ -1007,6 +1053,9 @@
           "alias": "color/deep/950"
         },
         "Squadhop": {
+          "alias": "color/ink/950"
+        },
+        "Hamhop": {
           "alias": "color/ink/950"
         }
       }
@@ -1031,6 +1080,9 @@
         },
         "Squadhop": {
           "alias": "color/plum/900"
+        },
+        "Hamhop": {
+          "alias": "color/blue/900"
         }
       }
     },
@@ -1053,6 +1105,9 @@
           "alias": "color/foam/50"
         },
         "Squadhop": {
+          "alias": "color/ink/50"
+        },
+        "Hamhop": {
           "alias": "color/ink/50"
         }
       }
@@ -1077,6 +1132,9 @@
         },
         "Squadhop": {
           "alias": "color/plum/900"
+        },
+        "Hamhop": {
+          "alias": "color/blue/900"
         }
       }
     },
@@ -1099,6 +1157,9 @@
           "alias": "color/foam/50"
         },
         "Squadhop": {
+          "alias": "color/ink/50"
+        },
+        "Hamhop": {
           "alias": "color/ink/50"
         }
       }
@@ -1123,6 +1184,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/800"
+        },
+        "Hamhop": {
+          "alias": "color/gray/800"
         }
       }
     },
@@ -1145,6 +1209,9 @@
           "alias": "color/deep/50"
         },
         "Squadhop": {
+          "alias": "color/ink/100"
+        },
+        "Hamhop": {
           "alias": "color/ink/100"
         }
       }
@@ -1169,6 +1236,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/800"
+        },
+        "Hamhop": {
+          "alias": "color/gray/800"
         }
       }
     },
@@ -1191,6 +1261,9 @@
           "alias": "color/deep/50"
         },
         "Squadhop": {
+          "alias": "color/ink/100"
+        },
+        "Hamhop": {
           "alias": "color/ink/100"
         }
       }
@@ -1215,6 +1288,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/700"
+        },
+        "Hamhop": {
+          "alias": "color/gray/700"
         }
       }
     },
@@ -1237,6 +1313,9 @@
           "alias": "color/deep/100"
         },
         "Squadhop": {
+          "alias": "color/ink/200"
+        },
+        "Hamhop": {
           "alias": "color/ink/200"
         }
       }
@@ -1261,6 +1340,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/750"
+        },
+        "Hamhop": {
+          "alias": "color/gray/750"
         }
       }
     },
@@ -1283,6 +1365,9 @@
           "alias": "color/deep/75"
         },
         "Squadhop": {
+          "alias": "color/ink/150"
+        },
+        "Hamhop": {
           "alias": "color/ink/150"
         }
       }
@@ -1307,6 +1392,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/700"
+        },
+        "Hamhop": {
+          "alias": "color/gray/700"
         }
       }
     },
@@ -1329,6 +1417,9 @@
           "alias": "color/deep/100"
         },
         "Squadhop": {
+          "alias": "color/ink/200"
+        },
+        "Hamhop": {
           "alias": "color/ink/200"
         }
       }
@@ -1353,6 +1444,9 @@
         },
         "Squadhop": {
           "alias": "color/gray/700"
+        },
+        "Hamhop": {
+          "alias": "color/gray/700"
         }
       }
     },
@@ -1375,6 +1469,9 @@
           "alias": "color/deep/100"
         },
         "Squadhop": {
+          "alias": "color/ink/200"
+        },
+        "Hamhop": {
           "alias": "color/ink/200"
         }
       }
@@ -1399,6 +1496,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/700"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -1422,6 +1522,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/200"
+        },
+        "Hamhop": {
+          "alias": "color/blue/300"
         }
       }
     },
@@ -1445,6 +1548,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/700"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -1468,6 +1574,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/200"
+        },
+        "Hamhop": {
+          "alias": "color/blue/300"
         }
       }
     },
@@ -1490,6 +1599,9 @@
           "alias": "color/deep/900"
         },
         "Squadhop": {
+          "alias": "color/ink/900"
+        },
+        "Hamhop": {
           "alias": "color/ink/900"
         }
       }
@@ -1514,6 +1626,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/900"
+        },
+        "Hamhop": {
+          "alias": "color/ink/900"
         }
       }
     },
@@ -1537,6 +1652,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/700"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -1560,6 +1678,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/300"
+        },
+        "Hamhop": {
+          "alias": "color/blue/300"
         }
       }
     },
@@ -1583,6 +1704,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/700"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -1606,6 +1730,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/300"
+        },
+        "Hamhop": {
+          "alias": "color/blue/300"
         }
       }
     },
@@ -1629,6 +1756,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/800"
+        },
+        "Hamhop": {
+          "alias": "color/blue/800"
         }
       }
     },
@@ -1652,6 +1782,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/200"
+        },
+        "Hamhop": {
+          "alias": "color/blue/200"
         }
       }
     },
@@ -1675,6 +1808,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/800"
+        },
+        "Hamhop": {
+          "alias": "color/blue/800"
         }
       }
     },
@@ -1698,6 +1834,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/200"
+        },
+        "Hamhop": {
+          "alias": "color/blue/200"
         }
       }
     },
@@ -1721,6 +1860,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/900"
+        },
+        "Hamhop": {
+          "alias": "color/blue/900"
         }
       }
     },
@@ -1744,6 +1886,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/100"
+        },
+        "Hamhop": {
+          "alias": "color/blue/100"
         }
       }
     },
@@ -1767,6 +1912,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/900"
+        },
+        "Hamhop": {
+          "alias": "color/blue/900"
         }
       }
     },
@@ -1790,6 +1938,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/100"
+        },
+        "Hamhop": {
+          "alias": "color/blue/100"
         }
       }
     },
@@ -1812,6 +1963,9 @@
           "alias": "color/deep/900"
         },
         "Squadhop": {
+          "alias": "color/ink/900"
+        },
+        "Hamhop": {
           "alias": "color/ink/900"
         }
       }
@@ -1836,6 +1990,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/900"
+        },
+        "Hamhop": {
+          "alias": "color/ink/900"
         }
       }
     },
@@ -1859,6 +2016,10 @@
         },
         "Squadhop": {
           "alias": "color/magenta/500"
+        },
+        "Hamhop": {
+          "hex": "#c85a00",
+          "a": 1
         }
       }
     },
@@ -1882,6 +2043,10 @@
         },
         "Squadhop": {
           "alias": "color/magenta/400"
+        },
+        "Hamhop": {
+          "hex": "#fb923c",
+          "a": 1
         }
       }
     },
@@ -1905,6 +2070,10 @@
         },
         "Squadhop": {
           "alias": "color/magenta/500"
+        },
+        "Hamhop": {
+          "hex": "#9e4600",
+          "a": 1
         }
       }
     },
@@ -1928,6 +2097,10 @@
         },
         "Squadhop": {
           "alias": "color/magenta/400"
+        },
+        "Hamhop": {
+          "hex": "#fdba74",
+          "a": 1
         }
       }
     },
@@ -1951,6 +2124,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/700"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -1974,6 +2150,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/400"
+        },
+        "Hamhop": {
+          "alias": "color/blue/400"
         }
       }
     },
@@ -1997,6 +2176,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/700"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -2020,6 +2202,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/400"
+        },
+        "Hamhop": {
+          "alias": "color/blue/400"
         }
       }
     },
@@ -2042,6 +2227,9 @@
           "alias": "color/deep/900"
         },
         "Squadhop": {
+          "alias": "color/ink/900"
+        },
+        "Hamhop": {
           "alias": "color/ink/900"
         }
       }
@@ -2066,6 +2254,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/400"
+        },
+        "Hamhop": {
+          "alias": "color/ink/400"
         }
       }
     },
@@ -2088,6 +2279,9 @@
           "alias": "color/deep/300"
         },
         "Squadhop": {
+          "alias": "color/ink/400"
+        },
+        "Hamhop": {
           "alias": "color/ink/400"
         }
       }
@@ -2112,6 +2306,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/700"
+        },
+        "Hamhop": {
+          "alias": "color/ink/700"
         }
       }
     },
@@ -2134,6 +2331,9 @@
           "alias": "color/deep/800"
         },
         "Squadhop": {
+          "alias": "color/ink/700"
+        },
+        "Hamhop": {
           "alias": "color/ink/700"
         }
       }
@@ -2158,6 +2358,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/500"
+        },
+        "Hamhop": {
+          "alias": "color/ink/500"
         }
       }
     },
@@ -2180,6 +2383,9 @@
           "alias": "color/deep/400"
         },
         "Squadhop": {
+          "alias": "color/ink/400"
+        },
+        "Hamhop": {
           "alias": "color/ink/400"
         }
       }
@@ -2204,6 +2410,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/500"
+        },
+        "Hamhop": {
+          "alias": "color/ink/500"
         }
       }
     },
@@ -2226,6 +2435,9 @@
           "alias": "color/deep/200"
         },
         "Squadhop": {
+          "alias": "color/ink/200"
+        },
+        "Hamhop": {
           "alias": "color/ink/200"
         }
       }
@@ -2250,6 +2462,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/300"
+        },
+        "Hamhop": {
+          "alias": "color/ink/300"
         }
       }
     },
@@ -2272,6 +2487,9 @@
           "alias": "color/deep/100"
         },
         "Squadhop": {
+          "alias": "color/ink/100"
+        },
+        "Hamhop": {
           "alias": "color/ink/100"
         }
       }
@@ -2296,6 +2514,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/200"
+        },
+        "Hamhop": {
+          "alias": "color/ink/200"
         }
       }
     },
@@ -2318,6 +2539,9 @@
           "alias": "color/deep/300"
         },
         "Squadhop": {
+          "alias": "color/ink/200"
+        },
+        "Hamhop": {
           "alias": "color/ink/200"
         }
       }
@@ -2342,6 +2566,9 @@
         },
         "Squadhop": {
           "alias": "color/ink/600"
+        },
+        "Hamhop": {
+          "alias": "color/ink/600"
         }
       }
     },
@@ -2364,6 +2591,9 @@
           "alias": "color/deep/600"
         },
         "Squadhop": {
+          "alias": "color/ink/600"
+        },
+        "Hamhop": {
           "alias": "color/ink/600"
         }
       }
@@ -2388,6 +2618,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/50"
+        },
+        "Hamhop": {
+          "alias": "color/blue/50"
         }
       }
     },
@@ -2411,6 +2644,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/950"
+        },
+        "Hamhop": {
+          "alias": "color/blue/800"
         }
       }
     },
@@ -2434,6 +2670,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/800"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -2457,6 +2696,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/100"
+        },
+        "Hamhop": {
+          "alias": "color/blue/300"
         }
       }
     },
@@ -2480,6 +2722,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/800"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -2503,6 +2748,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/100"
+        },
+        "Hamhop": {
+          "alias": "color/blue/200"
         }
       }
     },
@@ -2525,6 +2773,9 @@
           "alias": "color/deep/900"
         },
         "Squadhop": {
+          "alias": "color/ink/900"
+        },
+        "Hamhop": {
           "alias": "color/ink/900"
         }
       }
@@ -2549,6 +2800,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/800"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -2572,6 +2826,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/100"
+        },
+        "Hamhop": {
+          "alias": "color/blue/200"
         }
       }
     },
@@ -2595,6 +2852,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/800"
+        },
+        "Hamhop": {
+          "alias": "color/blue/700"
         }
       }
     },
@@ -2618,6 +2878,9 @@
         },
         "Squadhop": {
           "alias": "color/magenta/100"
+        },
+        "Hamhop": {
+          "alias": "color/blue/200"
         }
       }
     }

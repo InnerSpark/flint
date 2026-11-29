@@ -2,6 +2,14 @@
 
 Flint tokens follow semver, independent of the consuming apps.
 
+## Unreleased
+
+## v1.21.0 (2026-11-28)
+Hamhop brand, and watchOS 10 for the Swift package.
+
+- **New brand: `hamhop` (`FlintHamhop`).** Hamhop: AllStar Radio, the iPhone and Apple Watch app and hamhop.app. Flint's navy headings, blue actions and blue focus rings stay; the logo's orange is the live accent (`action.secondary`) and nothing else. Light uses orange.600 (4.27:1 on white, never text) because the logo's orange.400 is 2.26:1. Increase Contrast moves the accent to orange.700 (light) and orange.300 (dark). Ported from the unpushed `hamhop-brand-latest` branch onto v1.20.0. Figma gets a Hamhop brand mode from `figma-names.json`.
+- **watchOS 10.** `Package.swift` lists `.watchOS(.v10)`. On watchOS every color is its dark value (no trait provider), `Flint.UIColors` is left out, and the iPhone-only components are wrapped in `#if !os(watchOS)`: Chrome, Choice picker, Choice menu, Empty state, Glass button, List, Previews, Screen, Sheet, Stat tile, Stepper and Toggle row. Button, Card, Meter, Notice, Section title, Slider, Tag and Tone build on the Watch. Not yet compiled for watchOS on this branch: build `FlintHamhop` for a Watch target before release.
+
 ## v1.20.0 (2026-11-28)
 Increase Contrast. Two reviews of TubHop found that turning on Increase Contrast on iOS changed nothing, because Flint had only light and dark values, and card edges sat at 1.18:1 on the page in light mode. Flint now has an Increase Contrast version of light and of dark, in every brand and on every platform. Additive: no light or dark value changes, except that cards that are buttons or links get a stronger edge (below). Decision record: `docs/decisions/0001-increase-contrast.md`.
 

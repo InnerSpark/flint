@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintSheet.swift. Edit the source, not this file.
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 public extension View {
@@ -60,3 +62,4 @@ public struct FlintSheetHeader: View {
     .padding(.top, Flint.Space.s16)
   }
 }
+#endif

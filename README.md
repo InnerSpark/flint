@@ -20,7 +20,7 @@ The build resolves every reference. CSS, JS, MUI, and Swift consumers always get
 
 Two more layers sit on top of `tokens.json` and merge in before references resolve (ASDS-86):
 
-- **Brand:** `brands/<brand>.json` can override any token. Brands: `flint` (the base, empty), `accessspark` (same as Flint today), `innersparkmedia` (orange accent and focus ring, 8px cards, lighter shadows), `studio` (softer body text) `tubhop` (Deep End navy, Water teal and Heat orange on a warm page, with Deep End dark mode) and `squadhop` (Leap Magenta actions, links and focus with Squadhop Ink headings; dark mode keeps Flint's ink surfaces). Values came from each live site; anything under Flint's 7:1 text or 3:1 UI bar uses the nearest passing step, and the file's `$source` records the original and why.
+- **Brand:** `brands/<brand>.json` can override any token. Brands: `flint` (the base, empty), `accessspark` (same as Flint today), `innersparkmedia` (orange accent and focus ring, 8px cards, lighter shadows), `studio` (softer body text) `tubhop` (Deep End navy, Water teal and Heat orange on a warm page, with Deep End dark mode) `squadhop` (Leap Magenta actions, links and focus with Squadhop Ink headings; dark mode keeps Flint's ink surfaces) and `hamhop` (Flint's navy and blue, with the logo's orange as the live accent only; focus rings stay Flint blue). Values came from each live site; anything under Flint's 7:1 text or 3:1 UI bar uses the nearest passing step, and the file's `$source` records the original and why.
 - **Platform:** `platforms/ios.json` overrides sizes, targets and type for the Swift package: `targetMin` and `control.md` are 44, plus `navTitleLarge`, `navTitle` and `tabLabel` type styles. Platforms can't touch color.
 
 Every brand gets the contrast and color-vision checks in light, dark and both Increase Contrast modes. A brand that changes a token Increase Contrast also changes must give its own contrast value. A brand path that isn't in `tokens.json`, or a platform that sets a color, fails the build.
@@ -33,6 +33,7 @@ Every brand gets the contrast and color-vision checks in light, dark and both In
 | studio | `@innerspark/flint/brands/studio/tokens.css` | `@innerspark/flint/brands/studio` | `FlintStudio` |
 | tubhop | `@innerspark/flint/brands/tubhop/tokens.css` | `@innerspark/flint/brands/tubhop` | `FlintTubHop` |
 | squadhop | `@innerspark/flint/brands/squadhop/tokens.css` | `@innerspark/flint/brands/squadhop` | `FlintSquadhop` |
+| hamhop | `@innerspark/flint/brands/hamhop/tokens.css` | `@innerspark/flint/brands/hamhop` | `FlintHamhop` (iOS and watchOS 10) |
 
 Each brand folder also has `tokens.media.css`, `tokens.json` and `shadcn.css`. `components.css` is shared. `@innerspark/flint/brands.css` puts every brand under `[data-brand="<brand>"]` for side-by-side previews, and `tokens.css` has a `[data-platform="ios"]` block for iOS-size previews; apps don't need either. Not per brand yet: the MUI theme (only AccessSpark uses it, and it matches Flint).
 
@@ -149,7 +150,7 @@ For a compact layout, use the object form: `createFlintTheme({ mode: 'light', de
 
 ### Swift / SwiftUI (iOS 16+, macOS 13+)
 
-Add the package in Xcode (File > Add Package Dependencies) with `https://github.com/InnerSpark/flint`, pinned to a version tag. Add one product, the one for your brand (`Flint`, `FlintAccessSpark`, `FlintInnerSparkMedia`, `FlintStudio`, `FlintTubHop` or `FlintSquadhop`); each exposes the same `Flint` API. The Swift output uses the iOS platform values.
+Add the package in Xcode (File > Add Package Dependencies) with `https://github.com/InnerSpark/flint`, pinned to a version tag. Add one product, the one for your brand (`Flint`, `FlintAccessSpark`, `FlintInnerSparkMedia`, `FlintStudio`, `FlintTubHop`, `FlintSquadhop` or `FlintHamhop`); each exposes the same `Flint` API. The Swift output uses the iOS platform values. On watchOS every color is its dark value, `Flint.UIColors` isn't there, and the iPhone-only components (bars, lists, sheets, pickers, menus, steppers, stat tiles, toggle rows, empty states, glass buttons) are left out.
 
 ```swift
 import Flint

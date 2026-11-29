@@ -10,6 +10,6 @@ const DATA=[["color/blue/50","#eff6ff"],["color/blue/100","#dbeafe"],["color/blu
 const created=[],updated=[];
 for(const [name,hex] of DATA){let v=byName(P,name);if(!v){v=figma.variables.createVariable(name,P,'COLOR');v.scopes=[];created.push(v.id);all.push(v);}else updated.push(v.id);v.setValueForMode(P.modes[0].modeId,toRGB(hex));}
 const addedModes=[];
-for(const n of ["Flint","AccessSpark","Inner Spark Media","Studio","TubHop","Squadhop"]){if(!B.modes.find(m=>m.name===n))addedModes.push(n+':'+B.addMode(n));}
+for(const n of ["Flint","AccessSpark","Inner Spark Media","Studio","TubHop","Squadhop","Hamhop"]){if(!B.modes.find(m=>m.name===n))addedModes.push(n+':'+B.addMode(n));}
 for(const n of ["Light","Dark","Light, Increase Contrast","Dark, Increase Contrast"]){if(!S.modes.find(m=>m.name===n))addedModes.push(n+':'+S.addMode(n));}
 return {created:created.length,updated:updated.length,createdIds:created,addedModes};

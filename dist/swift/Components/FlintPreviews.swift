@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintPreviews.swift. Edit the source, not this file.
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 #if DEBUG
 import SwiftUI
 
@@ -63,4 +65,5 @@ struct FlintComponentPreviews: PreviewProvider {
     }
   }
 }
+#endif
 #endif

@@ -84,7 +84,7 @@ public enum Flint {
     public static let overlayScrim = dynamic(light: 0x0f172a, lightOpacity: 0.5, dark: 0x000000, darkOpacity: 0.6)
   }
 
-  #if canImport(UIKit)
+  #if canImport(UIKit) && !os(watchOS)
   /// Semantic colors as dynamic UIColors, for UIKit APIs (UINavigationBarAppearance, attributed strings).
   /// Each resolves to its light or dark value at draw time. In SwiftUI, use Flint.Colors.
   public enum UIColors {
@@ -633,7 +633,7 @@ extension Color {
   }
 }
 
-#if canImport(UIKit)
+#if canImport(UIKit) && !os(watchOS)
 private func flintRGB(_ h: UInt32) -> (CGFloat, CGFloat, CGFloat) { (CGFloat((h >> 16) & 0xff) / 255, CGFloat((h >> 8) & 0xff) / 255, CGFloat(h & 0xff) / 255) }
 
 /// Picks the value for the current traits: light or dark, and the Increase Contrast value when
@@ -676,6 +676,11 @@ private func dynamicPlatform(light: UInt32, lightOpacity: Double = 1, dark: UInt
 
 private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
   Color(nsColor: flintNSColor(light: light, lightOpacity: lightOpacity, dark: dark, darkOpacity: darkOpacity, lightContrast: lightContrast, darkContrast: darkContrast))
+}
+#elseif os(watchOS)
+/// watchOS is always dark and has no UIColor trait provider, so every color is its dark value.
+private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {
+  Color(flintHex: dark, opacity: darkOpacity)
 }
 #else
 private func dynamic(light: UInt32, lightOpacity: Double = 1, dark: UInt32, darkOpacity: Double = 1, lightContrast: UInt32? = nil, darkContrast: UInt32? = nil) -> Color {

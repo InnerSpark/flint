@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintChrome.swift. Edit the source, not this file.
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 #if os(iOS)
 import UIKit
@@ -123,4 +125,5 @@ public extension FlintTextStyle {
     }
   }
 }
+#endif
 #endif

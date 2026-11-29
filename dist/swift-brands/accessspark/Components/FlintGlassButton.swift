@@ -1,4 +1,6 @@
 // GENERATED copy of swift/Components/FlintGlassButton.swift. Edit the source, not this file.
+// iPhone, iPad and Mac only: not built for watchOS (FlintHamhop ships a Watch app).
+#if !os(watchOS)
 import SwiftUI
 
 public extension View {
@@ -25,3 +27,4 @@ public extension View {
     }
   }
 }
+#endif
