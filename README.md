@@ -181,6 +181,18 @@ Text("Awning")
 
 CI builds every product for macOS and the iOS Simulator on each push.
 
+## Using Flint with AI agents
+
+Flint is written to be read by agents as well as people (ASDS-116).
+
+- **Index:** [flint.innersparkmedia.com/llms.txt](https://flint.innersparkmedia.com/llms.txt) lists every docs page with a summary and the raw sources.
+- **Everything in one file:** [`/llms-full.txt`](https://flint.innersparkmedia.com/llms-full.txt).
+- **Any page as Markdown:** add `index.md` to its URL, for example `/components/button/index.md`.
+- **Raw sources:** `/agents/tokens.json`, `/agents/brands/<brand>.json`, `/agents/tokens.css`, `/agents/components.css` and `/agents/figma-library-guidelines.md`, built with the site.
+- **Claude skill:** [`skills/flint/SKILL.md`](skills/flint/SKILL.md), also in the installed package and at `/agents/flint-skill.md`. Add it to Claude (or copy it into a project's `.claude/skills/flint/`) and Claude builds with Flint's tokens, components and rules without being told.
+
+The docs build makes all of this from the built pages (`docs/scripts/agent-files.mjs`), so it can't drift from the site.
+
 ## Figma library
 
 The [Flint Design System library](https://www.figma.com/design/SPVtGNr2eMf2LrwV4F3VVo/Flint-Design-System) mirrors this repo. Its variables have five collections: Primitives, Semantic (Light, Dark, Light Increase Contrast, Dark Increase Contrast), Sizing (Comfortable, Compact), Brand (one mode per brand) and Platform (Web, iOS), matching `tokens.json`, `brands/` and `platforms/`. It has the web components, an iOS components page with Solid and Liquid Glass styles, and the illustrations. Rules for designing with it are in [`FIGMA_LIBRARY_GUIDELINES.md`](FIGMA_LIBRARY_GUIDELINES.md). If the library and the repo disagree, the repo wins.

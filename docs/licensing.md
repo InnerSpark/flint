@@ -44,6 +44,7 @@ Docs site and workbench (build and test only, never shipped to consumers):
 | @fontsource/ibm-plex-mono | font | OFL-1.1 | No | (c) 2017 IBM Corp., Reserved Font Name "Plex". Embedding allowed. Used unmodified for `--font-mono` and `code/sm` (ASDS-113) |
 | **axe-core** | package | **MPL-2.0** | **Weak, file-level** | Dev dependency of the docs site only. Used to test, never redistributed, so the MPL's source obligation is not triggered. Do not move it into a shipped path without re-checking this |
 | playwright-core | package | Apache-2.0 | No | Dev dependency, runs `verify.mjs` |
+| turndown, turndown-plugin-gfm | package | MIT | No | Dev dependencies. Turn the built pages into Markdown for `llms.txt` (ASDS-116). Never shipped |
 
 Adapted source:
 
