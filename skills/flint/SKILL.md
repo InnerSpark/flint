@@ -45,7 +45,7 @@ Inside a project that installs Flint, the package has the same files: `node_modu
 - `*.solid` tokens are fills. Put `*.onSolid` text on them. Never use a `*.solid` as text color.
 - Colored text uses the readable tokens (`feedback.*.text`, `text.link`).
 
-**Accessibility is the floor, not a feature.**
+**Accessibility is the floor.**
 - WCAG 2.2 AA minimum. Flint aims for 7:1 text contrast, and its tokens already meet it. Raw colors are how you break it.
 - Every field has a visible label (`Field` or `flint-field`). Errors set `aria-invalid="true"`, sit in `role="alert"`, and focus moves to the field.
 - Every control is reachable and usable by keyboard with a visible focus ring. Targets are at least 24px on web and 44pt on iOS.
