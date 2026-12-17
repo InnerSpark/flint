@@ -2,6 +2,15 @@
 
 Flint tokens follow semver, independent of the consuming apps.
 
+## Unreleased
+Flint is now readable by AI agents. Additive: no token or component changes. ASDS-116.
+
+- **`llms.txt` and `llms-full.txt` on the docs site.** `/llms.txt` indexes every docs page with a one-line summary and links to the raw sources. `/llms-full.txt` is the whole site in one Markdown file.
+- **A Markdown copy of every docs page.** Add `index.md` to any page URL (`/components/button/index.md`). Live examples come through as their HTML, code blocks keep their language, and Web and iOS sections are labeled.
+- **Raw sources served with the docs** under `/agents/`: `tokens.json`, each brand's tokens (`/agents/brands/<brand>.json`), `tokens.css`, `components.css`, the Figma library guidelines and the Flint skill. They come from the same build as the site, so they match the deployed version.
+- **A Flint skill for Claude, `skills/flint/SKILL.md`,** now ships in the package. It covers install, tokens, components on each platform, the color and accessibility rules, iOS and Liquid Glass, Figma, and what "done" means.
+- Docs build: new `docs/scripts/agent-files.mjs` runs after `postbuild.mjs`. New docs dev dependencies `turndown` and `turndown-plugin-gfm` (both MIT, build only).
+
 ## v1.22.0 (2026-11-29)
 New `code/sm` text style in IBM Plex Mono, for selectors, URLs and file paths. Additive. Decision record: `docs/decisions/0007-code-text-style-ibm-plex-mono.md`.
 
